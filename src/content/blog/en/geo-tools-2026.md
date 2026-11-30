@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-07-08
-date_updated: 2026-07-08
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hant: geo-tools-2026
   zh-hans: geo-tools-2026
@@ -32,12 +33,12 @@ The full GEO loop is "write citable content → make sure AI crawlers can read i
 ## Job 3: Schema and structured data
 
 5. **Schema Markup Generator (free generators like Merkle's)** — spin up Article, FAQPage, and HowTo JSON-LD fast, ready to copy and paste.
-6. **Google Rich Results Test (free)** — validate that your schema is valid. One caveat: it checks eligibility for Google's rich results specifically, but the same JSON-LD is an entity signal to other AI engines just the same.
+6. **Google Rich Results Test (free)** — validate that your schema is valid; Google's [structured data intro](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) recommends it for validation and recommends the JSON-LD format. One caveat: it checks eligibility for Google's rich results, and Google also states that [AI Overviews and AI Mode need no extra schema](https://developers.google.com/search/docs/appearance/ai-features); structured data helps machines understand a page (vocabulary at [schema.org](https://schema.org/Product)), but it is not a guarantee of AI citation.
 
 ## Job 4: Crawler-access checks
 
-7. **robots.txt check + server logs (free)** — confirm GPTBot, PerplexityBot, ClaudeBot, and Google-Extended aren't being blocked. Plenty of sites never get GEO off the ground for one reason only: back in 2023 some engineer set every AI crawler to Disallow.
-8. **Screaming Frog (free version crawls 500 URLs)** — use a custom User-Agent to mimic an AI crawler and check whether your important pages need JavaScript to render their content. Most AI crawlers don't execute JavaScript — and that's fatal.
+7. **robots.txt check + server logs (free)** — sort out each bot's purpose before deciding what to block. To appear in AI search and answers, allow the search and user-request crawlers: [OpenAI's OAI-SearchBot and ChatGPT-User](https://developers.openai.com/api/docs/bots), [Perplexity's PerplexityBot and Perplexity-User](https://docs.perplexity.ai/guides/bots), and [Anthropic's Claude-SearchBot and Claude-User](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler). GPTBot, ClaudeBot, and [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) control model-training use instead (Google says Google-Extended does not affect inclusion in Google Search). Note that ChatGPT-User and Perplexity-User are user-initiated fetches, so robots.txt rules may not apply to them. Plenty of sites never get GEO off the ground for one reason only: back in 2023 some engineer set every AI crawler to Disallow.
+8. **Screaming Frog (free version crawls 500 URLs)** — use a custom User-Agent to mimic an AI crawler and check whether your important pages need JavaScript to render their content. Google can run JavaScript, but its [documentation](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) notes that not all bots can, so content that only appears after rendering may be missed by some crawlers; put core content in server-rendered HTML.
 
 ## Free vs paid: one table to decide
 
@@ -46,6 +47,17 @@ The full GEO loop is "write citable content → make sure AI crawlers can read i
 | Personal blog, under 4 posts/month | Tools 1 + 2 + 4 + 5 + 6 | $0 |
 | Small team, 10–30 posts/month | The above + paid Tool 8 | Low |
 | Brand site, reporting to a boss | The above + Tool 3 | Mid-high |
+
+## Sources
+
+- [Intro to structured data markup in Google Search](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) (Google Search Central)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central)
+- [schema.org Product](https://schema.org/Product) (schema.org)
+- [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots) (OpenAI)
+- [Perplexity crawlers](https://docs.perplexity.ai/guides/bots) (Perplexity)
+- [Does Anthropic crawl data from the web?](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) (Anthropic)
+- [Google common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) (Google Search Central)
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) (Google Search Central)
 
 ## FAQ
 

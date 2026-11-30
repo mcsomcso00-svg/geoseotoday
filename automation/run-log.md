@@ -208,3 +208,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/geo-in-30-days/
   - 简中 https://geoseotoday.com/zh-hans/blog/geo-in-30-days/
   - EN https://geoseotoday.com/en/blog/geo-in-30-days/
+
+## 2026-11-30 — Enhancement batch
+- 電商產品頁如何做 GEO，被 AI 導購 — 9 sources; removed unsourced "2024–2025 shopping features" claim, separated search crawlers from training controls (Google-Extended does not affect Search), fixed Product schema required vs recommended fields
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-for-ecommerce/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-for-ecommerce/
+  - EN https://geoseotoday.com/en/blog/geo-for-ecommerce/
+- SaaS 網站的 GEO 策略：讓 AI 推薦你的產品 — 4 sources; softened unsupported trust/freshness/conversion claims, labelled timelines as estimates, added GEO paper (up to ~40%, varies by domain)
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-for-saas/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-for-saas/
+  - EN https://geoseotoday.com/en/blog/geo-for-saas/
+- 多語言網站的 GEO：讓 AI 用各語言引用你 — 3 sources; x-default is recommended not required, reciprocal-tag rule quoted from Google, language-preference claim labelled as own observation, added scaled-content policy
+  - 繁中 https://geoseotoday.com/zh-hant/blog/multilingual-geo/
+  - 简中 https://geoseotoday.com/zh-hans/blog/multilingual-geo/
+  - EN https://geoseotoday.com/en/blog/multilingual-geo/
+- GEO 就緒度檢測：你的文章夠格被 AI 引用嗎？ — 3 sources; softened paragraph-level claim to own observation, added Google statement that AI features need no special optimization
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-readiness-check/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-readiness-check/
+  - EN https://geoseotoday.com/en/blog/geo-readiness-check/
+- GEO 工具推薦：2026 值得用的 8 個 — 8 sources; corrected robots.txt advice (search vs training bots, user-triggered fetchers), removed unsupported "most AI crawlers don't run JavaScript" and "schema is an entity signal for AI engines" claims
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-tools-2026/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-tools-2026/
+  - EN https://geoseotoday.com/en/blog/geo-tools-2026/

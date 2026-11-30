@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-08
-date_updated: 2026-07-08
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hans: geo-readiness-check
   en: geo-readiness-check
@@ -17,7 +18,7 @@ translations:
 
 ## 為什麼要在發文前檢測？
 
-因為 GEO 的失敗大多發生在「寫的時候」，不是發布之後。AI 引擎挑引用來源時看的是段落層級的品質：這一段是否自包含、有沒有具體數據、結構清不清楚。文章發出去才發現開頭鋪陳了 300 字還沒講結論，回頭重寫的成本遠高於發文前花 30 秒檢測。2026 年的內容競爭裡，**「先檢測再發布」應該和「發文前檢查錯字」一樣是標準流程**。
+因為 GEO 的失敗大多發生在「寫的時候」，不是發布之後。依本站觀察，AI 引擎組合答案時常以段落為單位擷取內容，因此段落層級的品質很重要（這是經驗判斷，不是任何引擎公布的規則）：這一段是否自包含、有沒有具體數據、結構清不清楚。文章發出去才發現開頭鋪陳了 300 字還沒講結論，回頭重寫的成本遠高於發文前花 30 秒檢測。2026 年的內容競爭裡，**「先檢測再發布」應該和「發文前檢查錯字」一樣是標準流程**。
 
 ## 檢測器怎麼用：三步驟
 
@@ -51,7 +52,13 @@ translations:
 
 ## 75 分是門檻，不是天花板
 
-75 分代表「結構上具備被引用的資格」，但檢測器量不了兩件事：**內容是否正確**、**觀點是否有你自己的經驗**。這兩項仍需人工把關——分數只是消滅結構性的低級錯誤，讓你的專業內容不會輸在格式上。實務建議：農文（資訊型長尾）以 75–85 分為目標；主力商業頁拉到 85 分以上再發。
+75 分代表「結構上具備被引用的資格」，但檢測器量不了兩件事：**內容是否正確**、**觀點是否有你自己的經驗**。這兩項仍需人工把關（Google 的[實用內容指引](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)同樣強調以人為本與親身經驗）——分數只是消滅結構性的低級錯誤，讓你的專業內容不會輸在格式上。實務建議：農文（資訊型長尾）以 75–85 分為目標；主力商業頁拉到 85 分以上再發。
+
+## 參考資料
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal et al., arXiv, 2023）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)（Google Search Central）
 
 ## 常見問題（FAQ）
 
@@ -62,7 +69,7 @@ translations:
 該，而且優先測「有排名但沒被 AI 引用」的文章——這批通常只差開頭改寫＋補數據，是投資報酬率最高的存量優化。
 
 **Q3：分數到了 90，就保證被 AI 引用嗎？**
-不保證。就緒度解決的是「格式資格」，實際引用還取決於主題權威、競爭對手強度與引擎本身的檢索偏好。分數高只是把你能控制的變因全部做對。
+不保證。就緒度解決的是「格式資格」，實際引用還取決於主題權威、競爭對手強度與引擎本身的檢索偏好。Google 也說明，頁面要出現在 AI 總覽與 AI 模式，[前提是已被索引並符合顯示摘要的資格，且沒有額外的特殊優化](https://developers.google.com/search/docs/appearance/ai-features)，收錄與呈現本身並無保證。GEO 原始論文報告的最高約 40% 提升，也是在其測試條件下、且因領域而異（[摘要](https://arxiv.org/abs/2311.09735)）。分數高只是把你能控制的變因全部做對。
 
 **Q4：英文或簡體文章能測嗎？**
 可以，9 個訊號是語言中立的（字數判定同時計中文字與英文單字）。

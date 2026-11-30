@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-08
-date_updated: 2026-07-08
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hant: geo-readiness-check
   en: geo-readiness-check
@@ -17,7 +18,7 @@ translations:
 
 ## 为什么要在发文前检测？
 
-因为 GEO 的失败大多发生在「写的时候」，不是发布之后。AI 引擎挑引用来源时看的是段落层级的质量：这一段是否自包含、有没有具体数据、结构清不清楚。文章发出去才发现开头铺陈了 300 字还没讲结论，回头重写的成本远高于发文前花 30 秒检测。2026 年的内容竞争里，**「先检测再发布」应该和「发文前检查错别字」一样是标准流程**。
+因为 GEO 的失败大多发生在「写的时候」，不是发布之后。依本站观察，AI 引擎组合答案时常以段落为单位提取内容，因此段落层级的质量很重要（这是经验判断，不是任何引擎公布的规则）：这一段是否自包含、有没有具体数据、结构清不清楚。文章发出去才发现开头铺陈了 300 字还没讲结论，回头重写的成本远高于发文前花 30 秒检测。2026 年的内容竞争里，**「先检测再发布」应该和「发文前检查错别字」一样是标准流程**。
 
 ## 检测器怎么用：三步骤
 
@@ -51,7 +52,13 @@ translations:
 
 ## 75 分是门槛，不是天花板
 
-75 分代表「结构上具备被引用的资格」，但检测器量不了两件事：**内容是否正确**、**观点是否有你自己的经验**。这两项仍需人工把关——分数只是消灭结构性的低级错误，让你的专业内容不会输在格式上。实务建议：养文（信息型长尾）以 75–85 分为目标；主力商业页拉到 85 分以上再发。
+75 分代表「结构上具备被引用的资格」，但检测器量不了两件事：**内容是否正确**、**观点是否有你自己的经验**。这两项仍需人工把关（Google 的[实用内容指引](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)同样强调以人为本与亲身经验）——分数只是消灭结构性的低级错误，让你的专业内容不会输在格式上。实务建议：养文（信息型长尾）以 75–85 分为目标；主力商业页拉到 85 分以上再发。
+
+## 参考资料
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal et al., arXiv, 2023）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)（Google Search Central）
 
 ## 常见问题（FAQ）
 
@@ -62,7 +69,7 @@ translations:
 该，而且优先测「有排名但没被 AI 引用」的文章——这批通常只差开头改写＋补数据，是投资回报率最高的存量优化。
 
 **Q3：分数到了 90，就保证被 AI 引用吗？**
-不保证。就绪度解决的是「格式资格」，实际引用还取决于主题权威、竞争对手强度与引擎本身的检索偏好。分数高只是把你能控制的变量全部做对。
+不保证。就绪度解决的是「格式资格」，实际引用还取决于主题权威、竞争对手强度与引擎本身的检索偏好。Google 也说明，页面要出现在 AI 概览与 AI 模式，[前提是已被索引并符合显示摘要的资格，且没有额外的特殊优化](https://developers.google.com/search/docs/appearance/ai-features)，收录与呈现本身并无保证。GEO 原始论文报告的最高约 40% 提升，也是在其测试条件下、且因领域而异（[摘要](https://arxiv.org/abs/2311.09735)）。分数高只是把你能控制的变量全部做对。
 
 **Q4：英文或繁体文章能测吗？**
 可以，9 个信号是语言中立的（字数判定同时计中文字与英文单词）。

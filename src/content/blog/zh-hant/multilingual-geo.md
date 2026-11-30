@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-07
-date_updated: 2026-07-07
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hans: multilingual-geo
   en: multilingual-geo
@@ -17,7 +18,7 @@ translations:
 
 ## AI 引擎怎麼處理不同語言的查詢？
 
-觀察 ChatGPT、Perplexity 與 AI Overview 的行為可以歸納出一致模式：用繁中提問，答案優先引用中文來源；用英文問同一件事，來源幾乎換成一批英文網站。原因不難理解——引擎檢索的是與查詢語意最接近的內容，同語言內容天然距離最近；引用同語言來源，使用者也才點得下去。
+以下是本站手動測試 ChatGPT、Perplexity 與 AI Overview 後的觀察（非官方文件所載，各引擎行為會變動）：用繁中提問，答案優先引用中文來源；用英文問同一件事，來源幾乎換成一批英文網站。原因不難理解——引擎檢索的是與查詢語意最接近的內容，同語言內容天然距離最近；引用同語言來源，使用者也才點得下去。
 
 這對多語言網站是雙面刃。壞消息：你的英文權威不會自動讓繁中版被引用，每種語言都要重新打。好消息：**各語言是獨立戰場**——英文 GEO 競爭激烈，繁中賽道上做對基本功的網站少得多，先發優勢明顯。
 
@@ -33,12 +34,12 @@ translations:
 
 ## 原則二：hreflang 讓引擎分清版本
 
-多語言站的技術地基是 hreflang。規則濃縮成四條：
+多語言站的技術地基是 hreflang。依 [Google 的多語版本文件](https://developers.google.com/search/docs/specialty/international/localized-versions)，規則濃縮成四條：
 
-- 每頁宣告**自己＋所有語言版本＋x-default**，缺一不可
-- 標籤要**互相對應**：A 指向 B，B 也要指回 A
-- 語言代碼寫對：繁中 `zh-Hant`、簡中 `zh-Hans`，不要只寫 `zh`
-- 架構用子目錄最省事：`/zh-hant/`、`/zh-hans/`、`/en/`
+- 每頁宣告**自己＋所有語言版本**；另建議加上 **x-default** 作為語言不符時的備援頁
+- 標籤要**互相對應**：A 指向 B，B 也要指回 A——Google 明確說，若兩頁沒有互相指向，標籤會被忽略
+- 語言代碼寫對：該文件列出繁中 `zh-Hant`、簡中 `zh-Hans`，用它們明確區分繁簡；地區碼不能單獨使用
+- 架構用子目錄最省事：`/zh-hant/`、`/zh-hans/`、`/en/`；[Google 的多地區網站文件](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)把子目錄列為選項，優點是設定簡單、維護成本低，缺點是使用者較難從網址辨識地區定位。每個頁面也建議只使用單一語言呈現內容與導覽
 
 hreflang 做錯的典型後果是繁簡互相蠶食：Google 給台灣使用者出簡中版，兩版排名一起爛。這對 GEO 同樣致命——引擎搞不清版本，引用就隨機。設定完在 GSC 驗證。
 
@@ -59,16 +60,22 @@ GEO 成效追蹤（題庫→月測→記錄引用）要按語言分開做：
 
 繁中、簡中、英文三語站，GEO 資源怎麼配？建議依「市場 × 競爭」判斷：繁中面向台灣，AI 使用率高、GEO 競爭低，投產比最好，適合當主戰場；英文市場最大但競爭最烈，選窄利基打；簡中要分清目標——海外簡中讀者走 Google/Bing 與 AI 引擎，中國大陸市場則是百度與本土 AI 的另一套玩法，不要用同一套內容策略硬吃。逐語言按〈[新手 30 天做出第一個 GEO 就緒頁面](/zh-hant/blog/geo-in-30-days/)〉的流程各自起步即可。
 
+## 參考資料
+
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions)（Google Search Central）
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)（Google Search Central）
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central）
+
 ## 常見問題（FAQ）
 
 **Q1：預算有限，可以先用機翻上線再慢慢在地化嗎？**
-不建議。機翻批量頁面會先累積成內容負債（收錄差、零點擊、拖累站級品質評價），之後清理比重做還累。寧可語言少而精，一次只開一個做得好的語言。
+不建議。機翻批量頁面會先累積成內容負債（收錄差、零點擊，也可能拖累站級品質評價），之後清理比重做還累。Google 的[垃圾內容政策](https://developers.google.com/search/docs/essentials/spam-policies)把「大量產生、對使用者價值很低的頁面」視為規模化內容濫用，並點名自動化翻譯等轉換手法屬於其中的例子；重點在頁面是否真的幫到使用者，而不是用什麼工具產生。寧可語言少而精，一次只開一個做得好的語言。
 
 **Q2：hreflang 對 GEO 真的有影響嗎？AI 又不看 hreflang？**
 直接影響是對 Google 系（含 AI Overview）；間接影響是全體——hreflang 錯亂會讓錯誤語言版本獲得排名與連結訊號，AI 檢索到的就是錯的版本。地基歪了，樓層全歪。
 
 **Q3：繁中內容可以「轉換」成簡中省成本嗎？**
-字轉換只是第一步，詞彙、案例、問題清單都要重做。實務上簡中版約需原文 40–60% 的工作量——比重寫省，但絕不是按個按鈕。
+字轉換只是第一步，詞彙、案例、問題清單都要重做。依本站自身經驗，簡中版約需原文 40–60% 的工作量（個人估計，非業界標準）——比重寫省，但絕不是按個按鈕。
 
 **Q4：小團隊做三語，每語言最少要多少內容才有 GEO 效果？**
 一個語言至少要有一個完整群集（10–18 篇互鏈文章＋1 個核心頁）才會出現實體權威效應。三語各鋪 3 篇不如單語做滿 15 篇。

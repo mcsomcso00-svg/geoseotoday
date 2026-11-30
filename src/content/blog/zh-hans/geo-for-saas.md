@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-07
-date_updated: 2026-07-07
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hant: geo-for-saas
   en: geo-for-saas
@@ -35,7 +36,7 @@ translations:
 
 ## 对比页与替代方案页：诚实是策略不是美德
 
-这是 SaaS GEO 最反直觉的一课：**对比页必须承认自己输在哪**。原因有二。第一，AI（与 Google）会对通篇自夸的内容降低信任——一面倒的对比页读起来就是广告，引擎宁可引用第三方测评。第二，诚实的取舍陈述反而精准：「如果你需要 X，选我们；如果你的重点是 Y，竞品 B 更合适」——这种句子 AI 可以直接摘录成推荐理由，而且把你送到「需要 X」的正确受众面前。
+这是 SaaS GEO 最反直觉的一课：**对比页必须承认自己输在哪**。原因有二。第一，Google 的[打造实用内容指引](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)强调以人为本、呈现亲身使用的经验；[评测指南](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)也要求讨论优缺点并说明与竞品的差异——一面倒的对比页读起来就是广告，很难符合这些期待（这是依指引所做的推论，非 Google 对对比页的明文规定）。第二，诚实的取舍陈述反而精准：「如果你需要 X，选我们；如果你的重点是 Y，竞品 B 更合适」——这种句子 AI 可以直接摘录成推荐理由，而且把你送到「需要 X」的正确受众面前。
 
 实操要点：
 
@@ -45,22 +46,29 @@ translations:
 
 ## 给 AI 可引用的硬信息
 
-AI 推荐工具时引用的是规格与事实，不是口号。检查你的产品页有没有这些：
+AI 推荐工具时引用的是规格与事实，不是口号。GEO 原始论文（Aggarwal 等人）报告：在其测试中，特定内容优化手法最多可将内容在生成式引擎回答中的能见度提高约 40%，且成效因领域而异，需要依领域调整（见[论文摘要](https://arxiv.org/abs/2311.09735)）。另外，Google 也说明 AI 概览与 AI 模式[不需要特殊优化或额外 schema](https://developers.google.com/search/docs/appearance/ai-features)，基本功是可被索引、内容实用。检查你的产品页有没有这些：
 
 - **具体数字**：起始价格、免费方案限制（几个项目、几 GB）、API 速率上限、支持的集成数量
 - **明确的目标客群**：「适合 5–50 人的营销团队」优于「适合各种团队」
 - **可查证的案例数据**：客户案例写「上线后客服响应时间从 24 小时降到 4 小时」，不写「大幅提升效率」
-- **更新日期**：SaaS 功能迭代快，AI 对新鲜度敏感，页面标明更新时间
+- **更新日期**：SaaS 功能迭代快，页面标明更新时间，读者与引擎都较容易判断信息是否过时
 
 ## 官网之外：第三方语料布局
 
 AI 的推荐名单参考的不只官网。三个高影响力的外部战场：
 
 1. **测评与目录站**：主流软件测评平台的条目要完整、评价要经营——AI 大量引用这类站。
-2. **论坛与社区**：Reddit 等社区的讨论串常被 AI 引用。诚实参与相关讨论（标明身份），不要用假账号刷评价——被抓到的信任损失远大于收益。
+2. **论坛与社区**：Reddit 等社区的讨论串可能被 AI 引擎引用（因引擎而异）。诚实参与相关讨论（标明身份），不要用假账号刷评价——被抓到的信任损失远大于收益。
 3. **技术文档公开**：把 docs 开放索引。开发者问 AI「X 的 API 怎么用」时，答案来自你的文档，这是最强的产品曝光。
 
 追踪这一切是否见效的方法，见〈[GEO 成效怎么追踪？](/zh-hans/blog/geo-tracking/)〉——SaaS 的题库要包含「推荐类」问题（「最好的 X 工具」）并记录竞品出现频率。
+
+## 参考资料
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal et al., arXiv, 2023）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)（Google Search Central）
+- [Write high quality reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)（Google Search Central）
 
 ## 常见问题（FAQ）
 
@@ -71,10 +79,10 @@ AI 的推荐名单参考的不只官网。三个高影响力的外部战场：
 泛问题（「最好的 CRM」）确实由大牌垄断，但场景问题（「适合台湾会计师事务所的 CRM」）大牌根本没写。小 SaaS 的机会在窄场景的完整覆盖。
 
 **Q3：免费用户问 AI 拿到推荐，会转化成付费客户吗？**
-AI 推荐流量的意图质量高——会问「哪个工具解决 X」的人已在选型阶段。实践中这类流量的试用转化率通常优于一般自然流量，值得单独追踪。
+AI 推荐流量的意图质量高——会问「哪个工具解决 X」的人已在选型阶段。转化表现因产品而异，没有可通用的公开数据，建议自己单独追踪这类流量。
 
 **Q4：SaaS 的 GEO 要多久见效？**
-场景页与功能问题页 1–3 个月可开始被引用；「推荐名单」类的泛问题要靠品牌与第三方语料积累，以 6–12 个月计。
+场景页与功能问题页 1–3 个月可开始被引用；「推荐名单」类的泛问题要靠品牌与第三方语料积累，以 6–12 个月计（以上为经验估计，非官方数据，实际因网站权威与竞争而异）。
 
 ---
 

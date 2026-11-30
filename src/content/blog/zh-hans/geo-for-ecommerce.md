@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-07
-date_updated: 2026-07-07
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hant: geo-for-ecommerce
   en: geo-for-ecommerce
@@ -17,7 +18,7 @@ translations:
 
 ## AI 导购改变了什么？
 
-传统电商 SEO 抢的是「品类词排名」；AI 导购时代，用户的问法变成「预算 3000 元、通勤用的降噪耳机推荐？」——AI 直接给出 2–5 个具体商品与理由。ChatGPT、Perplexity 自 2024–2025 年起陆续强化购物功能，答案中直接呈现商品卡片与链接。
+传统电商 SEO 抢的是「品类词排名」；AI 导购时代，用户的问法变成「预算 3000 元、通勤用的降噪耳机推荐？」——AI 直接给出 2–5 个具体商品与理由。部分 AI 产品已在答案中提供购物相关功能，实际呈现方式以各平台当下为准。
 
 对电商的意义：**商品被推荐的前提是「AI 读得懂你的商品」**。AI 需要知道规格、价格、适用场景、优缺点——这些信息在你的产品页上是以机器可读的形式存在，还是锁在图片与形容词里？这就是电商 GEO 的分水岭。
 
@@ -25,10 +26,10 @@ translations:
 
 四件必做的事：
 
-1. **Product schema 填好填满**：名称、品牌、价格、币种、库存状态、评分与评论数、GTIN/型号。这是 AI 与购物搜索理解商品的第一手来源，缺价格与库存的 schema 等于白做。
+1. **Product schema 填好填满**：依 [Google 的商品结构化数据文档](https://developers.google.com/search/docs/appearance/structured-data/product)，并对照 [商家信息（merchant listing）规范](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)：名称、价格与币种是必填；库存状态、品牌、GTIN、评论与评分为建议填写。缺价格与库存的 schema 等于白做。需注意 Google 明确指出，AI 功能（AI 概览、AI 模式）[不需要额外的 schema 或特殊标记](https://developers.google.com/search/docs/appearance/ai-features)——Product schema 的价值在于购物与商品搜索的资格，以及让内容更易被机器解读。
 2. **规格用文字表格，不要锁在图片里**：很多电商把规格做成美编图——AI 读不到。规格表一律要有 HTML 文字版。
 3. **写「适合谁、不适合谁」**：「适合通勤与办公室使用；追求运动防水的人建议选 X 系列」——这种句子就是 AI 推荐理由的直接素材。
-4. **真实评论保持可抓取**：评论是 AI 判断商品的重要语料，确认评论区不是纯 JS 渲染到爬虫读不到。
+4. **真实评论保持可抓取**：评论是判断商品的重要语料，确认评论区不是纯 JS 渲染到爬虫读不到。Google 能执行 JavaScript，但[官方文档](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)也提醒“并非所有机器人都能执行 JavaScript”，重要内容放进服务器端 HTML 最保险。
 
 ## 内容层：购买指南群集才是主战场
 
@@ -42,15 +43,15 @@ translations:
 | 比较文 | 「A 和 B 差在哪？」 | 「A vs B：规格与实测差异」 |
 | 问题解决 | 「X 怎么办？」 | 「耳机单边没声音的 6 个检查」 |
 
-写法纪律与所有 GEO 内容相同：答案优先开头、具体规格与价格（标明查价日期）、诚实写出每个选项的缺点。指南中自然链接到自家商品页，形成「内容群集 → 商品页」的权重与导购路径。
+写法纪律与所有 GEO 内容相同：答案优先开头、具体规格与价格（标明查价日期）、诚实写出每个选项的缺点。Google 的[高质量评测指南](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)同样要求提供亲身使用的证据、讨论优缺点，并说明与竞品的差异。指南中自然链接到自家商品页，形成「内容群集 → 商品页」的权重与导购路径。
 
 ## 渠道层：让 AI 的购物系统接得到你
 
 除了网页内容，AI 购物功能还吃结构化商品数据源：
 
-- **robots.txt 开放**：GPTBot、PerplexityBot、Google-Extended 不要挡；部分电商平台默认挡 AI 爬虫，要检查。
-- **商品 feed 维护好**：Google Merchant Center 的 feed 质量直接影响 Google 生态的购物呈现；其他 AI 购物功能也多以公开网页与 feed 数据为基础。
-- **价格与库存实时**：AI 引用了缺货或过期价格的页面，浪费的是你自己的曝光。
+- **robots.txt 分清“搜索”与“训练”**：想出现在 ChatGPT 搜索与 Perplexity 结果，就不要挡 [OAI-SearchBot](https://developers.openai.com/api/docs/bots) 与 [PerplexityBot](https://docs.perplexity.ai/guides/bots)；GPTBot 与 [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) 控制的是模型训练用途，Google 说明 Google-Extended 不影响 Google 搜索收录。部分电商平台默认挡 AI 爬虫，要检查。
+- **商品 feed 维护好**：Google Merchant Center 要求 feed 中的[价格与库存须与商品页、结账页及结构化数据一致](https://support.google.com/merchants/answer/188494)；feed 质量直接影响 Google 生态的购物呈现。
+- **价格与库存实时**：缺货或过期价格的页面，浪费的是你自己的曝光。
 
 ## 小店起步的特殊考量
 
@@ -58,6 +59,18 @@ translations:
 
 1. 先做「有搜索需求＋有毛利」的前 20% 商品，加上各品类的购买指南。
 2. 抢大平台顾不到的场景与本地问题（「有本地保修的」「小户型适用的」）——这是小店官网被引用的空档。长尾 SKU 用模板确保 schema 与规格表齐全即可。
+
+## 参考资料
+
+- [Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product)（Google Search Central）
+- [Merchant listing structured data](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)（Google Search Central）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
+- [Product data specification](https://support.google.com/merchants/answer/188494)（Google Merchant Center Help）
+- [Write high quality reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)（Google Search Central）
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)（Google Search Central）
+- [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots)（OpenAI）
+- [Perplexity crawlers](https://docs.perplexity.ai/guides/bots)（Perplexity）
+- [Google common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers)（Google Search Central）
 
 ## 常见问题（FAQ）
 

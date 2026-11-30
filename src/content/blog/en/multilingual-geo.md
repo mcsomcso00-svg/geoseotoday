@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-07-07
-date_updated: 2026-07-07
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hant: multilingual-geo
   zh-hans: multilingual-geo
@@ -17,7 +18,7 @@ translations:
 
 ## How do AI engines handle queries in different languages?
 
-Watch how ChatGPT, Perplexity, and AI Overviews behave and a consistent pattern emerges: ask in English and the answer leans on English sources; ask the exact same thing in Spanish or Chinese and the source list swaps out for pages in that language. The reason is simple — an engine retrieves the content that sits closest to the query in meaning, and same-language content is naturally closest. Citing a same-language source is also the only kind a reader can actually click through to.
+Our own manual testing of ChatGPT, Perplexity, and AI Overviews shows a consistent pattern (an observation, not something documented officially, and engine behavior changes): ask in English and the answer leans on English sources; ask the exact same thing in Spanish or Chinese and the source list swaps out for pages in that language. The reason is simple — an engine retrieves the content that sits closest to the query in meaning, and same-language content is naturally closest. Citing a same-language source is also the only kind a reader can actually click through to.
 
 For a multilingual site this cuts both ways. The bad news: your English authority doesn't automatically get your other-language pages cited — you have to earn each language from scratch. The good news: **each language is its own battlefield.** English GEO is crowded; in most other languages, far fewer sites have the fundamentals right, so the first-mover advantage is real.
 
@@ -33,12 +34,12 @@ A practical test: if a "translated" article has the same list, examples, and FAQ
 
 ## Principle 2: hreflang lets engines tell your versions apart
 
-The technical bedrock of a multilingual site is hreflang. Boil the rules down to four:
+The technical bedrock of a multilingual site is hreflang. Per [Google's documentation on localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions), boil the rules down to four:
 
-- Every page declares **itself + all language versions + x-default** — none optional.
-- Tags must be **reciprocal**: if A points to B, B points back to A.
-- Get the language codes right: Traditional Chinese `zh-Hant`, Simplified Chinese `zh-Hans` — not a bare `zh`.
-- Subdirectories are the least painful architecture: `/en/`, `/zh-hant/`, `/zh-hans/`.
+- Every page declares **itself + all language versions**; adding **x-default** as the fallback for unmatched languages is recommended.
+- Tags must be **reciprocal**: if A points to B, B points back to A — Google states that if two pages don't point to each other, the tags are ignored.
+- Get the language codes right: the documentation lists Traditional Chinese `zh-Hant` and Simplified Chinese `zh-Hans`, which keeps the two scripts distinct; a region code can't stand alone.
+- Subdirectories are the least painful architecture: `/en/`, `/zh-hant/`, `/zh-hans/`. [Google's multi-regional guide](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) lists them as an option — simple to set up and cheap to maintain, though users may not recognize the geotargeting from the URL alone. It also recommends a single language for content and navigation on each page.
 
 The classic failure of broken hreflang is versions cannibalizing each other: Google serves the wrong-language version to your users and both versions' rankings sink together. That's just as fatal for GEO — when an engine can't tell your versions apart, which one it cites turns random. Validate the setup in Google Search Console once it's live.
 
@@ -59,16 +60,22 @@ A common finding: citation rates for the same topic vary a lot across languages.
 
 With Traditional Chinese, Simplified Chinese, and English, how should GEO resources be allocated? Judge by "market × competition." Traditional Chinese serves a market with high AI adoption and low GEO competition — the best return on investment, and a natural main front. English is the biggest market but the fiercest; pick a narrow niche to fight in. For Simplified Chinese, be clear about the target: overseas Simplified readers go through Google/Bing and AI engines, while mainland China is a separate game of Baidu and domestic AI — don't force one content strategy to cover both. Start each language on its own with the flow in [How Beginners Ship Their First AI-Ready Page in 30 Days](/en/blog/geo-in-30-days/).
 
+## Sources
+
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions) (Google Search Central)
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) (Google Search Central)
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies) (Google Search Central)
+
 ## FAQ
 
 **Q1: My budget's tight — can I launch with machine translation and localize later?**
-Not recommended. Bulk machine-translated pages accumulate as content debt first (poor indexing, zero clicks, a drag on your site-level quality signals), and cleaning them up later is harder than doing it right. Better to run fewer languages well — open just one language at a time and do it properly.
+Not recommended. Bulk machine-translated pages accumulate as content debt first (poor indexing, zero clicks, a possible drag on your site-level quality signals), and cleaning them up later is harder than doing it right. Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) treat many pages generated with little value to users as scaled content abuse and name automated transformations such as translating among the examples; what matters is whether the pages genuinely help users, not which tool produced them. Better to run fewer languages well — open just one language at a time and do it properly.
 
 **Q2: Does hreflang really affect GEO? AI doesn't even read hreflang.**
 The direct effect is on Google's ecosystem (including AI Overviews); the indirect effect is on everything — broken hreflang lets the wrong-language version accumulate ranking and link signals, so the version the AI retrieves is the wrong one. When the foundation is crooked, every floor above it leans.
 
 **Q3: Can I "convert" Traditional Chinese into Simplified to save costs?**
-Character conversion is only step one — vocabulary, examples, and the question list all need reworking. In practice a Simplified version takes about 40–60% of the original's effort — cheaper than a full rewrite, but nowhere near the push of a button.
+Character conversion is only step one — vocabulary, examples, and the question list all need reworking. In our own experience a Simplified version takes about 40–60% of the original's effort (a personal estimate, not an industry standard) — cheaper than a full rewrite, but nowhere near the push of a button.
 
 **Q4: Small team, three languages — what's the minimum content per language to see any GEO effect?**
 A language needs at least one complete cluster (10–18 interlinked articles + one core page) before the topical-authority effect kicks in. Three articles each across three languages does less than 15 articles deep in a single language.

@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-07-07
-date_updated: 2026-07-07
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hant: geo-for-ecommerce
   zh-hans: geo-for-ecommerce
@@ -17,7 +18,7 @@ translations:
 
 ## What AI shopping changed
 
-Traditional e-commerce SEO competed for category-keyword rankings. In the AI-shopping era, the shopper's question becomes "budget of $100, noise-cancelling headphones for commuting — what do you recommend?" — and AI hands back 2–5 specific products with reasons. ChatGPT and Perplexity have been steadily strengthening their shopping features since 2024–2025, surfacing product cards and links directly inside answers.
+Traditional e-commerce SEO competed for category-keyword rankings. In the AI-shopping era, the shopper's question becomes "budget of $100, noise-cancelling headphones for commuting — what do you recommend?" — and AI hands back 2–5 specific products with reasons. Some AI products now offer shopping-related features inside answers; how they appear varies by platform and changes often.
 
 What this means for e-commerce: **a product only gets recommended if AI can understand it.** AI needs to know the specs, the price, the use cases, the pros and cons — and the question is whether that information lives on your product page in a machine-readable form, or is locked away inside images and adjectives. That is the dividing line for e-commerce GEO.
 
@@ -25,10 +26,10 @@ What this means for e-commerce: **a product only gets recommended if AI can unde
 
 Four things you must do:
 
-1. **Fill out Product schema completely**: name, brand, price, currency, availability, rating and review count, GTIN/model number. This is the first-hand source AI and shopping search use to understand a product — schema missing price and availability is barely worth doing.
+1. **Fill out Product schema completely**: per [Google's Product structured data documentation](https://developers.google.com/search/docs/appearance/structured-data/product) and the [merchant listing spec](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing), name, price and currency are required; availability, brand, GTIN, reviews and aggregate rating are recommended. Schema missing price and availability is barely worth doing. Note that Google states AI features (AI Overviews, AI Mode) [need no special schema or markup](https://developers.google.com/search/docs/appearance/ai-features) — Product schema earns its keep through shopping and product-search eligibility and by making your data easier for machines to parse.
 2. **Put specs in a text table, not locked inside an image**: many stores render their spec sheet as a designed graphic — AI can't read it. Every spec table needs an HTML text version.
 3. **Write "who it's for, who it's not for"**: "Great for commuting and the office; if you want sports-grade waterproofing, go with the X series instead" — that kind of sentence is raw material AI quotes directly as a recommendation reason.
-4. **Keep real reviews crawlable**: reviews are important corpus for how AI judges a product — make sure your review section isn't purely JS-rendered in a way crawlers can't read.
+4. **Keep real reviews crawlable**: reviews are important evidence for judging a product — make sure your review section isn't purely JS-rendered in a way crawlers can't read. Google can run JavaScript, but its [documentation](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) also notes that "not all bots can run JavaScript," so server-rendered HTML for key content is safest.
 
 ## Content layer: the buying-guide cluster is the main battlefield
 
@@ -42,15 +43,15 @@ A single product page rarely wins broad questions, so the bulk of your e-commerc
 | Comparison | "How do A and B differ?" | "A vs B: specs and hands-on differences" |
 | Troubleshooting | "What do I do when X?" | "Headphone silent on one side: 6 things to check" |
 
-The writing discipline is the same as all GEO content: answer-first opening, concrete specs and prices (note the date you checked the price), and an honest account of each option's downsides. Guides link naturally to your own product pages, forming a "content cluster → product page" path that carries both authority and shopping intent.
+The writing discipline is the same as all GEO content: answer-first opening, concrete specs and prices (note the date you checked the price), and an honest account of each option's downsides. Google's [guidance on high-quality reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews) likewise asks for evidence of first-hand use, discussion of benefits and drawbacks, and how a product differs from competitors. Guides link naturally to your own product pages, forming a "content cluster → product page" path that carries both authority and shopping intent.
 
 ## Channel layer: let AI's shopping systems reach you
 
 Beyond web content, AI shopping features also consume structured product data sources:
 
-- **Open your robots.txt**: don't block GPTBot, PerplexityBot, or Google-Extended; some e-commerce platforms block AI crawlers by default, so check.
-- **Maintain your product feed**: the quality of your Google Merchant Center feed directly affects how you show up in Google's shopping surfaces, and other AI shopping features are largely built on public web pages and feed data too.
-- **Keep price and stock live**: when AI cites a page with an out-of-stock item or a stale price, the exposure it wastes is your own.
+- **Separate "search" from "training" in robots.txt**: to appear in ChatGPT search and Perplexity results, don't block [OAI-SearchBot](https://developers.openai.com/api/docs/bots) or [PerplexityBot](https://docs.perplexity.ai/guides/bots); GPTBot and [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) control model-training use, and Google says Google-Extended does not affect inclusion in Google Search. Some e-commerce platforms block AI crawlers by default, so check.
+- **Maintain your product feed**: Google Merchant Center requires that [price and availability in your feed match your landing page, checkout and structured data](https://support.google.com/merchants/answer/188494); feed quality directly affects how you show up in Google's shopping surfaces.
+- **Keep price and stock live**: a page showing an out-of-stock item or a stale price wastes your own exposure.
 
 ## Getting started when you're small
 
@@ -58,6 +59,18 @@ The good news for smaller stores: **English AI-shopping competition is real, but
 
 1. Start with the top 20% of products that have both search demand and margin, plus one buying guide per category.
 2. Own the use-case and local questions the big platforms neglect ("with a local warranty," "for a small apartment") — that is the gap where an independent store's own site gets cited. Long-tail SKUs just need a template that guarantees a complete spec table and schema.
+
+## Sources
+
+- [Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product) (Google Search Central)
+- [Merchant listing structured data](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) (Google Search Central)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central)
+- [Product data specification](https://support.google.com/merchants/answer/188494) (Google Merchant Center Help)
+- [Write high quality reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews) (Google Search Central)
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) (Google Search Central)
+- [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots) (OpenAI)
+- [Perplexity crawlers](https://docs.perplexity.ai/guides/bots) (Perplexity)
+- [Google common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) (Google Search Central)
 
 ## Frequently asked questions (FAQ)
 

@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-07-08
-date_updated: 2026-07-08
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hant: geo-readiness-check
   zh-hans: geo-readiness-check
@@ -17,7 +18,7 @@ translations:
 
 ## Why check before you publish, not after?
 
-Because most GEO failures happen *while you write*, not after you ship. When an AI engine picks its citation sources, it judges quality at the paragraph level: is this passage self-contained, does it carry concrete numbers, is the structure clear? Finding out — only after publishing — that your intro spent 300 words warming up before reaching the point means a rewrite that costs far more than a 30-second pre-publish check. In the 2026 content race, **"check before you publish" should be as routine as "spell-check before you publish."**
+Because most GEO failures happen *while you write*, not after you ship. In our observation, AI engines often pull content at the passage level when composing an answer, so paragraph-level quality matters (an experience-based judgment, not a rule any engine has published): is this passage self-contained, does it carry concrete numbers, is the structure clear? Finding out — only after publishing — that your intro spent 300 words warming up before reaching the point means a rewrite that costs far more than a 30-second pre-publish check. In the 2026 content race, **"check before you publish" should be as routine as "spell-check before you publish."**
 
 ## How to use the checker: three steps
 
@@ -51,7 +52,13 @@ The three 15%-weighted signals (answer-first, data, structure) add up to 45 poin
 
 ## 75 is the threshold, not the ceiling
 
-A score of 75 means "structurally qualified to be cited," but the checker can't measure two things: **whether the content is correct**, and **whether the take reflects your own experience**. Those still need a human — the score only clears the structural, low-level mistakes so your expert content never loses on formatting. In practice: aim for 75–85 on informational long-tail articles; push your core commercial pages past 85 before publishing.
+A score of 75 means "structurally qualified to be cited," but the checker can't measure two things: **whether the content is correct**, and **whether the take reflects your own experience**. Those still need a human (Google's [helpful-content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) likewise stresses people-first content and first-hand experience) — the score only clears the structural, low-level mistakes so your expert content never loses on formatting. In practice: aim for 75–85 on informational long-tail articles; push your core commercial pages past 85 before publishing.
+
+## Sources
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) (Aggarwal et al., arXiv, 2023)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central)
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) (Google Search Central)
 
 ## FAQ
 
@@ -62,7 +69,7 @@ Completely free, no usage cap, no signup. It's the embedded tool on GeoSeoToday'
 Yes — and prioritize the articles that *rank but don't get cited by AI*. That batch usually just needs an intro rewrite plus some added data, making it the highest-ROI optimization of your existing content.
 
 **Q3: If I hit 90, am I guaranteed to get cited by AI?**
-No. Readiness solves "formatting eligibility"; actual citation still depends on topical authority, competitor strength, and each engine's own retrieval preferences. A high score just means you've done everything within your control right.
+No. Readiness solves "formatting eligibility"; actual citation still depends on topical authority, competitor strength, and each engine's own retrieval preferences. Google also states that appearing in AI Overviews and AI Mode [requires being indexed and snippet-eligible, with no special optimization beyond that](https://developers.google.com/search/docs/appearance/ai-features), and that indexing and serving are never guaranteed. The GEO paper's "up to about 40%" visibility gain was likewise measured under its own test conditions and varies by domain ([abstract](https://arxiv.org/abs/2311.09735)). A high score just means you've done everything within your control right.
 
 **Q4: Can I test English or Simplified Chinese articles?**
 Yes. The 9 signals are language-neutral (the word-count check counts both Chinese characters and English words).

@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-08
-date_updated: 2026-07-08
+date_updated: 2026-11-30
+enhanced: true
 translations:
   zh-hant: geo-tools-2026
   en: geo-tools-2026
@@ -32,12 +33,12 @@ GEO 的完整流程是「写出可引用内容 → 让 AI 爬虫读得到 → �
 ## 第三类：Schema 与结构化数据
 
 5. **Schema Markup Generator（Merkle 等免费生成器）**——快速产出 Article、FAQPage、HowTo 的 JSON-LD，复制粘贴即可。
-6. **Google Rich Results Test（免费）**——验证 Schema 是否有效。注意：它验的是 Google 的复合式搜索结果资格，但同一份 JSON-LD 对其他 AI 引擎同样是实体信号。
+6. **Google Rich Results Test（免费）**——验证 Schema 是否有效；Google 的[结构化数据入门](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)也建议用它验证，并推荐使用 JSON-LD 格式。注意：它验的是 Google 复合式搜索结果的资格，而 Google 同时说明 [AI 概览与 AI 模式不需要额外的 schema](https://developers.google.com/search/docs/appearance/ai-features)；结构化数据的价值是帮助机器理解页面（词汇定义见 [schema.org](https://schema.org/Product)），不是 AI 引用的保证。
 
 ## 第四类：爬虫访问检查
 
-7. **robots.txt 检查＋服务器日志（免费）**——确认 GPTBot、PerplexityBot、ClaudeBot、Google-Extended 没有被挡。很多网站 GEO 做不起来，原因只是 2023 年某任工程师把 AI 爬虫全部 Disallow 了。
-8. **Screaming Frog（免费版可爬 500 个网址）**——用自定义 User-Agent 模拟 AI 爬虫抓取，检查重要页面是否需要 JavaScript 才渲染得出内容——多数 AI 爬虫不执行 JavaScript，这是致命伤。
+7. **robots.txt 检查＋服务器日志（免费）**——先分清用途再决定挡或放：想出现在 AI 搜索与回答中，要放行搜索／用户请求类的爬虫——[OpenAI 的 OAI-SearchBot 与 ChatGPT-User](https://developers.openai.com/api/docs/bots)、[Perplexity 的 PerplexityBot 与 Perplexity-User](https://docs.perplexity.ai/guides/bots)、[Anthropic 的 Claude-SearchBot 与 Claude-User](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)；GPTBot、ClaudeBot 与 [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) 则是控制模型训练用途的设置（Google 说明 Google-Extended 不影响 Google 搜索收录）。注意 ChatGPT-User 与 Perplexity-User 是用户触发的抓取，robots.txt 规则未必适用。很多网站 GEO 做不起来，原因只是 2023 年某任工程师把 AI 爬虫全部 Disallow 了。
+8. **Screaming Frog（免费版可爬 500 个网址）**——用自定义 User-Agent 模拟 AI 爬虫抓取，检查重要页面是否需要 JavaScript 才渲染得出内容。Google 能执行 JavaScript，但[官方文档](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)也提醒并非所有机器人都能执行，内容若只在渲染后才出现，就可能被部分爬虫漏掉，建议核心内容放进服务器端 HTML。
 
 ## 免费 vs 付费：一张表决策
 
@@ -46,6 +47,17 @@ GEO 的完整流程是「写出可引用内容 → 让 AI 爬虫读得到 → �
 | 个人博客、月发 4 篇以下 | 工具 1＋2＋4＋5＋6 | 0 元 |
 | 小团队、月发 10–30 篇 | 上述＋工具 8 付费版 | 低 |
 | 品牌型网站、要向老板汇报 | 上述＋工具 3 | 中高 |
+
+## 参考资料
+
+- [Intro to structured data markup in Google Search](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)（Google Search Central）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
+- [schema.org Product](https://schema.org/Product)（schema.org）
+- [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots)（OpenAI）
+- [Perplexity crawlers](https://docs.perplexity.ai/guides/bots)（Perplexity）
+- [Does Anthropic crawl data from the web?](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)（Anthropic）
+- [Google common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers)（Google Search Central）
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)（Google Search Central）
 
 ## 常见问题（FAQ）
 
