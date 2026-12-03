@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 内容产线（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-12
-date_updated: 2026-07-12
+date_updated: 2026-12-03
+enhanced: true
 translations:
   zh-hant: ai-content-shell-mistakes
   en: ai-content-shell-mistakes
@@ -19,7 +20,7 @@ translations:
 
 AI 模型的训练目标是「生成看起来对的文字」，所以一句话的 prompt（「帮我写一篇关于 X 的文章」）得到的必然是：所有公开信息的平均值，套上标准文章格式。它不会错，也不会有用——因为**每个竞争对手用同一个模型，拿到的是几乎同一篇**。
 
-这件事有站级后果。Google 的 helpful content 系统做整站评估，2024 年起更把「规模化内容滥用」明文列入垃圾政策；AI 引擎（ChatGPT、Perplexity）挑引用来源时，也只挑「有具体信息增量」的段落。一个站累积几十篇空壳，好文章也会被拖下水。
+这件事可能有站级后果。Google 的排名系统主要以页面为单位，但也会用站级信号与分类器理解页面（[排名系统指南](https://developers.google.com/search/docs/appearance/ranking-systems-guide)）；2024 年 3 月起更把「规模化内容滥用」明文列入垃圾政策，并点名「用生成式 AI 大量产页却没有为用户增加价值」（[垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)）。至于 AI 引擎（ChatGPT、Perplexity）如何挑引用来源，各家没有公开完整规则；我们的观察是它们倾向引用有具体信息的段落。一个站累积几十篇空壳，会不会拖累好文章，Google 没有公开数字，这里是风险判断而非官方结论。
 
 ## 空壳文的 6 个特征（对照自检）
 
@@ -34,7 +35,7 @@ AI 模型的训练目标是「生成看起来对的文字」，所以一句话�
 
 ## 空壳的成因：省掉了产线的头尾
 
-空壳文不是模型的错，是产线的错。对照完整产线就看得出来省了哪里：
+空壳文不是模型的错，是产线的错。Google 对 AI 内容的立场也一致：重点是质量与是否为用户增加价值，而不是用不用 AI（[Google 的生成式 AI 内容指引](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)）。对照完整产线就看得出来省了哪里：
 
 | 产线环节 | 完整做法 | 空壳做法 |
 |---|---|---|
@@ -57,13 +58,19 @@ AI 模型的训练目标是「生成看起来对的文字」，所以一句话�
 
 不用全删。每季用 GSC 拉出 90 天零点击页面，三选一处理：意图对但内容空 → 按除壳三步补料；多篇空壳打同一意图 → 并成一篇后 301；意图根本不存在 → 删除。
 
+## 参考资料
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google 搜索中心）
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google 搜索中心）
+- [A guide to Google Search ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide)（Google 搜索中心）
+
 ## 常见问题（FAQ）
 
 **Q1：文章写得很长，还会是空壳吗？**
 会，而且长空壳更常见——AI 最擅长把 500 字的信息量摊成 3,000 字。空壳的判准是信息增量，不是字数；一篇 1,200 字、含 5 个具体数据与一个实测案例的文章，胜过 3,000 字的平均值重组。
 
 **Q2：空壳文会被 Google 惩罚吗？**
-单篇通常不会被「惩罚」，它只是沉底：不被引用、没有点击。危险在累积——站上空壳比例过高，helpful content 系统的站级评估会拖累全站，这比单页惩罚更难救。
+单篇通常不会被「惩罚」，它只是沉底：不被引用、没有点击。危险在累积——站上空壳比例过高，可能被站级信号判为低价值而拖累全站（helpful content 已并入核心排名系统，Google 未公开具体门槛），这比单页问题更难救。
 
 **Q3：怎么快速筛查全站有没有空壳？**
 两个信号交叉：GSC 里发布超过 90 天、曝光极低或零点击的页面；再抽查这些页面是否命中本文 6 特征中的 3 条以上。两者都中的页面优先处理。

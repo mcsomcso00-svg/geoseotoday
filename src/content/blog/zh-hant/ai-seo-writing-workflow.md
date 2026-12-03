@@ -6,18 +6,19 @@ intent: informational
 cluster: AI 內容產線（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-09
-date_updated: 2026-07-09
+date_updated: 2026-12-03
+enhanced: true
 translations:
   zh-hans: ai-seo-writing-workflow
   en: ai-seo-writing-workflow
 ---
 # 用 AI 寫 SEO 文章不被 Google 降權的工作流
 
-**用 AI 寫 SEO 文章不被 Google 降權的關鍵，是把「分析」與「寫作」拆給兩個不同模型，最後由真人做終審補強 E-E-A-T。** 單一模型從頭產到尾的文章，可能帶著可偵測的統計指紋（例如 Google DeepMind 的 SynthID 浮水印），也更容易變成沒有觀點的空殼文——這兩件事才是被冷處理的主因，而不是「用了 AI」本身。
+**用 AI 寫 SEO 文章不被 Google 降權的關鍵，是把「分析」與「寫作」拆給兩個不同模型，最後由真人做終審補強 E-E-A-T。** 單一模型從頭產到尾的文章，可能帶著可偵測的統計指紋（例如 Google DeepMind 的 [SynthID 浮水印](https://deepmind.google/models/synthid/)），也更容易變成沒有觀點的空殼文——這是我們整理業界實測後的推斷，而不是 Google 公開承認的降權機制。
 
 ## 先講清楚：Google 沒有禁止 AI 內容
 
-Google 官方在 2023 年就表明立場：**評判標準是內容品質，不是產出方式**。有幫助、展現 E-E-A-T 的內容，不管人寫還是 AI 寫都能排名；反過來，為了操縱排名而大量產出的低品質內容，人寫的一樣會被打。
+Google 官方在 2023 年 2 月就表明立場：**評判標準是內容品質，不是產出方式**；並明說「不是所有使用自動化（包括 AI 生成）的做法都是垃圾內容」，但以操縱排名為目的的自動化產文違反垃圾內容政策（[Google 搜尋中心，2023](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)）。有幫助、展現 E-E-A-T 的內容，不管人寫還是 AI 寫都能排名；反過來，為了操縱排名而大量產出的低品質內容，人寫的一樣會被打。Google 也提醒生成模型是預測可能的字詞序列而非檢索事實，AI 產出發布前要查證（[生成式 AI 內容指引](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)）。
 
 但官方說法和業界實測之間有一段落差。2026 年初的一則業界實測指出：20 多個新站的文章全部用 Gemini 3.0 直接產出，結果 Google 幾乎不收錄、更不用說排名；推斷原因是 SynthID 文字浮水印讓 Google 能辨識「這是 Gemini 原生輸出」。同一批站改變工作流之後，收錄與排名立刻恢復。這個落差，正是本文工作流要處理的。
 
@@ -35,7 +36,7 @@ Google 官方在 2023 年就表明立場：**評判標準是內容品質，不�
 
 | 原因 | 說明 |
 |---|---|
-| 避開單一模型指紋 | 發布文字不是分析模型的原生輸出，token 層級的浮水印模式（如 SynthID）不會落在最終稿上 |
+| 避開單一模型指紋 | 發布文字不是分析模型的原生輸出，token 層級的浮水印模式（如 SynthID）不會落在最終稿上；Google DeepMind 自己也說明，文字浮水印在文字被徹底改寫或翻譯後偵測信心會大幅下降（[DeepMind，2024](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)） |
 | 各取所長 | 分析模型擅長吃大量資料做推理；寫作模型擅長產出自然流暢的文字，兩者往往不是同一個 |
 
 還有一個平台差異要知道：**Bing 的態度相反**——業界實測同一批 Gemini 直出的文章，在 Bing 上反而受青睞，有站點單月衝破 3 萬造訪。所以拆分工作流是「Google 優先」站點的必修課；若你的市場以 Bing 為主，策略可以不同。細節見〈[Google 對 AI 內容的態度 vs Bing 的差異](/zh-hant/blog/google-vs-bing-ai-content/)〉。
@@ -52,6 +53,13 @@ Google 官方在 2023 年就表明立場：**評判標準是內容品質，不�
 ## 每種語言各跑一條產線
 
 多語言站要特別注意：**不要把一種語言的成品機器翻譯成另一種語言直接發布**。繁中、簡中、英文應各自做意圖矩陣、各自用母語大綱寫作、各自母語終審。繁簡之間也不是文字轉換而已——詞彙、案例、市場都不同。翻譯工廠式的產線正是 Google 與 AI 引擎最會降權的低端程序化 SEO。
+
+## 參考資料
+
+- [Google Search and AI-generated content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)（Google 搜尋中心，2023）
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google 搜尋中心）
+- [SynthID](https://deepmind.google/models/synthid/)（Google DeepMind）
+- [Watermarking AI-generated text and video with SynthID](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)（Google DeepMind，2024）
 
 ## 常見問題（FAQ）
 

@@ -230,3 +230,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/geo-tools-2026/
   - 简中 https://geoseotoday.com/zh-hans/blog/geo-tools-2026/
   - EN https://geoseotoday.com/en/blog/geo-tools-2026/
+
+## 2026-12-03 — Enhancement batch
+- AI 批量產文如何不變成「內容負債」 — 4 sources; helpful content system is retired into core ranking (Mar 2024), so site-level claim reframed as risk judgement; Oct 1 2026 gen-AI update could not be verified, not added
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-bulk-content-debt/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-bulk-content-debt/
+  - EN https://geoseotoday.com/en/blog/ai-bulk-content-debt/
+- AI 內容常見錯誤：article-shaped shell 空殼文 — 3 sources; same helpful-content fix, softened unsupported AI-engine citation claim
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-content-shell-mistakes/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-content-shell-mistakes/
+  - EN https://geoseotoday.com/en/blog/ai-content-shell-mistakes/
+- 用 AI 寫 SEO 文章不被 Google 降權的工作流 — 4 sources; added Google 2023 AI-content stance, SynthID rewrite nuance; framed penalty link as inference
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-seo-writing-workflow/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-seo-writing-workflow/
+  - EN https://geoseotoday.com/en/blog/ai-seo-writing-workflow/
+- 為什麼全用 Gemini 產文會被 Google 冷處理 — 5 sources; removed "only Google can detect" and "rewriting won't remove it" (DeepMind: thorough rewrite greatly lowers confidence); removed unsupported official "SynthID not a ranking signal" claim
+  - 繁中 https://geoseotoday.com/zh-hant/blog/gemini-content-indexing/
+  - 简中 https://geoseotoday.com/zh-hans/blog/gemini-content-indexing/
+  - EN https://geoseotoday.com/en/blog/gemini-content-indexing/
+- SynthID 浮水印是什麼？對 Google 收錄的影響 — 5 sources; corrected rewrite/detection claims, dated image launch (Aug 2023) and Text release (Oct 2024 via Transformers), softened "no cross-vendor watermark"
+  - 繁中 https://geoseotoday.com/zh-hant/blog/what-is-synthid/
+  - 简中 https://geoseotoday.com/zh-hans/blog/what-is-synthid/
+  - EN https://geoseotoday.com/en/blog/what-is-synthid/

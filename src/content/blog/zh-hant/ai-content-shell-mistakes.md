@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 內容產線（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-12
-date_updated: 2026-07-12
+date_updated: 2026-12-03
+enhanced: true
 translations:
   zh-hans: ai-content-shell-mistakes
   en: ai-content-shell-mistakes
@@ -19,7 +20,7 @@ translations:
 
 AI 模型的訓練目標是「生成看起來對的文字」，所以一句話的 prompt（「幫我寫一篇關於 X 的文章」）得到的必然是：所有公開資訊的平均值，套上標準文章格式。它不會錯，也不會有用——因為**每個競爭對手用同一個模型，拿到的是幾乎同一篇**。
 
-這件事有站級後果。Google 的 helpful content 系統做整站評估，2024 年起更把「規模化內容濫用」明文列入垃圾政策；AI 引擎（ChatGPT、Perplexity）挑引用來源時，也只挑「有具體資訊增量」的段落。一個站累積幾十篇空殼，好文章也會被拖下水。
+這件事可能有站級後果。Google 的排名系統主要以頁面為單位，但也會用站級訊號與分類器理解頁面（[排名系統指南](https://developers.google.com/search/docs/appearance/ranking-systems-guide)）；2024 年 3 月起更把「規模化內容濫用」明文列入垃圾政策，並點名「用生成式 AI 大量產頁卻沒有為使用者增加價值」（[垃圾內容政策](https://developers.google.com/search/docs/essentials/spam-policies)）。至於 AI 引擎（ChatGPT、Perplexity）如何挑引用來源，各家沒有公開完整規則；我們的觀察是它們傾向引用有具體資訊的段落。一個站累積幾十篇空殼，會不會拖累好文章，Google 沒有公開數字，這裡是風險判斷而非官方結論。
 
 ## 空殼文的 6 個特徵（對照自檢）
 
@@ -34,7 +35,7 @@ AI 模型的訓練目標是「生成看起來對的文字」，所以一句話�
 
 ## 空殼的成因：省掉了產線的頭尾
 
-空殼文不是模型的錯，是產線的錯。對照完整產線就看得出來省了哪裡：
+空殼文不是模型的錯，是產線的錯。Google 對 AI 內容的立場也一致：重點是品質與是否為使用者增加價值，而不是用不用 AI（[Google 的生成式 AI 內容指引](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)）。對照完整產線就看得出來省了哪裡：
 
 | 產線環節 | 完整做法 | 空殼做法 |
 |---|---|---|
@@ -57,13 +58,19 @@ AI 模型的訓練目標是「生成看起來對的文字」，所以一句話�
 
 不用全刪。每季用 GSC 拉出 90 天零點擊頁面，三選一處理：意圖對但內容空 → 按除殼三步補料；多篇空殼打同一意圖 → 併成一篇後 301；意圖根本不存在 → 刪除。處理流程詳見〈[AI 批量產文如何不變成「內容負債」](/zh-hant/blog/ai-bulk-content-debt/)〉。
 
+## 參考資料
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google 搜尋中心）
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google 搜尋中心）
+- [A guide to Google Search ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide)（Google 搜尋中心）
+
 ## 常見問題（FAQ）
 
 **Q1：文章寫得很長，還會是空殼嗎？**
 會，而且長空殼更常見——AI 最擅長把 500 字的資訊量攤成 3,000 字。空殼的判準是資訊增量，不是字數；一篇 1,200 字、含 5 個具體數據與一個實測案例的文章，勝過 3,000 字的平均值重組。
 
 **Q2：空殼文會被 Google 懲罰嗎？**
-單篇通常不會被「懲罰」，它只是沉底：不被引用、沒有點擊。危險在累積——站上空殼比例過高，helpful content 系統的站級評估會拖累全站，這比單頁懲罰更難救。
+單篇通常不會被「懲罰」，它只是沉底：不被引用、沒有點擊。危險在累積——站上空殼比例過高，可能被站級訊號判為低價值而拖累全站（helpful content 已併入核心排名系統，Google 未公開具體門檻），這比單頁問題更難救。
 
 **Q3：怎麼快速篩查全站有沒有空殼？**
 兩個訊號交叉：GSC 裡發布超過 90 天、曝光極低或零點擊的頁面；再抽查這些頁面是否命中本文 6 特徵中的 3 條以上。兩者都中的頁面優先處理。

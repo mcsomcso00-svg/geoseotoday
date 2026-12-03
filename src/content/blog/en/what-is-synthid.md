@@ -6,7 +6,8 @@ intent: informational
 cluster: AI Content
 author: GeoSeoToday
 date_published: 2026-07-09
-date_updated: 2026-07-09
+date_updated: 2026-12-03
+enhanced: true
 translations:
   zh-hant: what-is-synthid
   zh-hans: what-is-synthid
@@ -22,14 +23,14 @@ Every time a large language model produces a word, it samples from a probability
 Three defining properties:
 
 - **Invisible**: it doesn't change the meaning or hurt readability. Human readers feel nothing.
-- **Hard to wash out**: because you don't know what the pattern looks like, paraphrasing, rewording, or cutting paragraphs is not guaranteed to remove it. The field consensus is "even a rewrite may not scrub it."
-- **Detection needs a key**: only the party that holds the embedding pattern (that is, Google itself) can detect it reliably.
+- **Light rewrites don't wash it out; thorough rewrites greatly weaken it**: Google DeepMind says the watermark stays detectable after cropping, changing a few words, or mild paraphrasing, but detection confidence can drop greatly when text is thoroughly rewritten or translated ([DeepMind, 2024](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)).
+- **Detection needs the watermark configuration**: each watermarking configuration needs its own detector, and the configuration should be kept private or others may replicate the watermark ([Hugging Face explainer](https://huggingface.co/blog/synthid-text)).
 
-Google began deploying SynthID on images in 2023, then extended it to text; the output of the Gemini model family carries this watermark. In 2024 it even open-sourced part of the text watermarking tooling (SynthID Text).
+Google first used SynthID in a beta for Imagen-generated images in August 2023 ([DeepMind, 2023](https://deepmind.google/discover/blog/identifying-ai-generated-images-with-synthid/)), then extended it to text, audio and video; text output from the Gemini app and web experience carries the watermark ([Google DeepMind](https://deepmind.google/models/synthid/)). In October 2024 SynthID Text shipped in Hugging Face Transformers 4.46.0, letting developers watermark their own models' output with their own configuration ([Hugging Face, 2024](https://huggingface.co/blog/synthid-text)).
 
-## The official stance: SynthID doesn't directly affect ranking
+## The official stance: judge on quality; SynthID is a transparency tool
 
-Let's put Google's official line on the table first: **SynthID exists for "AI content transparency," not as a ranking signal. Google has also repeatedly restated that it judges content on quality, not on whether a human or an AI wrote it.** By the official account, a genuinely helpful article that happens to carry the watermark should not fail to rank because of it.
+Let's put Google's official line on the table first: **Google Search's consistent position is that it judges content on quality, not on whether a human or an AI wrote it**, and it says "not all use of automation, including AI generation, is spam" ([Google Search Central, 2023](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)). SynthID itself is designed for identifying AI content and transparency; we found no Google document that lists it as a ranking signal, and none that explicitly denies it, so "it doesn't affect ranking" is a reasonable inference, not official text. On that line of reasoning, a genuinely helpful article that happens to carry the watermark should not fail to rank because of it.
 
 ## Field observation: a new site publishing all-Gemini content saw indexing collapse to near zero
 
@@ -52,19 +53,27 @@ To be honest about it: this is a field observation and inference, not a mechanis
 
 Mind the detail on "rewriting": because the watermark pattern is unknown, having Gemini rewrite its own article may not scrub it. **Regenerating from the outline with a different model** is more reliable. For the full process, see "The AI SEO writing workflow that keeps Google from demoting you" (article coming soon).
 
+## Sources
+
+- [SynthID](https://deepmind.google/models/synthid/) (Google DeepMind)
+- [Identifying AI-generated images with SynthID](https://deepmind.google/discover/blog/identifying-ai-generated-images-with-synthid/) (Google DeepMind, 2023)
+- [Watermarking AI-generated text and video with SynthID](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/) (Google DeepMind, 2024)
+- [SynthID Text (Hugging Face blog post)](https://huggingface.co/blog/synthid-text) (Hugging Face, 2024)
+- [Google Search and AI-generated content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content) (Google Search Central, 2023)
+
 ## Frequently asked questions (FAQ)
 
 **Q1: Will SynthID get my article penalized by Google?**
-The official stance is no — SynthID is positioned as a transparency tool, not a ranking signal. But field tests have observed that new sites publishing pure Gemini content index very poorly, and recover after switching to another writing model. Know both sides, then manage the risk yourself.
+Google's public stance is that it judges quality, not how content was produced, and SynthID is positioned as an identification and transparency tool; we found no official text treating it as a ranking signal. But field tests have observed that new sites publishing pure Gemini content index very poorly, and recover after switching to another writing model. Know both sides, then manage the risk yourself.
 
 **Q2: Can I remove SynthID by rewriting a Gemini article?**
-No guarantee. The watermark is embedded in a statistical pattern in the token probabilities, and you don't know what the pattern looks like, so a rewrite may only partially dilute it. The more reliable move is to take only Gemini's analysis and outline, and have a different model produce the final prose.
+It depends how thorough the rewrite is. Google DeepMind says the watermark stays detectable after mild rewriting and only a thorough rewrite or translation greatly reduces detection confidence — and you can't tell which side of that line you're on. The more reliable move is to take only Gemini's analysis and outline, and have a different model produce the final prose.
 
 **Q3: Do ChatGPT and Claude outputs also carry SynthID?**
-No. SynthID is Google DeepMind's technology, used on Gemini and other Google models. Other companies have their own research directions, but as of 2026 there is no unified cross-vendor text watermark.
+No. SynthID is Google DeepMind's technology, used on Gemini and other Google models. Other companies have their own research directions, but as of writing we found no unified cross-vendor text watermark.
 
 **Q4: Is there a tool ordinary people can use to detect SynthID?**
-Reliable detection needs the key pattern used at embedding time, which effectively means only Google can do it. The "AI content detectors" on the market guess from stylometric statistics — a different thing entirely from SynthID, and with a far higher false-positive rate.
+Each watermark configuration needs its own detector, so people who don't hold the configuration can't detect it reliably (see the [Hugging Face explainer](https://huggingface.co/blog/synthid-text)). The "AI content detectors" on the market guess from stylometric statistics — a different thing entirely from SynthID, and with a far higher false-positive rate.
 
 ---
 

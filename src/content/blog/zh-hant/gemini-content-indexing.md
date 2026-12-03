@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 內容產線（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-09
-date_updated: 2026-07-09
+date_updated: 2026-12-03
+enhanced: true
 translations:
   zh-hans: gemini-content-indexing
   en: gemini-content-indexing
@@ -29,19 +30,19 @@ translations:
 
 ## 推斷的機制：SynthID 文字浮水印
 
-Gemini 的輸出帶有 Google DeepMind 的 SynthID 文字浮水印：生成時微調 token 機率分布，嵌入人眼不可見、但持有金鑰者可統計偵測的模式。這帶來兩個推論：
+Google 說明 Gemini app 與網頁版的文字輸出會加上 SynthID 浮水印：生成時微調 token 的機率分數，嵌入人眼不可見的模式（[Google DeepMind](https://deepmind.google/models/synthid/)）。偵測則要對照浮水印的設定，每組設定需要各自的偵測器（[Hugging Face 說明](https://huggingface.co/blog/synthid-text)）。這帶來兩個推論：
 
-1. **Google 是全世界唯一能 100% 確認「這是 Gemini 寫的」的搜尋引擎**——因為金鑰在它手上。
-2. **改寫不保證洗得掉**——模式未知，重寫可能只是稀釋，不是移除。
+1. **Google 握有自家浮水印的設定，理論上最有條件偵測 Gemini 輸出**——但 Google 沒有公開說明搜尋系統是否、如何使用它。
+2. **輕度改寫通常洗不掉，徹底改寫則會大幅降低偵測信心**——Google DeepMind 的說明是，小幅編輯與輕度改寫後浮水印仍可偵測，但文字被徹底改寫或翻譯時，信心分數可能大幅下降（[DeepMind，2024](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)）。
 
-要強調的是：Google 官方立場是 SynthID 不直接影響排名，評判內容看品質不看產出方式。實測觀察與官方口徑不一致時，合理的解讀是「Google 可能對『新站＋大量純 AI 原生內容』這個組合特別保守」，而不是「AI 內容一律出局」。詳細機制見〈[SynthID 浮水印是什麼？](/zh-hant/blog/what-is-synthid/)〉。
+要強調的是：Google 公開的一貫立場是評判內容看品質、不看產出方式（[Google 搜尋中心，2023](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)），我們沒有找到 Google 說 SynthID 是排名訊號或不是排名訊號的官方文字，所以下面都是實測推斷。實測觀察與官方口徑不一致時，合理的解讀是「Google 可能對『新站＋大量純 AI 原生內容』這個組合特別保守」，而不是「AI 內容一律出局」。詳細機制見〈[SynthID 浮水印是什麼？](/zh-hant/blog/what-is-synthid/)〉。
 
 ## 不只浮水印：純 Gemini 直出的另外兩個弱點
 
 就算浮水印因素不存在，全用單一模型直出仍有結構性問題：
 
 - **文風指紋單一**：整個站幾百篇文章共用同一種句式節奏與用詞偏好，對任何做統計的系統來說都很顯眼。
-- **內容同質化**：沒有人工終審注入第一手經驗與真實數據的文章，容易變成「長得像文章的空殼」——這種內容不管誰寫的，Google 的 helpful content 系統都會壓。
+- **內容同質化**：沒有人工終審注入第一手經驗與真實數據的文章，容易變成「長得像文章的空殼」——這種內容不管誰寫的，都不符合 Google 對「為使用者增加價值」的要求（[生成式 AI 內容指引](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)）。
 
 所以正確的歸因是：**冷處理 = 可辨識的純 AI 原生輸出 ×（可能的）浮水印訊號 × 缺乏人工價值注入**。三個一起修，才是完整解法。
 
@@ -56,6 +57,14 @@ Gemini 的輸出帶有 Google DeepMind 的 SynthID 文字浮水印：生成時�
 
 驗證方法很簡單：**每種模型組合先發 3–5 篇，watch GSC 的收錄與排名 2–4 週，留下有被收錄的組合**。用小成本實驗代替信仰。
 
+## 參考資料
+
+- [SynthID](https://deepmind.google/models/synthid/)（Google DeepMind）
+- [Watermarking AI-generated text and video with SynthID](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)（Google DeepMind，2024）
+- [SynthID Text（Hugging Face 部落格文章）](https://huggingface.co/blog/synthid-text)（Hugging Face，2024）
+- [Google Search and AI-generated content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)（Google 搜尋中心，2023）
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google 搜尋中心）
+
 ## 常見問題（FAQ）
 
 **Q1：是不是代表 Gemini 不能用在 SEO？**
@@ -65,7 +74,7 @@ Gemini 的輸出帶有 Google DeepMind 的 SynthID 文字浮水印：生成時�
 實測樣本是新站。有歷史信任度的老站容錯空間可能較大，但沒有公開數據能保證，穩妥做法仍是拆分工作流。
 
 **Q3：把 Gemini 文章丟給 Gemini 改寫有用嗎？**
-風險高。浮水印嵌在 token 機率模式裡，同一個模型改寫大概率還是帶著同樣的模式。要換就換一個不同廠商的模型從大綱重寫。
+風險高。浮水印嵌在 token 機率模式裡，Google DeepMind 表示輕度改寫後仍可偵測，只有徹底改寫才會大幅降低信心；而讓 Gemini 自己改寫，通常仍會沿用它的取樣偏好。要換就換一個不同廠商的模型從大綱重寫。
 
 **Q4：怎麼知道我的站有沒有被冷處理？**
 看 GSC：發布 2–4 週後收錄比例明顯偏低（例如低於一半）、已收錄頁面幾乎零曝光，就值得懷疑。先排除技術問題（robots、noindex、sitemap），再檢討內容產線。

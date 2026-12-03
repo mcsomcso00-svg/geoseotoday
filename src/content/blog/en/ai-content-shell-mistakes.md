@@ -6,7 +6,8 @@ intent: informational
 cluster: AI Content
 author: GeoSeoToday
 date_published: 2026-07-12
-date_updated: 2026-07-12
+date_updated: 2026-12-03
+enhanced: true
 translations:
   zh-hant: ai-content-shell-mistakes
   zh-hans: ai-content-shell-mistakes
@@ -19,7 +20,7 @@ translations:
 
 A model is trained to produce "text that looks right." So a one-line prompt — "write me an article about X" — inevitably returns the average of everything publicly known on the topic, poured into a standard article shape. It won't be wrong, and it won't be useful, because **every competitor prompting the same model gets back nearly the same piece.**
 
-That has consequences at the site level, not just the page level. Google's helpful content system evaluates a whole site, and since 2024 it has written "scaled content abuse" into its spam policies by name. AI engines like ChatGPT and Perplexity, when they pick which sources to cite, only pull the passages that add specific information. A site that piles up a few dozen shells drags its good articles down with them.
+That may have consequences at the site level, not just the page level. Google's ranking systems mainly work per page but also use site-wide signals and classifiers to understand pages ([ranking systems guide](https://developers.google.com/search/docs/appearance/ranking-systems-guide)); since March 2024 Google has written "scaled content abuse" into its spam policies by name, citing "using generative AI tools to generate many pages without adding value for users" ([spam policies](https://developers.google.com/search/docs/essentials/spam-policies)). As for how AI engines like ChatGPT and Perplexity pick sources to cite, none of them publishes full rules; our observation is that they tend to cite passages with specific information. Whether a pile of a few dozen shells drags good articles down, Google has not published numbers — this is a risk judgment, not an official conclusion.
 
 ## The 6 tells of a shell (run this self-check)
 
@@ -34,7 +35,7 @@ Three or more hits: it's a shell.
 
 ## Why shells happen: the front and back of the line got cut
 
-A shell isn't the model's fault — it's the production line's fault. Lay it next to a complete line and you can see exactly which stages got skipped:
+A shell isn't the model's fault — it's the production line's fault. Google's position is consistent here too: what matters is quality and whether the page adds value for users, not whether AI was used ([Google's guidance on generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)). Lay it next to a complete line and you can see exactly which stages got skipped:
 
 | Line stage | The complete version | The shell version |
 |---|---|---|
@@ -57,13 +58,19 @@ The three steps add about 30 minutes, but that 30 minutes is the line between "p
 
 You don't have to delete them all. Each quarter, pull your 90-day zero-click pages from Search Console and sort each one into three buckets: intent is right but the content is empty → run the three de-shelling steps and add substance; several shells hitting the same intent → merge into one and 301 the rest; the intent doesn't exist at all → delete.
 
+## Sources
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies) (Google Search Central)
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) (Google Search Central)
+- [A guide to Google Search ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide) (Google Search Central)
+
 ## Frequently asked questions (FAQ)
 
 **Q1: My article is very long — can it still be a shell?**
 Yes, and long shells are more common — AI is at its best spreading 500 words of information across 3,000. The test for a shell is added information, not word count. A 1,200-word piece with 5 concrete data points and one tested case beats a 3,000-word remix of the average every time.
 
 **Q2: Will Google penalize a shell?**
-A single page usually isn't "penalized" — it just sinks: no citations, no clicks. The danger is accumulation. When the share of shells on a site gets too high, the helpful content system's site-level evaluation drags the whole domain down, and that's much harder to recover from than a single-page penalty.
+A single page usually isn't "penalized" — it just sinks: no citations, no clicks. The danger is accumulation. When the share of shells on a site gets too high, site-wide signals may mark the domain as low-value and drag the whole site down (the helpful content system has been folded into the core ranking systems, and Google has not published a specific threshold), and that's much harder to recover from than a single-page problem.
 
 **Q3: How do I quickly screen a whole site for shells?**
 Cross two signals: in Search Console, pages that have been live over 90 days with near-zero impressions or zero clicks; then spot-check whether those pages hit 3 of the 6 tells above. Deal with the pages that trip both first.
