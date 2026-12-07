@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 内容产线（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-11
-date_updated: 2026-07-11
+date_updated: 2026-12-07
+enhanced: true
 translations:
   zh-hant: intent-matrix-method
   en: intent-matrix-method
@@ -19,7 +20,7 @@ translations:
 
 人脑想题目，想到第 20 个就开始重复；而一个利基市场的真实搜索意图，往往有 200–500 个以上。缺口出在维度：你想的是「主题」，但搜索者带着「主题＋想做的动作＋自己的场景」在搜。「Schema」是一个主题；「Schema 新手教程」「电商网站的 Schema 常见错误」「Schema 工具推荐 2026」是三个不同的搜索意图，各值一篇文章。
 
-意图矩阵的原则是**广度优先，先不管搜索量**——长尾文的任务是覆盖主题地图、建立实体权威，不是单篇抢流量。这也正是 AI 产线的用武之地：几百篇的量，人力写不动，AI 写得动。
+意图矩阵的原则是**广度优先，先不管搜索量**——长尾文的任务是覆盖主题地图、建立实体权威，不是单篇抢流量。这也正是 AI 产线的用武之地：几百篇的量，人力写不动，AI 写得动。但要留意界线：Google 的垃圾内容政策指出，[用生成式 AI 工具产出大量没有附加价值的页面，可能构成大规模内容滥用](https://developers.google.com/search/docs/essentials/spam-policies)；官方 [AI 内容指引](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)也要求聚焦准确、质量与相关性。矩阵决定「写什么」，每一篇仍要有真实的附加价值，否则题库越大风险越大。
 
 ## 矩阵公式：主题 × 动作 × 场景
 
@@ -49,10 +50,16 @@ translations:
 
 繁中、简中、英文的搜索者，用的词、问的问题、在意的场景都不同。正确做法是**每种语言用该语言的市场认知各自重跑一次矩阵**，而不是把繁中题库翻译过去。翻译出来的题库会包含该市场根本没人搜的题目，写了全是负债。
 
+## 参考资料
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google 搜索中心）
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google 搜索中心）
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)（Google 搜索中心）
+
 ## 常见问题（FAQ）
 
 **Q1：矩阵展开的题目，不查搜索量就直接写吗？**
-是的，这套方法刻意广度优先。长尾题目的个别搜索量本来就低到工具测不准，但几百篇加总的主题覆盖度，会转化成整个网域的实体权威，再由 Boss 页收割。
+是的，这套方法刻意广度优先。长尾题目的个别搜索量本来就低到工具测不准，我们的假设是，几百篇加总的主题覆盖度能累积整个网域的主题权威，再由 Boss 页收割（这是本站的经验判断，并非 Google 官方说法；前提是每篇都有实质价值）。
 
 **Q2：矩阵会不会生出互相蚕食的题目？**
 会，所以展开后要人工快筛：两格若指向同一个搜索意图（例如「GEO 是什么」和「GEO 定义」），并成一格。筛完的矩阵本身就是最好的防蚕食地图——每篇的意图边界都是明确的。

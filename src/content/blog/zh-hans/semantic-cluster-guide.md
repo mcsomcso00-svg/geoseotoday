@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 内容产线（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-11
-date_updated: 2026-07-11
+date_updated: 2026-12-07
+enhanced: true
 translations:
   zh-hant: semantic-cluster-guide
   en: semantic-cluster-guide
@@ -19,8 +20,8 @@ translations:
 
 搜索引擎与 AI 引擎评估的不只是单页，还有**整个域名对某主题的覆盖深度**（topical authority）。一个站东写一篇西写一篇，每篇都在孤军奋战；同样 30 篇如果全部围绕同一主题、互相链接、指向同一个转化页，效果完全不同：
 
-- 对 Google：密集的主题覆盖＋合理内链 = 这个站是该主题的权威来源。
-- 对 AI 引擎（ChatGPT、Perplexity、AI Overview）：实体（品牌）与主题的关联被反复确认，引用概率上升。
+- 对 Google：官方文档说明[内部链接帮助 Google 找到页面、理解相关性](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)（每个重要页面都应至少有一个站内链接指向它，锚文字要具描述性）。「主题权威」是 SEO 业界的说法，并非 Google 文档中的正式机制，下面的集群策略是我们据此做的经验假设。
+- 对 AI 引擎：Google 表示 [AI Overviews／AI Mode 建立在核心搜索排名与质量系统之上](https://developers.google.com/search/docs/appearance/ai-features)，没有另外的特殊优化；至于 ChatGPT、Perplexity 是否因集群而更常引用，目前没有官方说法。
 - 对商业目标：农文各自吸长尾流量与权重，最后都汇进能转化的 Boss 页。
 
 ## 集群的三层结构
@@ -61,6 +62,12 @@ AI 农文之所以名声差，是因为多数人只用 AI 做「量」。正确�
 
 顺序上「先农文、后支柱页」比较顺——支柱页需要总整理已存在的内容。
 
+## 参考资料
+
+- [Link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)（Google 搜索中心）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google 搜索中心）
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google 搜索中心）
+
 ## 常见问题（FAQ）
 
 **Q1：一个集群要几篇文章才够？**
@@ -73,7 +80,7 @@ AI 农文之所以名声差，是因为多数人只用 AI 做「量」。正确�
 跟你商业模式最近的那个。集群的终点是 Boss 页转化，离钱最近的主题优先做厚，再做第二个。两个做厚的集群，胜过五个各三篇的半成品。
 
 **Q4：AI 农文会不会被 Google 判定为垃圾？**
-Google 打的是「规模化的无价值内容」，不是 AI 本身。每篇有明确意图、经真人终审、内链有方向的集群农文，是正常的内容策略；模板灌字、无人审核的才是垃圾。
+Google 打的是[「规模化的无价值内容」](https://developers.google.com/search/docs/essentials/spam-policies)（包含用生成式 AI 大量产出没有附加价值的页面），不是 AI 本身。每篇有明确意图、经真人终审、内链有方向的集群农文，是正常的内容策略；模板灌字、无人审核的才是垃圾。
 
 ---
 

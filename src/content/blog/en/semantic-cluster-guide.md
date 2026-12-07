@@ -6,7 +6,8 @@ intent: informational
 cluster: AI Content
 author: GeoSeoToday
 date_published: 2026-07-11
-date_updated: 2026-07-11
+date_updated: 2026-12-07
+enhanced: true
 translations:
   zh-hant: semantic-cluster-guide
   zh-hans: semantic-cluster-guide
@@ -19,8 +20,8 @@ translations:
 
 Search engines and AI engines don't just evaluate a single page — they weigh **how deeply your whole domain covers a topic** (topical authority). A site that writes one article here and another there leaves each piece fighting alone. The same 30 articles, if they all orbit one topic, link to each other, and point at one conversion page, behave completely differently:
 
-- **For Google:** dense topical coverage plus sensible internal links = this site is an authoritative source on the topic.
-- **For AI engines (ChatGPT, Perplexity, AI Overview):** the link between the entity (your brand) and the topic gets confirmed over and over, and your odds of being cited rise.
+- **For Google:** its documentation says [internal links help Google find pages and understand relevance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) (every page you care about should be linked from at least one other page, with descriptive anchor text). "Topical authority" is an industry term, not a formal mechanism in Google's docs; the cluster strategy below is our working hypothesis built on that.
+- **For AI engines:** Google says [AI Overviews and AI Mode are rooted in its core ranking and quality systems](https://developers.google.com/search/docs/appearance/ai-features), with no separate special optimization. Whether ChatGPT or Perplexity cite you more often because of a cluster has no official confirmation.
 - **For your business goals:** each article pulls in its own long-tail traffic and authority, and it all flows into a Boss page that can convert.
 
 ## The three-layer structure of a cluster
@@ -61,6 +62,12 @@ In other words: **AI handles scale, the cluster structure handles direction, and
 
 Doing "articles first, pillar page last" flows better — the pillar page needs to summarize content that already exists.
 
+## Sources
+
+- [Link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) (Google Search Central)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central)
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies) (Google Search Central)
+
 ## Frequently asked questions (FAQ)
 
 **Q1: How many articles does a cluster need?**
@@ -73,7 +80,7 @@ An article answers one narrow question (e.g. "what is SynthID"), 1,200–2,000 w
 The one closest to your business model. A cluster's endpoint is a Boss-page conversion, so build the topic nearest the money out thick first, then do the second. Two thick clusters beat five half-finished ones of three articles each.
 
 **Q4: Will Google flag AI-farmed articles as spam?**
-Google targets "scaled content with no value," not AI itself. A cluster of articles — each with a clear intent, each finalized by a human, each with directional internal links — is a normal content strategy; templated word-stuffing with no human review is the spam.
+Google targets [scaled content abuse](https://developers.google.com/search/docs/essentials/spam-policies) (including using generative AI to produce many pages without adding value), not AI itself. A cluster of articles — each with a clear intent, each finalized by a human, each with directional internal links — is a normal content strategy; templated word-stuffing with no human review is the spam.
 
 ---
 

@@ -6,7 +6,8 @@ intent: informational
 cluster: AI Content
 author: GeoSeoToday
 date_published: 2026-07-11
-date_updated: 2026-07-11
+date_updated: 2026-12-07
+enhanced: true
 translations:
   zh-hant: intent-matrix-method
   zh-hans: intent-matrix-method
@@ -19,7 +20,7 @@ translations:
 
 The human brain starts repeating itself around idea number 20 — yet the genuine search intent inside a single niche often runs to 200–500 distinct queries. The gap is one of dimensions: you think in "topics," but searchers arrive carrying "a topic + the action they want to take + their own context." "Schema" is one topic; "Schema tutorial for beginners," "common Schema mistakes on ecommerce sites," and "best Schema tools 2026" are three different search intents, each worth its own article.
 
-The guiding principle of the intent matrix is **breadth first, ignore search volume for now** — the job of a long-tail article is to cover the topic map and build entity authority, not to win traffic on its own. And this is exactly where an AI pipeline earns its keep: hundreds of articles is more than human writers can carry, but AI can.
+The guiding principle of the intent matrix is **breadth first, ignore search volume for now** — the job of a long-tail article is to cover the topic map and build entity authority, not to win traffic on its own. And this is exactly where an AI pipeline earns its keep: hundreds of articles is more than human writers can carry, but AI can. Mind the boundary, though: Google's spam policies say that [using generative AI tools to produce many pages without adding value for users may amount to scaled content abuse](https://developers.google.com/search/docs/essentials/spam-policies), and its [guidance on AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) asks you to focus on accuracy, quality and relevance. The matrix decides *what* to write; every article still needs real added value, or a bigger topic bank just means bigger risk.
 
 ## The matrix formula: topic × action × context
 
@@ -49,10 +50,16 @@ The key discipline: **one cell, one article — never merge cells.** Cramming "b
 
 Traditional Chinese, Simplified Chinese, and English searchers use different words, ask different questions, and care about different contexts. The correct approach is to **rerun the matrix once per language using that language's market knowledge** — not to translate the Traditional Chinese idea bank across. A translated idea bank will include topics that nobody in that market actually searches for, and writing them is pure debt.
 
+## Sources
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies) (Google Search Central)
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) (Google Search Central)
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) (Google Search Central)
+
 ## Frequently asked questions (FAQ)
 
 **Q1: Do you write the matrix-expanded topics straight away without checking search volume?**
-Yes — this method is deliberately breadth-first. The individual search volume of a long-tail topic is inherently too low for tools to measure reliably, but the aggregate topical coverage of hundreds of articles converts into entity authority across the whole domain, which the Boss pages then harvest.
+Yes — this method is deliberately breadth-first. The individual search volume of a long-tail topic is inherently too low for tools to measure reliably, but our working hypothesis is that the aggregate topical coverage of hundreds of articles builds topical authority across the whole domain, which the Boss pages then harvest (that is our own experience-based judgement, not a Google statement, and it assumes every article carries real value).
 
 **Q2: Won't the matrix generate topics that cannibalize each other?**
 It can, which is why you run a fast human pass after expansion: if two cells point at the same search intent (e.g. "what is GEO" and "GEO definition"), merge them into one. A pruned matrix is itself the best anti-cannibalization map — every article's intent boundary is explicit.

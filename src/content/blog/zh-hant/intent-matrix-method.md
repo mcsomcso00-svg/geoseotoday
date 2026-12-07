@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 內容產線（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-11
-date_updated: 2026-07-11
+date_updated: 2026-12-07
+enhanced: true
 translations:
   zh-hans: intent-matrix-method
   en: intent-matrix-method
@@ -19,7 +20,7 @@ translations:
 
 人腦想題目，想到第 20 個就開始重複；而一個利基市場的真實搜尋意圖，往往有 200–500 個以上。缺口出在維度：你想的是「主題」，但搜尋者帶著「主題＋想做的動作＋自己的情境」在搜。「Schema」是一個主題；「Schema 新手教學」「電商網站的 Schema 常見錯誤」「Schema 工具推薦 2026」是三個不同的搜尋意圖，各值一篇文章。
 
-意圖矩陣的原則是**廣度優先，先不管搜尋量**——長尾文的任務是覆蓋主題地圖、建立實體權威，不是單篇搶流量。這也正是 AI 產線的用武之地：幾百篇的量，人力寫不動，AI 寫得動。
+意圖矩陣的原則是**廣度優先，先不管搜尋量**——長尾文的任務是覆蓋主題地圖、建立實體權威，不是單篇搶流量。這也正是 AI 產線的用武之地：幾百篇的量，人力寫不動，AI 寫得動。但要留意界線：Google 的垃圾內容政策指出，[用生成式 AI 工具產出大量沒有附加價值的頁面，可能構成大規模內容濫用](https://developers.google.com/search/docs/essentials/spam-policies)；官方[AI 內容指引](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)也要求聚焦準確、品質與相關性。矩陣決定「寫什麼」，每一篇仍要有真實的附加價值，否則題庫越大風險越大。
 
 ## 矩陣公式：主題 × 動作 × 情境
 
@@ -49,10 +50,16 @@ translations:
 
 繁中、簡中、英文的搜尋者，用的詞、問的問題、在意的情境都不同。正確做法是**每種語言用該語言的市場認知各自重跑一次矩陣**，而不是把繁中題庫翻譯過去。翻譯出來的題庫會包含該市場根本沒人搜的題目，寫了全是負債。
 
+## 參考資料
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google 搜尋中心）
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google 搜尋中心）
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)（Google 搜尋中心）
+
 ## 常見問題（FAQ）
 
 **Q1：矩陣展開的題目，不查搜尋量就直接寫嗎？**
-是的，這套方法刻意廣度優先。長尾題目的個別搜尋量本來就低到工具測不準，但幾百篇加總的主題覆蓋度，會轉化成整個網域的實體權威，再由 Boss 頁收割。
+是的，這套方法刻意廣度優先。長尾題目的個別搜尋量本來就低到工具測不準，我們的假設是，幾百篇加總的主題覆蓋度能累積整個網域的主題權威，再由 Boss 頁收割（這是本站的經驗判斷，並非 Google 官方說法；前提是每篇都有實質價值）。
 
 **Q2：矩陣會不會生出互相蠶食的題目？**
 會，所以展開後要人工快篩：兩格若指向同一個搜尋意圖（例如「GEO 是什麼」和「GEO 定義」），併成一格。篩完的矩陣本身就是最好的防蠶食地圖——每篇的意圖邊界都是明確的。

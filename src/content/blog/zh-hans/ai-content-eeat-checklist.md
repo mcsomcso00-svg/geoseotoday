@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 内容产线（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-11
-date_updated: 2026-07-11
+date_updated: 2026-12-07
+enhanced: true
 translations:
   zh-hant: ai-content-eeat-checklist
   en: ai-content-eeat-checklist
@@ -17,9 +18,9 @@ translations:
 
 ## 为什么终审是红线，不是选配
 
-E-E-A-T（Experience 经验、Expertise 专业、Authoritativeness 权威、Trustworthiness 信任）是 Google 质量评估的核心框架，其中 2022 年新增的「经验」正是 AI 的死穴：**模型没摸过你的产品、没接过你的客户、没踩过你踩的坑**。AI 初稿再流畅，都只是公开信息的重组——每个竞争对手用同一个模型，拿到的是几乎同一份重组。
+E-E-A-T（Experience 经验、Expertise 专业、Authoritativeness 权威、Trustworthiness 信任）是 Google 用来[评估内容质量的框架](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)——Google 明确表示 E-E-A-T 本身不是特定的排名因素，其中「信任」最重要，但它描述的是 Google 系统想奖励的内容特质。[2022 年 12 月新增的「经验」](https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t)（内容出自有第一手生活经验的人）正是 AI 的死穴：**模型没摸过你的产品、没接过你的客户、没踩过你踩的坑**。AI 初稿再流畅，都只是公开信息的重组——每个竞争对手用同一个模型，拿到的是几乎同一份重组。
 
-终审注入的第一手材料（实测数据、价格区间、规格限制、客户真正会问的问题），是站上唯一无法被复制的部分，也是 AI 引擎决定「引用你而不是别人」的依据。跳过终审的产线，产出的是空壳文——长得像文章，但谁都不需要。
+终审注入的第一手材料（实测数据、价格区间、规格限制、客户真正会问的问题），是站上唯一无法被复制的部分；Google 的指引也把「第一手专业与知识深度」列为以人为本内容的信号，并建议说明内容如何制作（包含是否使用 AI）。AI 引擎是否因此更常引用你，目前没有官方说法，这点属本站推论。跳过终审的产线，产出的是空壳文——长得像文章，但谁都不需要。
 
 ## 终审清单：12 项，三个区块
 
@@ -56,6 +57,13 @@ E-E-A-T（Experience 经验、Expertise 专业、Authoritativeness 权威、Trus
 | 合计 | 约 30–45 分钟／篇 |
 
 对照从零手写一篇的 3–5 小时，整条产线仍省下一半以上时间——这就是「AI 省 50%」的实际样貌。想压到 10 分钟以下的人，省下的时间之后会用内容负债的形式加倍还回去。
+
+## 参考资料
+
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)（Google 搜索中心）
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google 搜索中心）
+- [Google Search and AI-generated content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)（Google 搜索中心，2023）
+- [Our latest update to the quality rater guidelines: E-A-T gets an extra E for Experience](https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t)（Google 搜索中心，2022）
 
 ## 常见问题（FAQ）
 

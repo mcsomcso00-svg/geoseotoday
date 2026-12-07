@@ -252,3 +252,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/what-is-synthid/
   - 简中 https://geoseotoday.com/zh-hans/blog/what-is-synthid/
   - EN https://geoseotoday.com/en/blog/what-is-synthid/
+
+## 2026-12-07 — Enhancement batch
+- Google 對 AI 內容的態度 vs Bing 的差異 — 4 sources; removed unsupported "SynthID not a ranking signal" and "only Google can detect" claims, replaced Bing "ChatGPT search layer" claim, Bing guidelines now target content lacking editorial oversight
+  - 繁中 https://geoseotoday.com/zh-hant/blog/google-vs-bing-ai-content/
+  - 简中 https://geoseotoday.com/zh-hans/blog/google-vs-bing-ai-content/
+  - EN https://geoseotoday.com/en/blog/google-vs-bing-ai-content/
+- 拆分工作流：分析與寫作為何要用不同模型 — 4 sources; corrected SynthID rewrite robustness (thorough rewrite/translation lowers confidence), removed retired helpful-content-system reference, softened translation and SynthID-vendor claims
+  - 繁中 https://geoseotoday.com/zh-hant/blog/split-model-workflow/
+  - 简中 https://geoseotoday.com/zh-hans/blog/split-model-workflow/
+  - EN https://geoseotoday.com/en/blog/split-model-workflow/
+- AI 產文後的人工終審清單（E-E-A-T 補強） — 4 sources; E-E-A-T is not a direct ranking factor (trust most important), Experience added Dec 2022, AI-engine citation claim labelled as inference
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-content-eeat-checklist/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-content-eeat-checklist/
+  - EN https://geoseotoday.com/en/blog/ai-content-eeat-checklist/
+- 意圖矩陣：用公式讓 AI 產出幾百篇長尾文 — 3 sources; added scaled-content-abuse boundary, entity-authority claim labelled as own hypothesis
+  - 繁中 https://geoseotoday.com/zh-hant/blog/intent-matrix-method/
+  - 简中 https://geoseotoday.com/zh-hans/blog/intent-matrix-method/
+  - EN https://geoseotoday.com/en/blog/intent-matrix-method/
+- 語意集群怎麼建？AI 農文的正確用法 — 3 sources; "topical authority" labelled as industry term not Google mechanism, removed unsupported ChatGPT/Perplexity citation-boost claim, linked Google internal-link guidance
+  - 繁中 https://geoseotoday.com/zh-hant/blog/semantic-cluster-guide/
+  - 简中 https://geoseotoday.com/zh-hans/blog/semantic-cluster-guide/
+  - EN https://geoseotoday.com/en/blog/semantic-cluster-guide/

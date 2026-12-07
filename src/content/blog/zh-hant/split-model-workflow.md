@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 內容產線（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-10
-date_updated: 2026-07-10
+date_updated: 2026-12-07
+enhanced: true
 translations:
   zh-hans: split-model-workflow
   en: split-model-workflow
@@ -17,7 +18,7 @@ translations:
 
 ## 為什麼要拆？兩個理由
 
-**理由一：避開單一模型的指紋與浮水印。** Gemini 的輸出帶有 Google DeepMind 的 SynthID 文字浮水印（以 token 機率模式嵌入，改寫不保證洗得掉）。2026 年初的業界實測顯示，20 多個新站全用 Gemini 3.0 直出文章，Google 幾乎不收錄；改成拆分工作流後收錄排名立刻恢復。就算不談浮水印，整站幾百篇共用同一模型的句式節奏，統計上也非常顯眼。
+**理由一：避開單一模型的指紋與浮水印。** Google DeepMind 的 [SynthID Text 浮水印](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)在生成時微調 token 的機率分佈；官方說明它能承受裁剪、改幾個字與輕度改寫，但文字被徹底改寫或翻譯後，偵測信心會大幅下降，且它「並非萬靈丹」。2026 年初的業界實測顯示，20 多個新站全用 Gemini 3.0 直出文章，Google 幾乎不收錄；改成拆分工作流後收錄排名立刻恢復。就算不談浮水印，整站幾百篇共用同一模型的句式節奏，統計上也非常顯眼。
 
 **理由二：各取所長。** 分析和寫作是兩種不同的能力：
 
@@ -49,13 +50,13 @@ translations:
 業界實測還有一個反直覺的發現：**Bing 的偏好和 Google 相反**，同一批 Gemini 直出文章在 Bing 表現很好，部分站點單月流量破 3 萬。所以：
 
 - **Google 優先**的語言／站點 → 一律拆分（分析模型 ≠ 寫作模型）。
-- **Bing 優先** → Gemini 直出目前反而受青睞，可以不拆。
+- **Bing 優先** → 實測中 Gemini 直出表現不錯，可以不拆（但 Bing 指南已表明缺乏編輯審核的內容可能不被索引，見〈Google vs Bing〉一文）。
 
 判斷依據是你的目標市場流量來源，不是個人喜好。兩個引擎的態度差異，完整分析見〈[Google 對 AI 內容的態度 vs Bing 的差異](/zh-hant/blog/google-vs-bing-ai-content/)〉。
 
 ## 拆分不等於免終審
 
-拆分工作流解決的是「指紋」問題，解決不了「空殼」問題。業界實測者自己也強調：AI 幫他省了約 50% 時間，每篇仍親自審過。終審要做的事——查證數字、注入第一手經驗、補上客戶真正會問的問題——是任何模型組合都給不了的 E-E-A-T。跳過終審的拆分產線，產出的只是「換了文風的空殼」，遲早被 helpful content 系統處理。
+拆分工作流解決的是「指紋」問題，解決不了「空殼」問題。業界實測者自己也強調：AI 幫他省了約 50% 時間，每篇仍親自審過。終審要做的事——查證數字、注入第一手經驗、補上客戶真正會問的問題——是任何模型組合都給不了的 E-E-A-T。跳過終審的拆分產線，產出的只是「換了文風的空殼」，遲早會撞上 Google 的[大規模內容濫用政策](https://developers.google.com/search/docs/essentials/spam-policies)（該政策點名「用生成式 AI 工具產出大量沒有附加價值的頁面」）。
 
 ## 快速自檢：你的產線拆對了嗎
 
@@ -66,10 +67,17 @@ translations:
 
 四題全是，才算真的拆分。
 
+## 參考資料
+
+- [Watermarking AI-generated text and video with SynthID](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)（Google DeepMind，2024）
+- [SynthID](https://deepmind.google/models/synthid/)（Google DeepMind）
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google 搜尋中心）
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google 搜尋中心）
+
 ## 常見問題（FAQ）
 
 **Q1：分析和寫作用同一家公司的兩個模型可以嗎？**
-風險看廠商。SynthID 目前用在 Google 自家模型上，所以「Gemini 分析＋Gemini Flash 寫作」等於沒拆；跨廠商（例如 Gemini 分析＋Claude 寫作）才達到拆分的目的。
+風險看廠商。SynthID 是 Google 的技術（官方頁面稱部分合作夥伴也已採用），所以「Gemini 分析＋Gemini Flash 寫作」等於沒拆；跨廠商（例如 Gemini 分析＋Claude 寫作）較能達到拆分的目的。
 
 **Q2：寫作模型該怎麼選？**
 標準有三：目標語言的文筆品質、無浮水印疑慮、遵守格式指令的能力。業界實測用的是 Kimi 與 Claude。最終還是要用自己的小型實驗驗證：各發幾篇、看 GSC 收錄，留下有效的組合。
@@ -78,7 +86,7 @@ translations:
 不會翻倍。分析是一次性成本（一個集群做一次），寫作按篇計。相比「發了幾十篇全不收錄」的沉沒成本，拆分的額外 API 費用可以忽略。
 
 **Q4：翻譯算不算安全的「第二個模型」？**
-不算。把 Gemini 成品機器翻譯成另一種語言發布，是典型的內容負債工廠，Google 與 AI 引擎都會降權。每種語言要各自從大綱用母語寫。
+不算。把 Gemini 成品機器翻譯成另一種語言發布，是典型的內容負債工廠；Google 的垃圾內容政策也把以翻譯等自動轉換大量產出低價值頁面列為大規模內容濫用的態樣。每種語言要各自從大綱用母語寫。
 
 ---
 

@@ -6,7 +6,8 @@ intent: informational
 cluster: AI Content
 author: GeoSeoToday
 date_published: 2026-07-11
-date_updated: 2026-07-11
+date_updated: 2026-12-07
+enhanced: true
 translations:
   zh-hant: ai-content-eeat-checklist
   zh-hans: ai-content-eeat-checklist
@@ -17,9 +18,9 @@ translations:
 
 ## Why the final review is a red line, not an add-on
 
-E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) is the core framework in Google's quality guidelines, and "Experience" — added in 2022 — is precisely AI's blind spot: **the model has never touched your product, never handled your customers, never fallen into the holes you fell into.** However fluent the AI draft reads, it's a reshuffle of public information — and every competitor running the same model gets back nearly the same reshuffle.
+E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) is the [framework Google uses to describe quality content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)—Google states that E-E-A-T itself isn't a specific ranking factor, and that trust is the most important element. "Experience," [added in December 2022](https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t) (content from someone with first-hand, life experience of the topic), is precisely AI's blind spot: **the model has never touched your product, never handled your customers, never fallen into the holes you fell into.** However fluent the AI draft reads, it's a reshuffle of public information — and every competitor running the same model gets back nearly the same reshuffle.
 
-The first-hand material the final review injects (measured results, real price ranges, spec limits, the questions customers actually ask) is the only part of your site that can't be copied, and it's what an AI engine uses to decide to cite *you* instead of someone else. A pipeline that skips the final review ships hollow content — article-shaped, but nobody needs it.
+The first-hand material the final review injects (measured results, real price ranges, spec limits, the questions customers actually ask) is the only part of your site that can't be copied. Google's guidance likewise lists first-hand expertise and depth of knowledge as people-first signals and suggests explaining how content was made, including whether AI was used. Whether AI engines cite you more often because of it has no official confirmation—that part is our inference. A pipeline that skips the final review ships hollow content — article-shaped, but nobody needs it.
 
 ## The checklist: 12 items, three blocks
 
@@ -56,6 +57,13 @@ For a 1,500-word article, rough real-world numbers look like this:
 | Total | ~30–45 min per article |
 
 Against the 3–5 hours it takes to write one from scratch, the whole pipeline still saves more than half the time — that's what "AI saves 50%" actually looks like. Anyone trying to crush it under 10 minutes pays the saved time back later, with interest, in the form of content debt.
+
+## Sources
+
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) (Google Search Central)
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) (Google Search Central)
+- [Google Search and AI-generated content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content) (Google Search Central, 2023)
+- [Our latest update to the quality rater guidelines: E-A-T gets an extra E for Experience](https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t) (Google Search Central, 2022)
 
 ## FAQ
 
