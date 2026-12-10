@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page SEO
 author: GeoSeoToday
 date_published: 2026-07-14
-date_updated: 2026-07-14
+date_updated: 2026-12-10
+enhanced: true
 translations:
   zh-hant: internal-linking-strategy
   zh-hans: internal-linking-strategy
@@ -17,13 +18,13 @@ translations:
 
 ## Why do internal links matter this much?
 
-Three reasons, all backed by Google's own documentation:
+Three reasons (discovery and semantic signals are supported by Google's documentation; authority flow is the standard PageRank model, which Google's docs don't quantify):
 
-1. **Discovery**: Googlebot finds new pages mainly by following links. An "orphan page" with no internal links in often gets stuck at "Discovered - currently not indexed."
+1. **Discovery**: Google [uses links to find new pages to crawl](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) and advises that every page you care about have a link from at least one other page on your site. An "orphan page" with no internal links in is harder to discover and can sit in statuses like ["Discovered - currently not indexed"](https://support.google.com/webmasters/answer/7440203).
 2. **Authority flow**: PageRank flows along links. The more internal links a page receives — and the stronger the pages they come from — the more authority it's allotted.
-3. **Semantic signals**: Anchor text tells Google what the linked page is about. It's the keyword signal you get to write directly for the algorithm.
+3. **Semantic signals**: [Anchor text tells Google and users what the linked page is about](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). It's the keyword signal you get to write directly for the algorithm.
 
-A common quantified observation: take a page from "0 internal links on the site" to "10 links from related articles," and on low-to-mid competition keywords you'll often see a clear ranking move within one to two months — without spending a cent of backlink budget.
+A common industry observation (not official Google data; results vary by site): take a page from "0 internal links on the site" to "10 links from related articles," and on low-to-mid competition keywords you can sometimes see a ranking move within one to two months — without spending a cent of backlink budget.
 
 ## The funnel model: a three-tier pyramid
 
@@ -47,11 +48,11 @@ Three principles:
 
 1. **At least 3 internal links per filler post**: one to the pillar page, one or two to related filler posts in the same cluster.
 2. **Place the link exactly where the reader "just needs it,"** not jammed in.
-3. **When one page links to the same target more than once, Google mainly counts the anchor text of the first link** — put your best anchor text on the earliest one.
+3. **One natural link from a page to a given target is usually enough** — Google's documentation doesn't say how it treats multiple links to the same target on one page, so don't rely on repeated links as a trick.
 
 ## How do you write anchor text?
 
-Internal anchor text is far safer than backlink anchor text — you can lean into keywords more boldly — but still keep it varied:
+Internal anchor text carries far less risk than backlink anchor text — you can use keywords freely — but it should still be [appropriate, so users and search engines can easily tell what the linked page contains](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), and varied:
 
 - **Primary**: the target page's core keyword or title (e.g., "what content debt is").
 - **Supporting**: semantic variants and long-tail phrases (e.g., "how to handle 90-day zero-click pages").
@@ -71,6 +72,13 @@ Internal anchor text is far safer than backlink anchor text — you can lean int
 3. Check that your Boss pages sit in the site's highest inlinks group — if they don't, the funnel model isn't actually being enforced.
 4. For each newly published article, confirm it sends at least 3 links and receives at least 2.
 
+## Sources
+
+- [Link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) (Google Search Central)
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) (Google Search Central)
+- [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) (Google Search Central)
+- [Page indexing report](https://support.google.com/webmasters/answer/7440203) (Google Search Console Help)
+
 ## FAQ
 
 **Q1: How many internal links on one page is too many?**
@@ -80,10 +88,10 @@ There's no official cap; the rule is "every link is useful to the reader." Three
 Yes, and they're worth doing: they give every page a stable hierarchy signal, and paired with BreadcrumbList schema they can even show up in search results. But breadcrumbs are the foundation — the micro-context links in your body copy are the main force funneling authority.
 
 **Q3: Can nofollow be used to control how authority flows internally?**
-Don't. Using nofollow on internal links is a waste — the authority a nofollowed link would have passed is not redistributed to your other links; it simply evaporates. If you want a page to not receive authority, just don't link to it.
+Not recommended. Google says [nofollow](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) signals that you'd rather not associate your site with the linked page, links marked this way generally won't be followed, and the page can still be crawled if Google finds it elsewhere (sitemaps, other sites); for pages on your own site, the documented way to stop fetching is a robots.txt disallow rule. The docs say nothing about nofollowed authority being redistributed, so don't treat it as an internal authority dial. If you want a page not to receive authority, the simplest move is not to link to it.
 
 **Q4: Do internal links help with GEO (getting cited by AI)?**
-Indirectly, yes. A clear cluster link structure makes it easier for AI crawlers to understand the scope of your topical authority; when a pillar page gets cited, the credibility of the whole cluster benefits.
+Possibly, indirectly (our inference, not an official statement). A clear cluster link structure makes it easier for crawlers and readers to understand the scope of your topic; when a pillar page gets cited, the whole cluster may benefit.
 
 ---
 

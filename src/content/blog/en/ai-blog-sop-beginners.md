@@ -6,7 +6,8 @@ intent: informational
 cluster: AI Content
 author: GeoSeoToday
 date_published: 2026-07-12
-date_updated: 2026-07-12
+date_updated: 2026-12-10
+enhanced: true
 translations:
   zh-hant: ai-blog-sop-beginners
   zh-hans: ai-blog-sop-beginners
@@ -18,7 +19,7 @@ translations:
 ## Before you start: accept three realities
 
 1. **AI saves you half the time, not all of it.** The field-tested rule of thumb is around 50% — what you save is drafting time. The time spent fact-checking and injecting real experience can't be automated away.
-2. **A single model writing the final draft is a risk.** In real-world tests, 20-plus fresh sites that produced every article straight out of Gemini 3.0 were barely indexed by Google (the leading theory ties this to the SynthID watermark); indexing recovered once a different model wrote the final draft. A beginner's brand-new site is exactly the most fragile case.
+2. **A single model writing the final draft is a risk.** In real-world tests, 20-plus fresh sites that produced every article straight out of Gemini 3.0 were barely indexed by Google (the leading theory ties this to the [SynthID watermark](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/), not an official Google statement); indexing recovered once a different model wrote the final draft. A beginner's brand-new site is exactly the most fragile case.
 3. **Spraying and praying doesn't work.** Food today, personal finance tomorrow — 30 orphan posts are worth less than 12 in the same topic cluster. Start with one topic where you actually have first-hand experience.
 
 ## The 7-step SOP
@@ -43,18 +44,18 @@ Hand the outline to a **different model** and specify the format: a 40–80 word
 
 The most time-consuming step, and the one you can never skip:
 
-- Verify every number; if you can't find a source, cut it
+- Verify every number; if you can't find a source, cut it (Google itself says to manually fact-check and review all AI-generated content for [accuracy and trustworthiness](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) before publishing, and that generating many pages with AI without adding value may violate its [scaled content abuse policy](https://developers.google.com/search/docs/essentials/spam-policies))
 - Add at least one piece of your own first-hand experience (a test you ran, a photo, a price, a mistake you made)
 - Delete every "all in all, this is really important" filler line
 - Confirm the post can state, in one sentence, "which question this answers"
 
 ### Step 6: Publish in small batches, validate indexing (2–4 weeks)
 
-Ship the first 3–5 posts, submit your sitemap, and wait 2–4 weeks to check Google Search Console: if the indexing ratio looks normal (most pages get indexed), publish the rest; if indexing is off, first check for technical problems, then reconsider whether you cut corners on Steps 4 and 5.
+Ship the first 3–5 posts, submit your sitemap, and wait 2–4 weeks to check Google Search Console's [Page indexing report](https://support.google.com/webmasters/answer/7440203) (it shows statuses such as "Discovered" and "Crawled - currently not indexed"): if the indexing ratio looks normal (most pages get indexed), publish the rest; if indexing is off, first check for technical problems, then reconsider whether you cut corners on Steps 4 and 5.
 
 ### Step 7: Add internal links, wire into the cluster
 
-At the end of every post, add a natural "micro-context" paragraph that links to your money page (service page / about page) and to 1–2 related posts in the same cluster. The authority an orphan post pulls in is wasted.
+At the end of every post, add a natural "micro-context" paragraph that links to your money page (service page / about page) and to 1–2 related posts in the same cluster. The authority an orphan post pulls in is wasted. Google notes that most new pages it finds are [reached through links](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), and recommends appropriate anchor text so users and search engines understand what the linked page contains.
 
 ## The 4 mistakes beginners make most
 
@@ -64,6 +65,14 @@ At the end of every post, add a natural "micro-context" paragraph that links to 
 | Same model for everything | Single fingerprint, indexing risk for a new site | Switch models between analysis and writing |
 | Dumping all 30 posts at once | If the workflow is broken, all 30 sink | Ship 3–5 first to validate |
 | Writing before installing GSC | Indexing is all guesswork | Set up Search Console on day one |
+
+## Sources
+
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) (Google Search Central)
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies) (Google Search Central)
+- [Watermarking AI-generated text and video with SynthID](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/) (Google DeepMind, 2024)
+- [Page indexing report](https://support.google.com/webmasters/answer/7440203) (Google Search Console Help)
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) (Google Search Central)
 
 ## Frequently asked questions (FAQ)
 

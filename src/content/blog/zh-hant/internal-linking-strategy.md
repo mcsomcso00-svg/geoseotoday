@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技術 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-14
-date_updated: 2026-07-14
+date_updated: 2026-12-10
+enhanced: true
 translations:
   zh-hans: internal-linking-strategy
   en: internal-linking-strategy
@@ -17,13 +18,13 @@ translations:
 
 ## 為什麼內部連結這麼重要？
 
-三個原因，都有 Google 官方文件背書：
+三個原因（發現與語意訊號有 Google 官方文件支持；權重傳遞是業界通用的 PageRank 模型，Google 文件並未逐項量化）：
 
-1. **發現**：Googlebot 主要透過連結發現新頁面。沒有內部連結的「孤兒頁」經常卡在「Discovered - currently not indexed」。
+1. **發現**：Google [使用連結來發現要爬取的新頁面](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)，並建議每個你在意的頁面都至少有一個來自站內其他頁面的連結。沒有內部連結的「孤兒頁」較難被發現，也可能停在[「Discovered - currently not indexed」](https://support.google.com/webmasters/answer/7440203)之類的狀態。
 2. **權重傳遞**：PageRank 沿著連結流動。一頁獲得的內部連結越多、來源頁越強，它分到的權重越高。
-3. **語意訊號**：錨文本告訴 Google「被連結的那頁在講什麼」。這是你能直接寫給演算法看的關鍵字訊號。
+3. **語意訊號**：[錨文本告訴 Google 與使用者「被連結的那頁在講什麼」](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)。這是你能直接寫給演算法看的關鍵字訊號。
 
-一個常見的量化觀察：把一頁從「站內 0 個內部連結」提升到「10 個來自相關文章的連結」，在中低競爭關鍵字上經常能看到 1–2 個月內排名明顯前移——不花一毛外鏈預算。
+一個常見的業界經驗（非 Google 官方數據，結果因站而異）：把一頁從「站內 0 個內部連結」提升到「10 個來自相關文章的連結」，在中低競爭關鍵字上有時能在 1–2 個月內看到排名前移——不花一毛外鏈預算。
 
 ## 灌權重模型：三層金字塔
 
@@ -47,11 +48,11 @@ translations:
 
 1. **每篇農文至少 3 條站內連結**：1 條到支柱頁、1–2 條到同群集相關農文。
 2. **連結放在讀者「剛好需要它」的位置**，不是硬塞。
-3. **同一頁指向同一目標的連結，Google 主要計算第一個的錨文本**——把最好的錨文本放在最前面的那條。
+3. **同一頁對同一目標通常放一條最自然的連結就夠**——Google 文件沒有說明同頁多條連結如何計算錨文本，所以不要靠重複連結取巧。
 
 ## 錨文本怎麼寫？
 
-站內錨文本比外鏈錨文本安全得多，可以更大膽地使用關鍵字，但仍要多樣化：
+站內錨文本比外鏈錨文本風險低得多，可以放心使用關鍵字，但[仍應寫得恰當、讓人一看就懂被連結頁的內容](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)，並保持多樣化：
 
 - **主用**：目標頁的核心關鍵字或標題（例：「內容負債是什麼」）。
 - **搭配**：語意變體與長尾（例：「90 天 0 點擊頁面的處理方式」）。
@@ -71,6 +72,13 @@ translations:
 3. 檢查 Boss 頁的 inlinks 是否為全站最高群之一——不是的話，代表灌權重模型沒有落實。
 4. 新發布的文章確認：發出至少 3 條、收到至少 2 條。
 
+## 參考資料
+
+- [Link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)（Google Search Central）
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)（Google Search Central）
+- [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)（Google Search Central）
+- [Page indexing report](https://support.google.com/webmasters/answer/7440203)（Google Search Console Help）
+
 ## 常見問題（FAQ）
 
 **Q1：一頁放幾條內部連結算太多？**
@@ -80,10 +88,10 @@ translations:
 算，而且值得做：它給每一頁穩定的層級訊號，配合 BreadcrumbList Schema 還能出現在搜尋結果。但麵包屑是地基，正文的微上下文連結才是灌權重主力。
 
 **Q3：nofollow 可以用來控制站內權重流向嗎？**
-不要。對內部連結用 nofollow 是浪費——被 nofollow 的權重不會重新分配給其他連結，等於直接蒸發。想讓某頁不吃權重，就不要連它。
+不建議。Google 說明 [nofollow](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) 只是表示不想與被連結頁產生關聯、一般不會跟隨該連結，而且該頁仍可能經由 sitemap 或其他網站被爬到；文件對站內頁面建議的做法是用 robots.txt disallow 來阻止抓取。文件沒有說 nofollow 的權重會如何重新分配，所以別把它當作站內權重調節器。想讓某頁不吃權重，最簡單的做法是不要連它。
 
 **Q4：內部連結對 GEO（AI 引用）有幫助嗎？**
-有間接幫助。清楚的群集連結結構讓 AI 爬蟲更容易理解你的主題權威範圍；支柱頁被引用時，整個群集的可信度都受益。
+可能有間接幫助（這是推論，非官方說法）：清楚的群集連結結構讓爬蟲與讀者更容易理解你的主題範圍；支柱頁被引用時，整個群集的可信度可能受益。
 
 ---
 

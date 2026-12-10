@@ -274,3 +274,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/semantic-cluster-guide/
   - 简中 https://geoseotoday.com/zh-hans/blog/semantic-cluster-guide/
   - EN https://geoseotoday.com/en/blog/semantic-cluster-guide/
+
+## 2026-12-10 — Enhancement batch
+- 新手用 AI 寫第一批部落格文章的 SOP — 5 sources; added Google fact-check/scaled-abuse guidance, SynthID link labelled as industry inference
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-blog-sop-beginners/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-blog-sop-beginners/
+  - EN https://geoseotoday.com/en/blog/ai-blog-sop-beginners/
+- 如何檢測一段內容是 AI 還是人寫的 — 6 sources; OpenAI classifier numbers (26% / 9% FP) sourced, removed unsupported "only the embedder can detect" and "SynthID doesn't affect ranking" claims, rewrite robustness corrected (thorough rewrite greatly lowers confidence)
+  - 繁中 https://geoseotoday.com/zh-hant/blog/detect-ai-content/
+  - 简中 https://geoseotoday.com/zh-hans/blog/detect-ai-content/
+  - EN https://geoseotoday.com/en/blog/detect-ai-content/
+- AI 內容產線完整指南：批量產文不被降權的系統方法 — 5 sources; 40% figure sourced (plus 45% post-rollout update), removed unsupported Bing "more open"/ChatGPT-uses-Bing claims, SynthID/Gemini risk labelled as inference
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-content-pipeline-guide/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-content-pipeline-guide/
+  - EN https://geoseotoday.com/en/blog/ai-content-pipeline-guide/
+- 內容負債是什麼？90 天 0 點擊頁面正在拖垮你 — 3 sources; crawl budget guide is for large sites only (softened), 10%/80% labelled as experience not official stat, whole-site evaluation softened to site-wide signals, AI-citation claim labelled inference
+  - 繁中 https://geoseotoday.com/zh-hant/blog/what-is-content-debt/
+  - 简中 https://geoseotoday.com/zh-hans/blog/what-is-content-debt/
+  - EN https://geoseotoday.com/en/blog/what-is-content-debt/
+- 內部連結策略：把權重灌進賺錢頁 — 4 sources; removed unsupported "first anchor text counts" and "nofollow evaporates authority" claims, ranking-lift observation labelled as industry experience
+  - 繁中 https://geoseotoday.com/zh-hant/blog/internal-linking-strategy/
+  - 简中 https://geoseotoday.com/zh-hans/blog/internal-linking-strategy/
+  - EN https://geoseotoday.com/en/blog/internal-linking-strategy/

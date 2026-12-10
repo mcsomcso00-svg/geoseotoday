@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技术 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-13
-date_updated: 2026-07-13
+date_updated: 2026-12-10
+enhanced: true
 ---
 # 内容负债是什么？90 天 0 点击页面正在拖垮你
 
@@ -14,13 +15,13 @@ date_updated: 2026-07-13
 
 ## 为什么「放着不管」比你想的更贵
 
-很多站长的直觉是：「这些页面又没害处，放着说不定哪天会有流量。」实务上刚好相反。Google 在官方文档（Search Central 的 crawl budget 说明）明确指出，**低价值 URL 会对网站的爬取与索引产生负面影响**。而在多数内容网站的 GSC 数据里，常见的分布是：**前 10% 的页面贡献超过 80% 的自然点击**，剩下一长条尾巴几乎是零。
+很多站长的直觉是：「这些页面又没害处，放着说不定哪天会有流量。」实务上刚好相反。Google 在官方文档（Search Central 的 [crawl budget 说明](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)）指出，花在不该爬的 URL（重复页、已移除页、不重要页、soft 404 等）上的爬取时间是浪费，可能让网站其他部分没被探索。要注意的是，该文档是写给大型网站的进阶指南（约 1 万页以上且每日更新，或大量 URL 处于「Discovered - currently not indexed」），小型站通常不必担心 crawl budget 本身。至于点击分布，依我们的经验，多数内容网站的少数页面贡献了绝大多数自然点击，长尾页面近乎零（这是经验观察，不是官方统计，各站不同）。
 
 当一个站有 500 页、其中 300 页 90 天 0 点击时，Google 看到的是一个「大部分内容没人需要」的网站。这会影响三件事：
 
-1. **爬取排程**：Googlebot 把时间花在爬没人看的旧页，新文章反而排队等索引。
+1. **爬取排程**：（对大型站较明显）Googlebot 把时间花在爬没人看的旧页，新文章可能排队等索引。
 2. **权重分配**：内部链接把 PageRank 平均洒进一堆死页，赚钱页分到的变少。
-3. **整站质量信号**：自 Helpful Content 系统并入核心算法后，Google 是以「整站」为单位评估内容质量，一批空壳页会拖累好页面。
+3. **整站质量信号**：Google 说明 helpful content system 已在 2024 年 3 月[并入核心排名系统](https://developers.google.com/search/docs/appearance/ranking-systems-guide)，并表示排名也会使用整站层级的信号与分类器；因此一批空壳页可能拖累好页面（拖累幅度没有官方数字）。
 
 ## 内容负债的四种常见型态
 
@@ -38,7 +39,7 @@ date_updated: 2026-07-13
 1. 打开 **成效 → 搜索结果**，日期设「过去 3 个月」。
 2. 切到「网页」分页，按点击数由小到大排序。
 3. 点击 = 0 且曝光极低（例如 < 50）的页面，就是第一批嫌疑犯。
-4. 再对照 **索引 → 网页** 报表里的「Crawled - currently not indexed」与「Discovered - currently not indexed」——出现在这两区的页面，代表 Google 已经用行动告诉你：它不觉得值得收录。
+4. 再对照 **索引 → 网页** 报表里的「Crawled - currently not indexed」与「Discovered - currently not indexed」——出现在这两区的页面，依 [Google 的说明](https://support.google.com/webmasters/answer/7440203)，前者是「已抓取但未索引」、后者是「已知道但尚未抓取」；这种状态很常见，不一定是问题，但出现在你重要页面上就值得检查。
 
 详细的三步骤操作流程，见 GSC 三个地方揪出内容负债一文。
 
@@ -63,10 +64,16 @@ date_updated: 2026-07-13
 
 每季重跑一次这个循环，内容负债就不会再堆积。
 
+## 参考资料
+
+- [Managing crawl budget for large sites](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)（Google Search Central）
+- [A guide to Google Search ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide)（Google Search Central）
+- [Page indexing report](https://support.google.com/webmasters/answer/7440203)（Google Search Console Help）
+
 ## 常见问题（FAQ）
 
 **Q1：删掉一堆页面，网站规模变小，排名会不会反而掉？**
-不会因为「页数变少」而掉。Google 评估的是质量而非数量；实务上大规模剪枝（content pruning）后，剩余页面的平均排名经常上升，因为爬取资源与内部权重都更集中。前提是删的确实是没流量、没外链、没转化的页。
+不会因为「页数变少」而掉。Google 评估的是质量而非数量；依业界经验，大规模剪枝（content pruning）后，剩余页面的排名有时会上升（无官方保证，也因站而异）。前提是删的确实是没流量、没外链、没转化的页。
 
 **Q2：90 天 0 点击是绝对标准吗？**
 不是，它是一个实用的起点门槛。季节性内容（例如报税、节庆）要拉长观察窗口到一年；刚发布不满 90 天的新文章也不算负债。
@@ -75,7 +82,7 @@ date_updated: 2026-07-13
 算「轻度负债」，但处理方式不同——有曝光代表 Google 认得这页的主题，问题多半出在标题与 meta description 不吸引人，先改写这两项再观察，不必急着删。
 
 **Q4：内容负债和 GEO（AI 引用）有关系吗？**
-有。AI 引擎挑选引用来源时同样偏好高信任网站；一个充满空壳页的站，被 ChatGPT 或 Perplexity 引用的概率也更低。清负债是 SEO 和 GEO 的共同地基。
+可能有。这是我们的推论，并非官方数据：AI 引擎选择引用来源的机制未公开，但质量低落的空壳页无助于被引用；清负债对 SEO 与 GEO 都不会有坏处。
 
 ---
 

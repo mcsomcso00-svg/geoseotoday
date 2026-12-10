@@ -6,7 +6,8 @@ intent: informational
 cluster: AI 內容產線（群集 2）
 author: GeoSeoToday
 date_published: 2026-07-12
-date_updated: 2026-07-12
+date_updated: 2026-12-10
+enhanced: true
 translations:
   zh-hans: ai-blog-sop-beginners
   en: ai-blog-sop-beginners
@@ -18,7 +19,7 @@ translations:
 ## 開始前：先接受三個現實
 
 1. **AI 省一半時間，不是全部。** 業界實測的經驗值是約 50%——省下的是草稿時間，查證與注入經驗的時間省不掉。
-2. **單一模型直出有風險。** 業界實測 20 多個新站全用 Gemini 3.0 直出文章，Google 幾乎不收錄（推斷與 SynthID 浮水印有關）；改用不同模型寫最終稿後恢復。新手的新站正是最脆弱的情境。
+2. **單一模型直出有風險。** 業界實測 20 多個新站全用 Gemini 3.0 直出文章，Google 幾乎不收錄（推斷與 [SynthID 浮水印](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)有關，非 Google 官方說法）；改用不同模型寫最終稿後恢復。新手的新站正是最脆弱的情境。
 3. **散彈打鳥沒有用。** 今天寫美食明天寫理財，30 篇孤文不如 12 篇同主題集群。先選一個你有真實經驗的主題。
 
 ## 7 步 SOP
@@ -43,18 +44,18 @@ translations:
 
 最花時間、最不能省的一步：
 
-- 查證每個數字，查不到來源就刪
+- 查證每個數字，查不到來源就刪（Google 也明確表示，發布前必須人工查核並審閱所有 AI 生成內容的[正確性與可信度](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)；用 AI 大量產頁卻沒有為使用者增加價值，可能違反[規模化內容濫用政策](https://developers.google.com/search/docs/essentials/spam-policies)）
 - 加入至少一個你的第一手經驗（實測、照片、價格、踩過的坑）
 - 刪掉所有「總而言之這很重要」式的空話
 - 確認這篇一句話講得出「回答了什麼問題」
 
 ### 第 6 步：小批量發布，驗證收錄（2–4 週）
 
-先發 3–5 篇，提交 sitemap，等 2–4 週看 Google Search Console：收錄比例正常（多數頁面被索引）就把剩下的發完；收錄異常，先檢查技術問題，再檢討是不是第 4、5 步偷工了。
+先發 3–5 篇，提交 sitemap，等 2–4 週看 Google Search Console 的[網頁索引報表](https://support.google.com/webmasters/answer/7440203)（可看到「已找到／已爬取但尚未索引」等狀態）：收錄比例正常（多數頁面被索引）就把剩下的發完；收錄異常，先檢查技術問題，再檢討是不是第 4、5 步偷工了。
 
 ### 第 7 步：補內鏈，接上集群
 
-每篇結尾加一段自然的「微上下文」，連向你的主力頁（服務頁／關於頁）與同集群的 1–2 篇相關文章。孤島文章吸到的權重是浪費的。
+每篇結尾加一段自然的「微上下文」，連向你的主力頁（服務頁／關於頁）與同集群的 1–2 篇相關文章。孤島文章吸到的權重是浪費的。Google 說明新頁面主要透過[連結被發現](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)，並建議用恰當的錨文本讓使用者與搜尋引擎理解被連結頁面的內容。
 
 ## 新手最常犯的 4 個錯
 
@@ -64,6 +65,14 @@ translations:
 | 全用同一個模型 | 單一指紋、新站收錄風險 | 分析與寫作換模型 |
 | 首批一口氣發 30 篇 | 若流程有問題，30 篇全沉 | 先發 3–5 篇驗證 |
 | 不裝 GSC 就開寫 | 收錄好壞全靠感覺 | 第一天就裝好 Search Console |
+
+## 參考資料
+
+- [Google Search's guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google Search Central）
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central）
+- [Watermarking AI-generated text and video with SynthID](https://deepmind.google/discover/blog/watermarking-ai-generated-text-and-video-with-synthid/)（Google DeepMind, 2024）
+- [Page indexing report](https://support.google.com/webmasters/answer/7440203)（Google Search Console Help）
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)（Google Search Central）
 
 ## 常見問題（FAQ）
 
