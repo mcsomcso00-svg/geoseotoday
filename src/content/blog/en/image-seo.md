@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page SEO
 author: GeoSeoToday
 date_published: 2026-07-16
-date_updated: 2026-07-16
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hant: image-seo
   zh-hans: image-seo
@@ -17,13 +18,13 @@ translations:
 
 ## Why image SEO is worth the effort
 
-1. **Google Images is an underrated traffic door.** For recipes, tutorials, and product content, image search often accounts for 10–20% of organic traffic.
+1. **Google Images is an underrated traffic door.** For recipes, tutorials, and product content, image search can bring meaningful organic traffic (the share varies by site — check your own Search Console data filtered to search type: image).
 2. **Your image is usually the LCP element.** An article's hero image is almost always the "largest contentful element" — if it isn't optimized, your CWV Largest Contentful Paint won't be good (the threshold is 2.5 seconds).
-3. **AI engines read alt too.** When multimodal models and AI search parse a page, alt text is their first-hand source for what an image means.
+3. **AI engines read alt too.** When multimodal models and AI search parse a page, alt text and surrounding text are likely clues to what an image means (our inference; AI engines don't publish this).
 
 ## Move one: alt text
 
-Alt (alternative text) exists first for accessibility — a screen reader reads it aloud to blind users. Its SEO value is that the same sentence tells search engines what the image contains.
+Alt (alternative text) exists first for accessibility — a screen reader reads it aloud to blind users. Its SEO value is that the same sentence tells search engines what the image contains. [Google's image best practices](https://developers.google.com/search/docs/appearance/google-images) call alt text the most important attribute for providing metadata about an image, and advise making it informative and contextual rather than keyword-stuffed.
 
 The writing formula: **"Say in one sentence what's in the image + (where it reads naturally) tie it to the page topic."**
 
@@ -63,15 +64,20 @@ Dimension and size benchmarks:
 
 Three loading rules:
 
-1. **Never lazy-load the above-the-fold hero** — add `fetchpriority="high"` instead. Lazy-loading the hero is the single most common way people slow down their own LCP.
+1. **Never lazy-load the above-the-fold hero** — add `fetchpriority="high"` instead. web.dev's [LCP optimization guide](https://web.dev/articles/optimize-lcp) is blunt: "Never lazy-load your LCP image."
 2. **Lazy-load everything below the fold** with `loading="lazy"`.
 3. **Hard-code `width` and `height` on every `<img>`** so the browser reserves the space first and avoids layout shift (CLS).
 
 ## Three easy wins people miss
 
-1. **Semantic file names.** `gsc-crawled-not-indexed-report.png` beats `IMG_0042.png` — the file name is a (lightweight) ranking signal.
+1. **Semantic file names.** `gsc-crawled-not-indexed-report.png` beats `IMG_0042.png` — [Google recommends](https://developers.google.com/search/docs/appearance/google-images) short but descriptive file names and warns against generic ones like `image1.jpg`.
 2. **An image sitemap, or image fields in your existing sitemap.** Only sites that lean heavily on image traffic (e-commerce, recipes) need this; a typical blog can skip it.
 3. **Original images beat stock.** Custom flowcharts and real test screenshots double as first-hand E-E-A-T evidence; a stock photo seen everywhere has no search value.
+
+## Sources
+
+- [Google Images best practices](https://developers.google.com/search/docs/appearance/google-images) (Google Search Central)
+- [Optimize Largest Contentful Paint](https://web.dev/articles/optimize-lcp) (web.dev, Google)
 
 ## FAQ
 

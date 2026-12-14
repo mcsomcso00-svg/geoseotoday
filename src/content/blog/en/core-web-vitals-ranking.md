@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page SEO
 author: GeoSeoToday
 date_published: 2026-07-15
-date_updated: 2026-07-15
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hant: core-web-vitals-ranking
   zh-hans: core-web-vitals-ranking
@@ -23,21 +24,21 @@ translations:
 | INP (Interaction to Next Paint) | Delay from an interaction to the screen responding | ≤ 200 ms | How fast something happens when you click |
 | CLS (Cumulative Layout Shift) | Amount of accumulated layout movement | ≤ 0.1 | Whether the page jumps around and makes you misclick |
 
-Note: **INP officially replaced FID in March 2024.** If a tutorial you're reading still talks about FID, it's out of date. The standard is measured at the **75th percentile of real-user data (CrUX, the Chrome User Experience Report)** — meaning at least 75% of visits must hit "Good."
+Note: **INP became a stable Core Web Vital in 2024, replacing FID** (see [web.dev](https://web.dev/articles/inp)). If a tutorial you're reading still talks about FID, it's out of date. Per [web.dev's Core Web Vitals guide](https://web.dev/articles/vitals), the standard is measured at the **75th percentile of real-user data (CrUX, the Chrome User Experience Report)**, mobile and desktop separately — meaning at least 75% of visits must hit "Good."
 
 ## What does Google officially say about the ranking impact?
 
-Pulling together Google's repeated public statements (Search Central docs and people like John Mueller):
+Pulling together [Google Search Central's page-experience documentation](https://developers.google.com/search/docs/appearance/page-experience):
 
-1. Page experience is one of the signals ranking systems consider, but Google states plainly that **"a page with great relevance and poor experience will still outrank a page with great experience and irrelevant content."**
-2. Google has walked back the idea of "page experience" as a standalone ranking system — it's a collection of signals, not a single switch.
-3. CWV behaves more like a **tie-breaker**: when two pages are close on content quality, the one with better experience wins.
+1. The documentation says Core Web Vitals are used by ranking systems, but Search "always seeks to show the most relevant content, even if the page experience is sub-par"; good scores also don't guarantee top rankings.
+2. There is no single page-experience signal — the documentation says "There is no single signal"; core ranking systems weigh several signals together.
+3. Practical reading: CWV behaves more like a **tie-breaker** — the documentation notes good page experience can matter when many helpful pages compete. That is our interpretation, not a weight Google has published.
 
 Practical takeaway: **going from "failing" to "Good" is worth doing; optimizing from 2.1 s to 1.4 s buys you almost nothing extra in rankings** — that latter work is an investment in experience and conversion, not in SEO.
 
 ## But don't only watch rankings: the indirect payoff is the bigger prize
 
-- **Bounce and conversion**: the classic Google/SOASTA research found that as mobile page load goes from 1 second to 3 seconds, the probability of a bounce rises about 32%. Speed moves revenue, which is more concrete than a ranking nudge.
+- **Bounce and conversion**: load speed affects whether visitors stay and convert, which is usually more concrete than a ranking nudge (the size of the effect varies by site, so validate it against your own analytics).
 - **Crawl efficiency**: a fast server response lets Googlebot crawl more pages in the same window — a real help to crawl budget on large sites.
 - **AI-engine fetching**: crawlers like GPTBot and PerplexityBot also benefit from a site that responds quickly.
 
@@ -50,11 +51,18 @@ Working the GSC report: open "Core Web Vitals" → look at Mobile and Desktop se
 
 ## A practical fix order (do the highest-ROI items first)
 
-1. **LCP**: compress and serve the hero image in a modern format (AVIF/WebP), don't lazy-load the hero, add `fetchpriority="high"`, use a CDN, and confirm TTFB < 800 ms.
+1. **LCP**: compress and serve the hero image in a modern format (AVIF/WebP), [don't lazy-load the hero, add `fetchpriority="high"`](https://web.dev/articles/optimize-lcp) (web.dev cautions to give high priority to only one or two images), use a CDN, and keep TTFB as low as you can.
 2. **CLS**: hard-code `width`/`height` on every image and embed, reserve space for ads and dynamic elements, and load fonts with `font-display: swap` plus preload.
 3. **INP**: cut third-party scripts (tracking tags are the most common culprit), break up long tasks, and defer non-critical JS.
 
 Most content sites go all-green after the first two; INP problems usually trace back to hanging too many marketing tracking tags on the page.
+
+## Sources
+
+- [Understanding page experience in Google Search results](https://developers.google.com/search/docs/appearance/page-experience) (Google Search Central)
+- [Web Vitals](https://web.dev/articles/vitals) (web.dev, Google)
+- [Interaction to Next Paint (INP)](https://web.dev/articles/inp) (web.dev, Google)
+- [Optimize Largest Contentful Paint](https://web.dev/articles/optimize-lcp) (web.dev, Google)
 
 ## Frequently asked questions (FAQ)
 

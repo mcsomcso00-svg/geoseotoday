@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技術 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-14
-date_updated: 2026-07-14
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hans: what-is-eeat
   en: what-is-eeat
@@ -17,7 +18,7 @@ translations:
 
 ## 先破除最大的誤解：E-E-A-T 不是排名因素
 
-Google 官方（Search Central 文件與發言人 Danny Sullivan、John Mueller 多次公開說明）的立場很一致：**沒有一個叫 E-E-A-T 的分數**。它出現在給人工品質評估員（quality raters）的指南裡——評估員的評分不直接影響個別網站排名，而是用來評估演算法更新的方向對不對。
+Google 官方的立場很一致：[Search Central 文件](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)明確寫道，E-E-A-T 本身不是特定的排名因素，排名系統是綜合多種訊號來辨識好的 E-E-A-T。換句話說，**沒有一個叫 E-E-A-T 的分數**。它出現在給人工品質評估員（quality raters）的指南裡——評估員的評分不直接影響個別網站排名，而是用來評估演算法更新的方向對不對。
 
 所以「做 E-E-A-T」的實際意思是：**製造演算法能抓到的信任訊號**——作者資訊、實體一致性、第一手證據、外部佐證。這些訊號各自透過不同機制影響排名。
 
@@ -30,7 +31,7 @@ Google 官方（Search Central 文件與發言人 Danny Sullivan、John Mueller 
 | Authoritativeness 權威 | 領域內被公認 | 「別人認不認你？」 | 外部引用、品牌搜尋、業界提及 |
 | Trustworthiness 信任 | 準確、誠實、安全 | 「這個網站可不可靠？」 | HTTPS、聯絡方式、更新日期、引用來源、敢寫缺點 |
 
-注意兩件事：第一個 E（Experience）是 2022 年 12 月才加入的，反映 Google 對「AI 能寫出專業感、但寫不出親身經驗」的回應；而 Google 在指南中明確說 **Trust 是四者的核心**——其他三項都是為了支撐信任。
+注意兩件事：第一個 E（Experience）是 [2022 年 12 月才加入的](https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t)（E-A-T 變成 E-E-A-T）；而 Google 的文件指出，四者之中 **[信任（Trust）最重要](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)**。順帶一提，「AI 寫得出專業感、卻寫不出親身經驗」是本站的推論，不是 Google 的說法。
 
 ## YMYL 主題：E-E-A-T 的高標區
 
@@ -57,10 +58,16 @@ Google 官方（Search Central 文件與發言人 Danny Sullivan、John Mueller 
 
 2026 年做 E-E-A-T 有雙重回報：Google 演算法是第一個買家，**AI 引擎是第二個**。ChatGPT、Perplexity 挑選引用來源時，同樣偏好有明確作者、有數據、有第一手經驗的內容。你為 E-E-A-T 準備的證據，就是 GEO 的入場券。
 
+## 參考資料
+
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)（Google Search Central）
+- [Google 搜尋品質評估指南新增 Experience（E-A-T 變 E-E-A-T）](https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t)（Google Search Central Blog，2022）
+- [Using generative AI content on your website](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)（Google Search Central）
+
 ## 常見問題（FAQ）
 
 **Q1：AI 寫的內容天生 E-E-A-T 就低嗎？**
-Google 的官方立場是「評估內容品質，不管產製方式」。AI 內容的真正弱點在 Experience——它寫不出你的親身數據與案例。AI 起草＋人工補第一手材料，是 2026 年的務實工作流。
+依 [Google 的說明](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)，AI 生成內容與其他內容適用同樣標準，重點是準確、品質與相關性；若只是大量產出而沒有為使用者加值，可能違反「濫用規模化內容」的垃圾內容政策。AI 內容的真正弱點在 Experience——它寫不出你的親身數據與案例。AI 起草＋人工補第一手材料，是 2026 年的務實工作流。
 
 **Q2：小網站、無名作者要怎麼做 Authoritativeness？**
 從「範圍內的權威」開始：把一個窄主題寫到全網最深，配合主題群集互相支撐；權威是主題相對的，不是網站大小的比賽。同時經營能帶來品牌搜尋的管道（社群、演講、開源工具）。

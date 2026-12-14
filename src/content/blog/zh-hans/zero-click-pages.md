@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技术 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-14
-date_updated: 2026-07-14
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hant: zero-click-pages
   en: zero-click-pages
@@ -17,7 +18,7 @@ translations:
 
 ## 为什么一定要三选一，不能放着？
 
-因为 0 点击页面有持续成本。它占用 Googlebot 的抓取配额（Google 官方文档明确说低价值 URL 影响 crawl budget）、稀释内部链接权重，而且在整站质量评估中扮演扣分项。实务经验上，一个 300 页的博客若有 200 页长期 0 点击，处理掉这 200 页后，剩余页面的索引速度与排名通常在 4–8 周内可观察到改善。
+因为 0 点击页面有持续成本。它占用 Googlebot 的抓取配额（[Google 的 crawl budget 文档](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)指出 soft 404 与重复内容会浪费抓取资源；该文档主要针对大型网站，小站的抓取额度通常不是瓶颈）、稀释内部链接权重，而且低质量页面太多也可能拖累整站质量的观感（后两点为业界经验，非 Google 官方数据）。实务经验上，一个 300 页的博客若有 200 页长期 0 点击，处理掉这 200 页后，剩余页面的索引速度与排名通常在 4–8 周内可观察到改善。
 
 先用 GSC 拉出清单，然后对每一页跑下面的流程。
 
@@ -45,7 +46,7 @@ translations:
 
 1. 选定「存活页」——通常是曝光较高、外链较多、或层级较高的那一页。
 2. 把被并页面中**还有价值的段落**（独特数据、案例、FAQ）搬进存活页，不是全文粘上。
-3. 被并页面设 **301 重定向**到存活页。注意：301 要指向「主题最相关」的页，不要全部丢给首页——Google 把大量指向首页的 301 当成 soft 404 处理。
+3. 被并页面设 **301 重定向**到存活页。注意：301 要指向「主题最相关」的页，不要把许多旧网址全部丢给首页或其他不相关的单一页面——[Google 指出](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)这样可能被当成 soft 404；例外是你真的把多页内容合并成一页，这时可以全部转到合并后的那一页。
 4. 更新站内所有指向旧 URL 的内部链接，直接改链存活页（不要依赖 301 跳转）。
 5. 从 sitemap 移除旧 URL。
 
@@ -56,7 +57,7 @@ translations:
 操作步骤：
 
 1. 确认没有外部链接指向它（GSC 的「链接」报表或任何外链工具）。有外链的页面改走合并路线，把链接权重 301 到相关页。
-2. 删除页面，让服务器返回 **410 Gone**（比 404 让 Google 更快移出索引；404 也可以，只是慢一点）。
+2. 删除页面，让服务器返回 **410 Gone**（或 404；两者都表示页面不存在，410 语意上更明确）。
 3. 清掉站内指向它的内部链接与 sitemap 条目。
 4. 不需要用 GSC 的「移除网址」工具——那是临时遮蔽用的，不是删页流程的一部分。
 
@@ -77,13 +78,18 @@ translations:
 
 不要试图一口气处理 200 页。按「曝光量 × 主题重要性」排序，先处理 30 页，观察 2–4 周，再处理下一批。**在负债清完之前，暂停新增内容**——往漏水的桶子加水没有意义。
 
+## 参考资料
+
+- [Managing crawl budget for large sites](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)（Google Search Central）
+- [Site move with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)（Google Search Central）
+
 ## 常见问题（FAQ）
 
 **Q1：删除或合并后，多久看得到效果？**
 索引层面 2–6 周（旧 URL 移出索引、重定向生效）；排名与抓取效率层面通常 1–3 个月。变化幅度取决于负债占比——负债越重，清完后改善越明显。
 
 **Q2：301 重定向要保留多久？可以之后拿掉吗？**
-Google 官方建议至少保留一年，让信号完整转移。实务上如果没有技术负担，永久保留最安全，因为外部可能还有旧链接。
+[Google 官方建议](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)尽可能久地保留，一般至少一年。实务上如果没有技术负担，永久保留最安全，因为外部可能还有旧链接。
 
 **Q3：补料和重写有什么区别？**
 补料是在既有 URL 上增加具体信息，保留原本累积的索引历史；重写如果连 URL 都换，等于砍掉重练。除非原文方向完全错误，否则优先在原 URL 上补料。

@@ -6,14 +6,15 @@ intent: informational
 cluster: On-page & 技术 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-15
-date_updated: 2026-07-15
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hant: what-is-crawl-budget
   en: what-is-crawl-budget
 ---
 # crawl budget 是什么？小网站要在意吗
 
-**crawl budget（抓取预算）是 Googlebot 分配给你网站的抓取资源总量，由「抓取容量上限」（你的服务器撑得住多少）与「抓取需求」（Google 觉得你的内容多值得抓）两者共同决定。** Google 官方明讲：几千页以下、内容当天就被收录的网站，多数时候**不需要**担心 crawl budget——但「低价值页面浪费抓取资源」的逻辑，对任何规模的站都成立。
+**crawl budget（抓取预算）是 Googlebot 分配给你网站的抓取资源总量，由「抓取容量上限」（你的服务器撑得住多少）与「抓取需求」（Google 觉得你的内容多值得抓）两者共同决定。** [Google 官方文档](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)指出，这份指南是给大型或内容快速变动的网站用的，小型、更新不频繁的网站只要保持 sitemap 最新、定期检查索引报告就够，多数时候**不需要**担心 crawl budget——但「低价值页面浪费抓取资源」的逻辑，对任何规模的站都成立。
 
 ## 两个变量怎么运作？
 
@@ -26,7 +27,7 @@ Google Search Central 的官方文档把 crawl budget 拆成两块：
 
 ## Google 官方的适用门槛
 
-依官方文档，真正需要管理 crawl budget 的是：
+依[官方文档](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)，真正需要管理 crawl budget 的是（Google 强调这些数字只是粗略估计，不是精确门槛）：
 
 - **大型网站**（100 万页以上）且内容每周更新；
 - **中型网站**（1 万页以上）且内容每天大量变动；
@@ -48,13 +49,13 @@ Google Search Central 的官方文档把 crawl budget 拆成两块：
 
 ## 怎么观察自己的抓取状况？GSC 两个地方
 
-1. **设置 → 抓取统计信息（Crawl stats）**：看每日抓取请求数、平均响应时间、依响应与文件类型的分布。健康的站：响应时间稳定（建议 < 600ms）、5xx 比例趋近 0、抓取量没有无故暴跌。
+1. **设置 → 抓取统计信息（Crawl stats）**：看每日抓取请求数、平均响应时间、依响应与文件类型的分布。健康的站：响应时间稳定、5xx 比例趋近 0、抓取量没有无故暴跌。
 2. **索引 → 网页**：「**Discovered - currently not indexed**」数量持续增加，是抓取需求不足最直接的警讯；「**Crawled - currently not indexed**」多，则是抓了但质量不过关。两个状态都值得仔细判读，追回背后的内容问题。
 
 ## 提升抓取效率的五件事（依 CP 值排序）
 
 1. **清内容负债**：让站上大部分页面都是有人要的页面——直接拉高抓取需求。
-2. **内部链接灌对地方**：重要页面从高权重页可达，三次点击内到得了。
+2. **内部链接灌对地方**：重要页面从高权重页可达，层级尽量浅（常见经验法则是三次点击内，非 Google 规定）。
 3. **sitemap 只放要收录的 URL**：sitemap 是「你希望 Google 抓什么」的宣言，别把 noindex 页、转址页塞进去；`lastmod` 要诚实。
 4. **服务器响应快**：这同时是 CWV 与抓取容量的地基。
 5. **正确使用 robots.txt**：挡掉参数陷阱与无限空间。注意 robots.txt 是「不要抓」不是「不要收录」——要移出索引用 noindex 或删页。
@@ -62,6 +63,11 @@ Google Search Central 的官方文档把 crawl budget 拆成两块：
 ## 2026 加映：AI 爬虫也在花你的带宽
 
 GPTBot（OpenAI）、PerplexityBot、Google-Extended 等 AI 爬虫的流量近年显著成长。它们不影响 Google 的 crawl budget（各家独立），但共享你的服务器资源。想被 AI 引用就别挡它们；服务器吃紧时，优先用缓存与 CDN 解决，而不是封锁。完整做法见〈[管理 AI 爬虫](/zh-hans/blog/ai-crawler-management/)〉。
+
+## 参考资料
+
+- [Managing crawl budget for large sites](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)（Google Search Central）
+- [Block Search indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)（Google Search Central，robots.txt 与 noindex 的关系）
 
 ## 常见问题（FAQ）
 

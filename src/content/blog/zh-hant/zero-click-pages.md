@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技術 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-14
-date_updated: 2026-07-14
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hans: zero-click-pages
   en: zero-click-pages
@@ -17,7 +18,7 @@ translations:
 
 ## 為什麼一定要三選一，不能放著？
 
-因為 0 點擊頁面有持續成本。它佔用 Googlebot 的爬取配額（Google 官方文件明確說低價值 URL 影響 crawl budget）、稀釋內部連結權重，而且在整站品質評估中扮演扣分項。實務經驗上，一個 300 頁的部落格若有 200 頁長期 0 點擊，處理掉這 200 頁後，剩餘頁面的索引速度與排名通常在 4–8 週內可觀察到改善。
+因為 0 點擊頁面有持續成本。它佔用 Googlebot 的爬取配額（[Google 的 crawl budget 文件](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)指出 soft 404 與重複內容會浪費爬取資源；該文件主要針對大型網站，小站的爬取額度通常不是瓶頸）、稀釋內部連結權重，而且低價值頁面太多也可能拖累整站品質的觀感（後兩點為業界經驗，非 Google 官方數據）。實務經驗上，一個 300 頁的部落格若有 200 頁長期 0 點擊，處理掉這 200 頁後，剩餘頁面的索引速度與排名通常在 4–8 週內可觀察到改善。
 
 先用 GSC 拉出清單（操作見〈[GSC 三個地方揪出內容負債](/zh-hant/blog/gsc-content-debt/)〉），然後對每一頁跑下面的流程。
 
@@ -45,7 +46,7 @@ translations:
 
 1. 選定「存活頁」——通常是曝光較高、外鏈較多、或層級較高的那一頁。
 2. 把被併頁面中**還有價值的段落**（獨特數據、案例、FAQ）搬進存活頁，不是全文貼上。
-3. 被併頁面設 **301 轉址**到存活頁。注意：301 要指向「主題最相關」的頁，不要全部丟給首頁——Google 把大量指向首頁的 301 當成 soft 404 處理。
+3. 被併頁面設 **301 轉址**到存活頁。注意：301 要指向「主題最相關」的頁，不要把許多舊網址全部丟給首頁或其他不相關的單一頁面——[Google 指出](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)這樣可能被當成 soft 404；例外是你真的把多頁內容合併成一頁，這時可以全部轉到合併後的那一頁。
 4. 更新站內所有指向舊 URL 的內部連結，直接改連存活頁（不要依賴 301 跳轉）。
 5. 從 sitemap 移除舊 URL。
 
@@ -58,7 +59,7 @@ translations:
 操作步驟：
 
 1. 確認沒有外部連結指向它（GSC 的「連結」報表或任何外鏈工具）。有外鏈的頁面改走合併路線，把連結權重 301 到相關頁。
-2. 刪除頁面，讓伺服器回 **410 Gone**（比 404 讓 Google 更快移出索引；404 也可以，只是慢一點）。
+2. 刪除頁面，讓伺服器回 **410 Gone**（或 404；兩者都表示頁面不存在，410 語意上更明確）。
 3. 清掉站內指向它的內部連結與 sitemap 條目。
 4. 不需要用 GSC 的「移除網址」工具——那是暫時遮蔽用的，不是刪頁流程的一部分。
 
@@ -79,13 +80,18 @@ translations:
 
 不要試圖一口氣處理 200 頁。按「曝光量 × 主題重要性」排序，先處理 30 頁，觀察 2–4 週，再處理下一批。**在負債清完之前，暫停新增內容**——往漏水的桶子加水沒有意義。
 
+## 參考資料
+
+- [Managing crawl budget for large sites](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)（Google Search Central）
+- [Site move with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)（Google Search Central）
+
 ## 常見問題（FAQ）
 
 **Q1：刪除或合併後，多久看得到效果？**
 索引層面 2–6 週（舊 URL 移出索引、轉址生效）；排名與爬取效率層面通常 1–3 個月。變化幅度取決於負債佔比——負債越重，清完後改善越明顯。
 
 **Q2：301 轉址要保留多久？可以之後拿掉嗎？**
-Google 官方建議至少保留一年，讓訊號完整轉移。實務上如果沒有技術負擔，永久保留最安全，因為外部可能還有舊連結。
+[Google 官方建議](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)盡可能久地保留，一般至少一年。實務上如果沒有技術負擔，永久保留最安全，因為外部可能還有舊連結。
 
 **Q3：補料和重寫有什麼差別？**
 補料是在既有 URL 上增加具體資訊，保留原本累積的索引歷史；重寫如果連 URL 都換，等於砍掉重練。除非原文方向完全錯誤，否則優先在原 URL 上補料。

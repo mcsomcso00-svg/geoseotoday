@@ -296,3 +296,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/internal-linking-strategy/
   - 简中 https://geoseotoday.com/zh-hans/blog/internal-linking-strategy/
   - EN https://geoseotoday.com/en/blog/internal-linking-strategy/
+
+## 2026-12-14 — Enhancement batch
+- E-E-A-T 是什麼？2026 怎麼做到 — 3 sources; removed unsourced spokesperson attribution and "AI-response" motive for the added E (labelled as inference), reworded AI-content stance to Google's actual guidance
+  - 繁中 https://geoseotoday.com/zh-hant/blog/what-is-eeat/
+  - 简中 https://geoseotoday.com/zh-hans/blog/what-is-eeat/
+  - EN https://geoseotoday.com/en/blog/what-is-eeat/
+- 0 點擊頁面該合併、刪除還是補料？決策流程 — 2 sources; homepage-301 soft-404 claim corrected to "irrelevant single page" (merge exception), unsupported 410-faster claim softened, crawl-budget claim scoped to large sites, redirect retention aligned to "as long as possible, at least 1 year"
+  - 繁中 https://geoseotoday.com/zh-hant/blog/zero-click-pages/
+  - 简中 https://geoseotoday.com/zh-hans/blog/zero-click-pages/
+  - EN https://geoseotoday.com/en/blog/zero-click-pages/
+- Core Web Vitals 對排名的實際影響 — 4 sources; replaced misquoted "relevance beats experience" quote with Google's actual wording, removed unverifiable 32% bounce stat and 800ms TTFB threshold, INP-replaced-FID date softened to 2024
+  - 繁中 https://geoseotoday.com/zh-hant/blog/core-web-vitals-ranking/
+  - 简中 https://geoseotoday.com/zh-hans/blog/core-web-vitals-ranking/
+  - EN https://geoseotoday.com/en/blog/core-web-vitals-ranking/
+- crawl budget 是什麼？小網站要在意嗎 — 2 sources; removed "few thousand pages" threshold not in Google docs (thresholds are rough estimates), removed unsourced 600ms/three-click figures or labelled as rules of thumb
+  - 繁中 https://geoseotoday.com/zh-hant/blog/what-is-crawl-budget/
+  - 简中 https://geoseotoday.com/zh-hans/blog/what-is-crawl-budget/
+  - EN https://geoseotoday.com/en/blog/what-is-crawl-budget/
+- 圖片 SEO：alt、格式、壓縮一次搞定 — 2 sources; removed unsupported 10–20% image-traffic share and "filename is a ranking signal" claim, AI-engine alt reading labelled as inference
+  - 繁中 https://geoseotoday.com/zh-hant/blog/image-seo/
+  - 简中 https://geoseotoday.com/zh-hans/blog/image-seo/
+  - EN https://geoseotoday.com/en/blog/image-seo/

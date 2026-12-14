@@ -6,14 +6,15 @@ intent: informational
 cluster: On-page SEO
 author: GeoSeoToday
 date_published: 2026-07-15
-date_updated: 2026-07-15
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hant: what-is-crawl-budget
   zh-hans: what-is-crawl-budget
 ---
 # What Is Crawl Budget? Should Small Sites Even Care?
 
-**Crawl budget is the total crawling resource Googlebot allocates to your site, determined jointly by your crawl capacity limit (how much load your server can take) and crawl demand (how worthwhile Google thinks your content is to crawl).** Google says it plainly: sites with a few thousand pages or fewer, whose content gets indexed the same day, mostly do *not* need to worry about crawl budget — but the logic that "low-value pages waste crawl resources" holds true at any scale.
+**Crawl budget is the total crawling resource Googlebot allocates to your site, determined jointly by your crawl capacity limit (how much load your server can take) and crawl demand (how worthwhile Google thinks your content is to crawl).** [Google's documentation](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget) says its guide is for large or fast-changing sites; for smaller, slower-changing sites, keeping the sitemap current and checking the indexing report is enough, so most of the time you do *not* need to worry about crawl budget — but the logic that "low-value pages waste crawl resources" holds true at any scale.
 
 ## How the Two Variables Work
 
@@ -26,7 +27,7 @@ Google Search Central's official documentation breaks crawl budget into two part
 
 ## Google's Official Thresholds
 
-According to the official docs, the sites that genuinely need to manage crawl budget are:
+According to the [official docs](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget), the sites that genuinely need to manage crawl budget are (Google stresses these numbers are rough estimates, not exact thresholds):
 
 - **Large sites** (1M+ pages) with content updated weekly;
 - **Medium sites** (10K+ pages) with content changing heavily every day;
@@ -48,13 +49,13 @@ A small site's crawl quota is more than enough — as long as you don't squander
 
 ## How to Watch Your Own Crawl Situation: Two Places in GSC
 
-1. **Settings → Crawl stats**: Look at daily crawl requests, average response time, and the breakdown by response and file type. A healthy site: stable response time (aim for < 600ms), a 5xx ratio near zero, and crawl volume with no unexplained collapse.
+1. **Settings → Crawl stats**: Look at daily crawl requests, average response time, and the breakdown by response and file type. A healthy site: stable response time, a 5xx ratio near zero, and crawl volume with no unexplained collapse.
 2. **Indexing → Pages**: A steadily rising **"Discovered - currently not indexed"** count is the most direct warning sign of insufficient crawl demand; a high **"Crawled - currently not indexed"** means it got crawled but didn't pass the quality bar. Both states are worth reading carefully to trace back to the content problem behind them.
 
 ## Five Things to Improve Crawl Efficiency (Ranked by Payoff)
 
 1. **Clear content debt**: Make most pages on your site pages someone actually wants — this directly raises crawl demand.
-2. **Point internal links where they matter**: Important pages should be reachable from high-authority pages, within three clicks.
+2. **Point internal links where they matter**: Important pages should be reachable from high-authority pages, with a shallow click depth (a common rule of thumb is three clicks, not a Google rule).
 3. **Put only indexable URLs in your sitemap**: A sitemap is a declaration of "what you want Google to crawl" — don't stuff noindex pages or redirect pages in, and keep `lastmod` honest.
 4. **Fast server responses**: This is the foundation of both Core Web Vitals and crawl capacity.
 5. **Use robots.txt correctly**: Block parameter traps and infinite spaces. Remember that robots.txt means "don't crawl," not "don't index" — to remove something from the index, use noindex or delete the page.
@@ -62,6 +63,11 @@ A small site's crawl quota is more than enough — as long as you don't squander
 ## 2026 Bonus: AI Crawlers Are Spending Your Bandwidth Too
 
 Traffic from AI crawlers like GPTBot (OpenAI), PerplexityBot, and Google-Extended has grown noticeably in recent years. They don't affect Google's crawl budget (each system is independent), but they share your server resources. If you want to be cited by AI, don't block them; when your server is strained, reach for caching and a CDN first rather than blocking. For the full picture, see [Managing AI Crawlers](/en/blog/ai-crawler-management/).
+
+## Sources
+
+- [Managing crawl budget for large sites](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget) (Google Search Central)
+- [Block Search indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) (Google Search Central; robots.txt vs noindex)
 
 ## Frequently Asked Questions (FAQ)
 

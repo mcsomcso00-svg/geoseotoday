@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技术 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-15
-date_updated: 2026-07-15
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hant: core-web-vitals-ranking
   en: core-web-vitals-ranking
@@ -23,21 +24,21 @@ translations:
 | INP（Interaction to Next Paint） | 互动到画面响应的延迟 | ≤ 200 毫秒 | 点下去多快有反应 |
 | CLS（Cumulative Layout Shift） | 版面位移累积量 | ≤ 0.1 | 页面会不会跳来跳去害你点错 |
 
-注意：**INP 已在 2024 年 3 月正式取代 FID**，如果你看的教程还在讲 FID，那是过时资料。评估标准以**真实用户数据（CrUX，Chrome User Experience Report）的第 75 百分位数**为准——也就是至少 75% 的访问要达到「良好」。
+注意：**INP 已在 2024 年成为稳定的核心网页指标，取代 FID**（见 [web.dev](https://web.dev/articles/inp)），如果你看的教程还在讲 FID，那是过时资料。三项门槛与评估方式见 [web.dev 的 Core Web Vitals 说明](https://web.dev/articles/vitals)：以**真实用户数据（CrUX，Chrome User Experience Report）的第 75 百分位数**为准，移动端与桌面端分开看——也就是至少 75% 的访问要达到「良好」。
 
 ## Google 官方到底怎么说它对排名的影响？
 
-整理官方多次表态（Search Central 文档与 John Mueller 等人的公开说明）：
+整理 [Google Search Central 的页面体验文档](https://developers.google.com/search/docs/appearance/page-experience)：
 
-1. 页面体验是排名系统会参考的信号之一，但 Google 明确说**「相关性高但体验差的页面，仍会赢过体验好但内容不相关的页面」**。
-2. Google 已淡化「页面体验」作为独立排名系统的说法——它是多个信号的集合，不是一个开关。
-3. CWV 的影响比较像 **tie-breaker（同分裁决）**：当两页内容质量接近时，体验好的占优。
+1. 文档写明 Core Web Vitals 会被排名系统使用，但搜索「一律优先显示最相关的内容，即使页面体验不佳」；好的 CWV 分数也不保证排在前面。
+2. 没有单一的「页面体验」信号——文档写的是「There is no single signal」，由核心排名系统综合多个信号。
+3. 实务解读：CWV 比较像**同分裁决（tie-breaker）**——文档提到，当许多页面都很有帮助时，好的页面体验能起到作用；这是本站的解读，不是 Google 给的权重数字。
 
 务实结论：**从「未达标」修到「良好」值得做；从 2.1 秒优化到 1.4 秒对排名几乎没有额外意义**——后者是体验与转化率的投资，不是 SEO 投资。
 
 ## 但别只看排名：CWV 的间接效益才是大头
 
-- **跳出与转化**：Google/SOASTA 的经典研究指出，移动页加载时间从 1 秒增加到 3 秒，跳出概率上升约 32%。速度影响营收，这比排名加分实在。
+- **跳出与转化**：加载速度会影响用户是否留下、是否完成转化，这通常比排名加分实在（影响幅度因站而异，建议用自己的分析数据验证）。
 - **抓取效率**：服务器响应快，Googlebot 在同样时间内能爬更多页——对大站的 crawl budget（抓取预算）有实质帮助。
 - **AI 引擎抓取**：GPTBot、PerplexityBot 等爬虫同样受益于快速响应的网站。
 
@@ -50,11 +51,18 @@ GSC 报表的操作：进入「核心网页指标」→ 分开看移动版与桌
 
 ## 务实的优化顺序（先做性价比最高的）
 
-1. **LCP**：压缩并用现代格式（AVIF/WebP）供应主图、主图不要 lazy-load、加上 `fetchpriority="high"`、用 CDN、确认 TTFB < 800ms。
+1. **LCP**：压缩并用现代格式（AVIF/WebP）供应主图、[主图不要 lazy-load、加上 `fetchpriority="high"`](https://web.dev/articles/optimize-lcp)（web.dev 提醒高优先级只给一两张图）、用 CDN、让 TTFB 尽量低。
 2. **CLS**：所有图片与嵌入元素写死 `width`/`height`、广告与动态元素预留空间、字体用 `font-display: swap` 并预加载。
 3. **INP**：减少第三方 script（追踪码是最常见凶手）、拆分长任务、延迟加载非关键 JS。
 
 多数内容网站做完前两项就能全绿；INP 问题通常出在挂了太多营销追踪码。
+
+## 参考资料
+
+- [Understanding page experience in Google Search results](https://developers.google.com/search/docs/appearance/page-experience)（Google Search Central）
+- [Web Vitals](https://web.dev/articles/vitals)（web.dev，Google）
+- [Interaction to Next Paint (INP)](https://web.dev/articles/inp)（web.dev，Google）
+- [Optimize Largest Contentful Paint](https://web.dev/articles/optimize-lcp)（web.dev，Google）
 
 ## 常见问题（FAQ）
 

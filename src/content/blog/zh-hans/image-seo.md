@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技术 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-16
-date_updated: 2026-07-16
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hant: image-seo
   en: image-seo
@@ -17,13 +18,13 @@ translations:
 
 ## 图片 SEO 为什么值得做？
 
-1. **Google 图片是被低估的流量入口**：对食谱、教程、产品类内容，图片搜索常占自然流量的 10–20%。
+1. **Google 图片是被低估的流量入口**：对食谱、教程、产品类内容，图片搜索可能带来可观的自然流量（占比因站而异，请以自己 GSC 的「搜索类型：图片」数据为准）。
 2. **图片通常是 LCP 元素**：文章主图几乎必然是「最大内容元素」，图片没优化，CWV 的 LCP 就不会好（门槛 2.5 秒）。
-3. **AI 引擎也读 alt**：多模态模型与 AI 搜索在理解页面时，alt 是图片语义的第一手来源。
+3. **AI 引擎也读 alt**：多模态模型与 AI 搜索在理解页面时，alt 与周边文字很可能是图片语义的线索（这是本站推论，各家 AI 引擎没有公开说明）。
 
 ## 第一件事：alt 文字
 
-alt（替代文字）的本职是无障碍——屏幕阅读器念给视障用户听；SEO 价值是它同时告诉搜索引擎图片内容。
+alt（替代文字）的本职是无障碍——屏幕阅读器念给视障用户听；SEO 价值是它同时告诉搜索引擎图片内容。[Google 图片最佳做法](https://developers.google.com/search/docs/appearance/google-images)称 alt 是提供图片元数据「最重要的属性」，并提醒要写得有信息量、符合上下文，不要堆砌关键词。
 
 撰写公式：**「一句话说出图片里有什么＋（自然的话）带到页面主题」**。
 
@@ -63,15 +64,20 @@ alt（替代文字）的本职是无障碍——屏幕阅读器念给视障用�
 
 加载策略三条规则：
 
-1. **首屏主图不要 lazy-load**，反而加 `fetchpriority="high"`——lazy-load 主图是拖慢 LCP 最常见的自伤行为。
+1. **首屏主图不要 lazy-load**，反而加 `fetchpriority="high"`——web.dev 的 [LCP 优化指南](https://web.dev/articles/optimize-lcp)明说「Never lazy-load your LCP image」。
 2. **非首屏图片一律 `loading="lazy"`**。
 3. **所有 `<img>` 写死 `width` 与 `height`**：浏览器先预留空间，避免版面位移（CLS）。
 
 ## 容易漏掉的三个加分项
 
-1. **文件名语义化**：`gsc-crawled-not-indexed-report.png` 优于 `IMG_0042.png`——文件名是排名信号之一（轻量）。
+1. **文件名语义化**：`gsc-crawled-not-indexed-report.png` 优于 `IMG_0042.png`——[Google 建议](https://developers.google.com/search/docs/appearance/google-images)文件名简短但有描述性，避免 `image1.jpg` 这类泛称。
 2. **图片 sitemap 或在既有 sitemap 加图片字段**：大量倚赖图片流量的站（电商、食谱）才需要；一般博客可略。
 3. **原创图优于图库图**：自制流程图、实测截图同时是 E-E-A-T 的第一手证据；到处可见的图库照没有搜索价值。
+
+## 参考资料
+
+- [Google Images best practices](https://developers.google.com/search/docs/appearance/google-images)（Google Search Central）
+- [Optimize Largest Contentful Paint](https://web.dev/articles/optimize-lcp)（web.dev，Google）
 
 ## 常见问题（FAQ）
 

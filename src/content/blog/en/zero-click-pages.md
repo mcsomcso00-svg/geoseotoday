@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page SEO
 author: GeoSeoToday
 date_published: 2026-07-14
-date_updated: 2026-07-14
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hant: zero-click-pages
   zh-hans: zero-click-pages
@@ -17,7 +18,7 @@ translations:
 
 ## Why must you pick one — why not just leave it?
 
-Because a zero-click page carries an ongoing cost. It eats into Googlebot's crawl budget (Google's own documentation is explicit that low-value URLs affect crawl budget), it dilutes the internal-link equity flowing through your site, and it counts as a demerit in the site-wide quality assessment. In practice, a 300-page blog carrying 200 long-term zero-click pages usually sees the indexing speed and rankings of its remaining pages improve within 4–8 weeks once those 200 pages are dealt with.
+Because a zero-click page carries an ongoing cost. It eats into Googlebot's crawl budget ([Google's crawl budget documentation](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget) says soft 404s and duplicate content waste crawling; that guide is aimed at large sites, and on small sites crawl budget is rarely the bottleneck), it dilutes the internal-link equity flowing through your site, and too many low-value pages can drag down how the site as a whole is perceived (these last two points are industry experience, not official Google data). In practice, a 300-page blog carrying 200 long-term zero-click pages usually sees the indexing speed and rankings of its remaining pages improve within 4–8 weeks once those 200 pages are dealt with.
 
 Start by pulling the list from Search Console, then run every page on it through the flow below.
 
@@ -45,7 +46,7 @@ Steps:
 
 1. Pick the "survivor page" — usually the one with higher impressions, more backlinks, or a higher position in your hierarchy.
 2. Move the **still-valuable sections** from the pages being merged (unique data, cases, FAQs) into the survivor page — not a full copy-paste.
-3. Set a **301 redirect** from each merged page to the survivor. Note: the 301 must point to the *most topically relevant* page — don't dump them all onto the homepage, because Google treats a flood of 301s to the homepage as soft 404s.
+3. Set a **301 redirect** from each merged page to the survivor. Note: the 301 must point to the *most topically relevant* page — don't dump many old URLs onto the homepage or another irrelevant single page, because [Google warns](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) this may be treated as a soft 404; the exception is when you really have merged several pages into one, in which case redirecting them all to the merged page is fine.
 4. Update every internal link on your site that points to the old URL so it links straight to the survivor (don't rely on the 301 hop).
 5. Remove the old URL from your sitemap.
 
@@ -56,7 +57,7 @@ When to use it: the topic itself has no search demand, no backlinks, and no conv
 Steps:
 
 1. Confirm no external links point to it (Search Console's "Links" report or any backlink tool). A page with backlinks goes down the merge road instead, so the link equity 301s to a relevant page.
-2. Delete the page so the server returns **410 Gone** (Google drops it from the index faster than a 404; a 404 works too, just slower).
+2. Delete the page so the server returns **410 Gone** (or a 404; both signal the page no longer exists, and 410 is the more explicit).
 3. Clear the internal links pointing to it and its sitemap entry.
 4. You don't need Search Console's "Remove URLs" tool — that's for temporary hiding, not part of a page-deletion workflow.
 
@@ -77,13 +78,18 @@ After adding substance, update `date_updated`, request re-crawling with the URL 
 
 Don't try to handle 200 pages in one go. Sort by "impressions × topic importance," handle 30 pages first, watch for 2–4 weeks, then take the next batch. **Until the debt is cleared, pause new content** — there's no point pouring water into a leaking bucket.
 
+## Sources
+
+- [Managing crawl budget for large sites](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget) (Google Search Central)
+- [Site move with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) (Google Search Central)
+
 ## Frequently asked questions (FAQ)
 
 **Q1: After deleting or merging, how long until I see the effect?**
 At the indexing level, 2–6 weeks (old URLs leave the index, redirects take effect); at the ranking and crawl-efficiency level, usually 1–3 months. The size of the swing depends on how much of your site was debt — the heavier the debt, the more obvious the improvement once it's cleared.
 
 **Q2: How long do I keep the 301 redirect? Can I remove it later?**
-Google officially recommends keeping it at least a year so signals transfer fully. In practice, if there's no technical burden, keeping it permanently is safest, because old links may still exist out there.
+[Google recommends](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) keeping redirects for as long as possible, generally at least a year. In practice, if there's no technical burden, keeping it permanently is safest, because old links may still exist out there.
 
 **Q3: What's the difference between adding substance and rewriting?**
 Adding substance means putting concrete information onto the existing URL, preserving the indexing history it has accumulated; a rewrite that also changes the URL is starting from scratch. Unless the original direction was completely wrong, prefer to add substance on the original URL.

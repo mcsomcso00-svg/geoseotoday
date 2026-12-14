@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技術 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-16
-date_updated: 2026-07-16
+date_updated: 2026-12-14
+enhanced: true
 translations:
   zh-hans: image-seo
   en: image-seo
@@ -17,13 +18,13 @@ translations:
 
 ## 圖片 SEO 為什麼值得做？
 
-1. **Google 圖片是被低估的流量入口**：對食譜、教學、產品類內容，圖片搜尋常佔自然流量的 10–20%。
+1. **Google 圖片是被低估的流量入口**：對食譜、教學、產品類內容，圖片搜尋可能帶來可觀的自然流量（佔比因站而異，請以自己 GSC 的「搜尋類型：圖片」資料為準）。
 2. **圖片通常是 LCP 元素**：文章主圖幾乎必然是「最大內容元素」，圖片沒優化，CWV 的 LCP 就不會好（門檻 2.5 秒，詳見〈[Core Web Vitals 對排名的實際影響](/zh-hant/blog/core-web-vitals-ranking/)〉）。
-3. **AI 引擎也讀 alt**：多模態模型與 AI 搜尋在理解頁面時，alt 是圖片語意的第一手來源。
+3. **AI 引擎也讀 alt**：多模態模型與 AI 搜尋理解頁面時，alt 與周邊文字很可能是圖片語意的線索（這是本站推論，各家 AI 引擎沒有公開說明）。
 
 ## 第一件事：alt 文字
 
-alt（替代文字）的本職是無障礙——螢幕閱讀器唸給視障使用者聽；SEO 價值是它同時告訴搜尋引擎圖片內容。
+alt（替代文字）的本職是無障礙——螢幕閱讀器唸給視障使用者聽；SEO 價值是它同時告訴搜尋引擎圖片內容。[Google 圖片最佳做法](https://developers.google.com/search/docs/appearance/google-images)稱 alt 是提供圖片中繼資料「最重要的屬性」，並提醒要寫得有資訊量、符合上下文，不要堆砌關鍵字。
 
 撰寫公式：**「一句話說出圖片裡有什麼＋（自然的話）帶到頁面主題」**。
 
@@ -63,15 +64,20 @@ alt（替代文字）的本職是無障礙——螢幕閱讀器唸給視障使�
 
 載入策略三條規則：
 
-1. **首屏主圖不要 lazy-load**，反而加 `fetchpriority="high"`——lazy-load 主圖是拖慢 LCP 最常見的自傷行為。
+1. **首屏主圖不要 lazy-load**，反而加 `fetchpriority="high"`——web.dev 的 [LCP 優化指南](https://web.dev/articles/optimize-lcp)明說「Never lazy-load your LCP image」。
 2. **非首屏圖片一律 `loading="lazy"`**。
 3. **所有 `<img>` 寫死 `width` 與 `height`**：瀏覽器先預留空間，避免版面位移（CLS）。
 
 ## 容易漏掉的三個加分項
 
-1. **檔名語意化**：`gsc-crawled-not-indexed-report.png` 優於 `IMG_0042.png`——檔名是排名訊號之一（輕量）。
+1. **檔名語意化**：`gsc-crawled-not-indexed-report.png` 優於 `IMG_0042.png`——[Google 建議](https://developers.google.com/search/docs/appearance/google-images)檔名簡短但有描述性，避免 `image1.jpg` 這類泛稱。
 2. **圖片 sitemap 或在既有 sitemap 加圖片欄位**：大量倚賴圖片流量的站（電商、食譜）才需要；一般部落格可略。
 3. **原創圖優於圖庫圖**：自製流程圖、實測截圖同時是 E-E-A-T 的第一手證據；到處可見的圖庫照沒有搜尋價值。
+
+## 參考資料
+
+- [Google Images best practices](https://developers.google.com/search/docs/appearance/google-images)（Google Search Central）
+- [Optimize Largest Contentful Paint](https://web.dev/articles/optimize-lcp)（web.dev，Google）
 
 ## 常見問題（FAQ）
 
