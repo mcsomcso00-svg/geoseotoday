@@ -14,7 +14,7 @@ translations:
 ---
 # GEO Readiness Check: Is Your Article Good Enough to Get Cited by AI?
 
-**A GEO readiness check runs your draft through a set of measurable signals — before you hit publish — to decide whether it's actually good enough to get cited by AI.** GeoSeoToday's free [GEO readiness checker](/en/geo/) scores you 0–100 across 9 signals, and only recommends publishing at 75 or above. This piece unpacks the pass criteria for all 9.
+**A GEO readiness check runs your draft through a set of measurable signals — before you hit publish — to decide whether it's actually good enough to get cited by AI.** GeoSeoToday's free [GEO readiness checker](/en/geo/) scores you 0–100 across 9 signals, and only recommends publishing at 75 or above. This piece unpacks the pass criteria for all 9. To review the whole site rather than one article, continue with the [25-point GEO audit checklist](/en/blog/geo-audit-checklist/).
 
 ## Why check before you publish, not after?
 

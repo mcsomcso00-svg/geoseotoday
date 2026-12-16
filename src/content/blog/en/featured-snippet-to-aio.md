@@ -52,7 +52,7 @@ A Featured Snippet can be pure definition; AI Overview prefers sources with "rec
 
 ### 4. Extend 2–3 sub-questions to cover the follow-up chain
 
-AI Overview doesn't just answer the main question; it also handles the follow-ups a user is likely to ask next. Use "People Also Ask" and related searches to surface 2–3 sub-questions around the main query, give each a short answer, and file them under the FAQ. This step upgrades your page from "answers one question" to "answers a chain" — the crucial expansion for catching AIO traffic.
+AI Overview doesn't just answer the main question; it also handles the follow-ups a user is likely to ask next. Use "People Also Ask" and related searches to surface 2–3 sub-questions around the main query, give each a short answer, and file them under the FAQ. This step upgrades your page from "answers one question" to "answers a chain" — the crucial expansion for catching AIO traffic. To find unanswered questions systematically, see [GEO content gap analysis](/en/blog/geo-content-gap-analysis/).
 
 ### 5. Add FAQPage schema and update the date
 

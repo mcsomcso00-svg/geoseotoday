@@ -75,7 +75,7 @@ Traffic from AI crawlers like GPTBot (OpenAI), PerplexityBot, and Google-Extende
 Mechanically, yes — you'll never exhaust your quota. But "don't let low-quality pages dilute your site-wide rating" has nothing to do with scale; if 120 of those 200 pages are empty shells, what suffers is the quality assessment, and the symptom is the same: slower indexing.
 
 **Q2: How do I get new articles indexed faster?**
-After publishing, add internal links from your homepage or high-traffic older posts, add the URL to your sitemap and update lastmod, and use the "Request indexing" option in GSC's URL Inspection tool. Do all three together and most healthy sites get indexed within 24–72 hours.
+After publishing, add internal links from your homepage or high-traffic older posts, add the URL to your sitemap and update lastmod, and use the "Request indexing" option in GSC's URL Inspection tool. Do all three together and most healthy sites get indexed within 24–72 hours. To catch older pages that have no links pointing to them, run an [orphan page audit](/en/blog/orphan-pages-audit/).
 
 **Q3: What's going on when crawl frequency suddenly collapses?**
 Check the server first: is there a burst of 5xx errors, a spike in response time, or a firewall/CDN mistakenly blocking Googlebot? If the tech is fine, then check whether you recently added a large batch of low-quality pages that dragged crawl demand down.

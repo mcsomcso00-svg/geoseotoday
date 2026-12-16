@@ -42,7 +42,7 @@ Money-and-health topics (Your Money or Your Life: medical, financial, legal, saf
 ### Page level
 
 1. **Attach a real author to every article**: name, headshot, one-line credentials, linked to an author page.
-2. **Include first-hand evidence**: your own screenshots (not stock), tested data, project case studies, records of the mistakes you made. This is the differentiation that bulk AI content cannot replicate.
+2. **Include first-hand evidence**: your own screenshots (not stock), tested data, project case studies, records of the mistakes you made. This is the differentiation that bulk AI content cannot replicate. If AI drafted the piece, verify every figure and quote first, following this [fact-checking process for AI content](/en/blog/ai-content-fact-checking/).
 3. **Write clear dates**: include both `date_published` and `date_updated` — and when you update content, actually update it, don't just change the date.
 4. **Cite your sources**: back your claims — link to official Google documentation, research, or original data.
 5. **Be willing to state limits and drawbacks**: "this method doesn't apply in situation X" reads far more like an expert than wall-to-wall praise.

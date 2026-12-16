@@ -21,7 +21,7 @@ Two reasons. First, clicks on head terms are increasingly intercepted by AI-gene
 1. **Intent matrix (free, highest yield).** Expand a grid of "topic × action × context." For example, "hreflang × common mistakes × multilingual site" → "hreflang mistakes that trigger keyword cannibalization." Crossing one topic through the grid typically produces 50–100 candidate titles.
 2. **GSC query report (free, most authentic).** Filter for queries with "high impressions, low clicks, position 8–30" — these are terms Google already thinks you're somewhat relevant for but hasn't ranked yet. For an existing site, it's the fastest source of proven long-tail demand.
 3. **Autocomplete and related searches (free).** Type your seed terms into Google and collect the dropdown suggestions plus the "related searches" at the bottom of the results page. Test spelling and regional variants too (e.g. "site migration" vs "website migration").
-4. **AI-engine follow-ups (free).** Hand a topic to ChatGPT or Perplexity and ask it to list "30 questions a user would ask," then manually cut the ones that don't make sense. AI is especially good at generating question-shaped long-tail.
+4. **AI-engine follow-ups (free).** Hand a topic to ChatGPT or Perplexity and ask it to list "30 questions a user would ask," then manually cut the ones that don't make sense. AI is especially good at generating question-shaped long-tail. For a fuller method, see [question keyword research](/en/blog/question-keyword-research/).
 
 Paid tools (Ahrefs, Semrush) exist to add volume and difficulty data — they're not the starting point. Plenty of real long-tail queries show "volume 0" in those tools yet still get searched.
 
