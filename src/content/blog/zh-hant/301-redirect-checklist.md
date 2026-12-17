@@ -6,14 +6,15 @@ intent: informational
 cluster: On-page & 技術 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-17
-date_updated: 2026-07-17
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hans: 301-redirect-checklist
   en: 301-redirect-checklist
 ---
 # 網站搬家不掉排名的 301 轉址清單
 
-**網站搬家不掉排名的核心只有一條：每一個舊網址都要 301 轉到「內容對應」的新網址，一對一、單跳、永久。** 其餘工作都是圍繞這條的準備與驗證。照本文三階段共 20 項清單執行，搬家造成的流量波動通常能控制在數週內恢復。
+**網站搬家不掉排名的核心只有一條：每一個舊網址都要 301 轉到「內容對應」的新網址，一對一、單跳、永久。** 其餘工作都是圍繞這條的準備與驗證。照本文三階段共 20 項清單執行，能把搬家造成的流量波動降到最低。
 
 ## 先搞清楚：你的「搬家」是哪一種？
 
@@ -24,13 +25,13 @@ translations:
 3. **換網域**：風險高，牽涉 GSC 網址變更工具。
 4. **換網域＋改版＋改結構同時做**：風險最高——**能拆開就拆開**，一次只變一個變數，出問題才知道是誰造成的。這條原則到 2026 年依然是搬家事故的第一大教訓。
 
-即使一切做對，搬家後 1–3 個月內出現 5–15% 的流量波動也屬正常，Google 需要時間重新處理整批訊號。
+即使一切做對，搬家期間排名出現暫時波動也屬正常——[Google 搬家文件](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)明確提醒要預期這種暫時波動；本文不給固定的百分比，因為官方並未提供。
 
 ## 搬家前：對照表就是一切（8 項）
 
 1. 匯出全站網址清單：爬蟲全爬一次＋GSC 成效報告＋sitemap，三個來源聯集。
 2. 建立**一對一對照表**：舊網址 → 新網址，一行一條，存成試算表。
-3. 找出「新站沒有對應頁」的舊網址：轉到最相關的上層頁，**不要全部丟首頁**——大量轉首頁會被當成軟 404。
+3. 找出「新站沒有對應頁」的舊網址：轉到最相關的上層頁，**不要全部丟首頁**——[Google 建議](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)不要把許多舊網址轉到單一不相關的目的地（例如新站首頁）。
 4. 對照表先在測試環境驗證：抽 50 條實測回應碼是不是 301（不是 302、不是 200）。
 5. 確認**單跳**：舊 A → 新 B 一步到位，不要 A→B→C 鏈式轉址。
 6. 記下基準數據：搬家前 30 天的曝光、點擊、前 50 名關鍵字，沒有基準就無法判斷「掉了沒」。
@@ -41,7 +42,7 @@ translations:
 
 - 部署 301 規則，全站抽驗（含首頁、高流量頁、帶參數網址）。
 - 更新 sitemap 為新網址並重新提交 GSC。
-- 換網域者：在 GSC 使用「網址變更」工具通知 Google。
+- 換網域者：在 GSC 使用「網址變更」工具通知 Google（[官方說明](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)：適用於網域或子網域變更）。
 - 檢查 robots.txt 沒有意外封鎖新站（測試站的 Disallow 忘了拿掉是經典事故）。
 - canonical、hreflang、Schema 內的網址全部改指新址。
 
@@ -53,15 +54,20 @@ translations:
 | 第 2–4 週 | 舊網址收錄數應下降、新網址上升；補漏網的 301 |
 | 第 1–3 個月 | 對照基準數據；聯絡高價值外鏈來源改連新址 |
 
-301 規則至少保留 1 年，Google 官方建議尽量長期保留——外部連結和使用者書籤不會自己更新。
+301 規則至少保留 1 年，[Google 建議](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)「盡可能長期保留，一般至少 1 年」——外部連結和使用者書籤不會自己更新。
+
+## 參考資料
+
+- [Site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)（Google Search Central，2026）
+- [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)（Google Search Central，2026）
 
 ## 常見問題（FAQ）
 
 **Q1：301 會流失權重嗎？**
-Google 已多次公開說明 301 不再折損 PageRank。實務上排名波動的主因是對照表錯誤與內容改動，不是 301 本身。
+[Google 的轉址文件](https://developers.google.com/search/docs/crawling-indexing/301-redirects)沒有指出 301 會折損排名，只說明 301 代表永久搬移、新的轉址目標會顯示在搜尋結果中。實務上排名波動的主因通常是對照表錯誤與內容改動，這是我們的經驗判斷，而非官方數據。
 
 **Q2：302 和 301 差在哪？搬家能用 302 嗎？**
-302 是暫時轉址，訊號整併速度與明確性都不如 301。永久搬家一律用 301。
+302 是暫時轉址；依[Google 文件](https://developers.google.com/search/docs/crawling-indexing/301-redirects)，暫時轉址會在搜尋結果中保留來源頁，永久轉址則顯示新目標。永久搬家一律用 301（或 308）。
 
 **Q3：舊網域要續約多久？**
 只要還有外鏈指向舊網域，就繼續續約並保留 301。一般建議至少 1 年，高外鏈網站建議永久保留。

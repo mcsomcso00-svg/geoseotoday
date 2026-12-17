@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO / AI 搜索优化（群集 6）
 author: GeoSeoToday
 date_published: 2026-08-01
-date_updated: 2026-08-01
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hant: ai-citation-formatting
   en: ai-citation-formatting
@@ -19,7 +20,7 @@ translations:
 
 因为 AI 生成答案时，最省力的动作是「找到一个语义边界清楚、能单独成立的片段，稍作改写后放进答案」。叙述段落的问题在于：信息常散在三四句里、主语用代词、关键数字埋在从句中——引擎要抽它得先理解整段脉络，成本高、出错率也高。反过来，一个定义句、一列表格、一个编号步骤，语义自足、边界分明，抽取几乎零风险。
 
-2023 年《GEO: Generative Engine Optimization》论文的实测支持这个方向：内容不变，只调整呈现方式（加入统计数据、来源引用、清晰陈述），来源可见度最多可提升约 40%。这代表在同一页上，**AI 采用哪一段，很大程度由那一段的「形状」决定，而不只是内容对不对。**
+2023 年《[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)》论文的实测支持这个方向：内容不变，只调整呈现方式（加入统计数据、来源引用、清晰陈述），来源可见度最多可提升约 40%。这代表在同一页上，**AI 采用哪一段，很大程度由那一段的「形状」决定，而不只是内容对不对。**
 
 ## 各种排版的被采用率：一张对照表
 
@@ -47,7 +48,7 @@ translations:
 
 ### 2. 比较表：把「差在哪」变成栏位
 
-只要句子里出现「A 比较…，B 比较…」「两者差在…」，就是该转成表格的信号。表格要有明确的比较维度（栏），每列一个选项，格内给具体值而非形容词。AI Overview 特别偏好能直接转贴的对照表。
+只要句子里出现「A 比较…，B 比较…」「两者差在…」，就是该转成表格的信号。表格要有明确的比较维度（栏），每列一个选项，格内给具体值而非形容词。能直接转贴的对照表也是常见的答案形状（这是我们的实务观察，Google 并未公开偏好某种格式）。
 
 ### 3. 编号步骤：把「怎么做」变成有序清单
 
@@ -55,7 +56,7 @@ translations:
 
 ### 4. FAQ：把用户真的会问的问题明列出来
 
-用「**Qn：问题？**」下一行接答案的固定格式，3–5 题。问题来源：Google 的 People Also Ask、Perplexity 的追问建议、客户真的问过你的话。搭配 FAQPage 结构化数据，是问句型查询的主要入选路径。
+用「**Qn：问题？**」下一行接答案的固定格式，3–5 题。问题来源：Google 的 People Also Ask、Perplexity 的追问建议、客户真的问过你的话。FAQPage 结构化数据能让机器读懂问答，但 Google [已停止显示 FAQ 富结果](https://developers.google.com/search/docs/appearance/structured-data/faqpage)（2026 年 5 月 7 日起），且[官方说明](https://developers.google.com/search/docs/appearance/ai-features)生成式 AI 搜索不需要特殊标记，所以别把它当成入选保证；是否保留见〈[FAQ 富结果退场：FAQPage schema 还要留吗？](/zh-hans/blog/faq-rich-result-deprecated/)〉。
 
 ## 五步：把一篇叙述型旧文改成可引用版
 
@@ -69,7 +70,15 @@ translations:
 
 ## 一个诚实的边界：排版是必要条件，不是充分条件
 
+先补一个 Google 的立场：[Google 的 AI 功能文档](https://developers.google.com/search/docs/appearance/ai-features)明说不需要把内容切成小块（chunking），要为读者写作、用清楚标题分段、尽量用语义化 HTML。所以本文的结构建议，应理解为「让读者与其他 AI 引擎更容易读懂」，而不是迎合某个 Google 专属格式。
+
 要说清楚：**好的排版能让一段本来就可信、正确的内容更容易被抽取；它没办法让一段错误或空洞的内容被引用。** 如果内容本身没有可被引用的硬结论、数字没有来源、主张站不住脚，再漂亮的表格也救不了——AI 的重排阶段会用可信度信号把它滤掉。所以正确顺序永远是：先有值得被引用的内容（第一手数据、具体案例、诚实的取舍），再用可引用的排版把它装好。把排版当成「放大器」而非「替代品」，才不会本末倒置。
+
+## 参考资料
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) (Aggarwal 等，arXiv，2023)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central，2026)
+- [FAQPage structured data](https://developers.google.com/search/docs/appearance/structured-data/faqpage) (Google Search Central，2026)
 
 ## 常见问题（FAQ）
 

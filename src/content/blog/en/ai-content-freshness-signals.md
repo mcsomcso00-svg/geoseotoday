@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO
 author: GeoSeoToday
 date_published: 2026-08-07
-date_updated: 2026-08-07
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hant: ai-content-freshness-signals
   zh-hans: ai-content-freshness-signals
@@ -15,14 +16,14 @@ translations:
 
 **AI search really does favor recently updated sources — but what it looks at is whether the content actually changed, not the `date_updated` number itself. Flipping the date from 2024 to 2026 while leaving the body word-for-word identical is fake freshness, and it quietly accumulates distrust signals. What actually works is scheduling updates by page type — core-data pages quarterly, time-sensitive pages monthly, evergreen concept pages semi-annually — and proving freshness with substantive revisions like swapping out stale numbers, adding newly surfaced sub-questions, and rewriting the conclusion.**
 
-Freshness has never been a site-wide, one-size-fits-all switch. Google's Query Deserves Freshness (QDF) mechanism admitted as far back as 2007 that different queries have wildly different sensitivity to recency. In the generative-AI era that logic gets amplified: when AI picks sources for a question, it treats "does this information still hold" as one of its credibility signals. The problem is that most site owners equate freshness with changing the date, so every quarter they batch-push the `date_updated` on a few hundred pages forward while the content doesn't move at all. This section explains what AI actually reads as fresh, then hands you a cadence table you can follow directly.
+Freshness has never been a site-wide, one-size-fits-all switch. Google's [ranking systems guide](https://developers.google.com/search/docs/appearance/ranking-systems-guide) lists a "query deserves freshness" system for queries where fresher content is expected — different queries have wildly different sensitivity to recency. In the generative-AI era that logic gets amplified: when AI picks sources for a question, it treats "does this information still hold" as one of its credibility signals. The problem is that most site owners equate freshness with changing the date, so every quarter they batch-push the `date_updated` on a few hundred pages forward while the content doesn't move at all. This section explains what AI actually reads as fresh, then hands you a cadence table you can follow directly.
 
 ## What AI reads as freshness — and what it ignores
 
 First, kill the biggest myth: **AI engines will not believe you're new just because a displayed date says so.** They cross-reference at least three classes of signal:
 
-- **Substantive content difference**: retrieval systems diff successive versions of the same URL, and when the only thing that moved is the date, that update carries almost no weight. This is the technical reason "just change the date" fails.
-- **Page-level timestamp consistency**: `date_updated` (the structured-data `dateModified`), the "last updated" line written in the body, and the sitemap `<lastmod>` all need to agree. Three different dates in three places is itself a low-quality signal.
+- **Substantive content difference**: our judgment is that an update where the body barely moved and only the date jumped is hard to treat as a real update. Google's public position: dates must describe the page's real publish or update time ([date guidance](https://developers.google.com/search/docs/appearance/publication-dates)), and sitemap `lastmod` is [only used when it is consistently and verifiably accurate and should reflect a "significant update"](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+- **Page-level timestamp consistency**: `date_updated` (the structured-data `dateModified`), the "last updated" line written in the body, and the sitemap `<lastmod>` all need to agree ([Google asks](https://developers.google.com/search/docs/appearance/publication-dates) that visible dates match structured-data dates; [dateModified](https://schema.org/dateModified) means the date the work was most recently modified). Three different dates in three places is itself a low-quality signal.
 - **The topic's own need for recency**: "the latest 2026 AI crawler list" and "what is a semantic cluster" are worlds apart — AI demands far more freshness from the former. An evergreen concept page that changes daily actually looks suspicious.
 
 In other words, freshness is "what changed" multiplied by "does this question need to be new," not simply "how recent the date is." A definitional evergreen page written in 2023, as long as the definition is still correct, won't lose its shot at being cited just because the date is old — whereas a page claiming to be "the latest for 2026" while listing 2024 data gets flagged by AI as self-contradictory.
@@ -57,6 +58,13 @@ Revising isn't the end. Here's an actionable verification checklist:
 - **Align the three timestamps**: confirm the `dateModified` schema, the update date written in the body, and the sitemap `<lastmod>` all match.
 - **Confirm it can be re-crawled**: check that the URL isn't blocked by mistake in robots.txt or the CDN, so AI retrieval crawlers can read the new body — this is the floor for freshness being visible at all, and you can work through it item by item against [AI Crawler Management](/en/blog/ai-crawler-management/).
 - **Test with real prompts**: ask ChatGPT and Perplexity your target question directly, log which version and date they cite, then ask again one to two weeks later and watch whether it switches to the new version. That sampling method is covered fully in [Track Your AI Visibility](/en/blog/track-ai-visibility/).
+
+## Sources
+
+- [Publication dates in Google Search](https://developers.google.com/search/docs/appearance/publication-dates) (Google Search Central, 2026)
+- [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) (Google Search Central, 2026)
+- [A guide to Google Search ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide) (Google Search Central, 2026)
+- [dateModified](https://schema.org/dateModified) (schema.org)
 
 ## FAQ
 

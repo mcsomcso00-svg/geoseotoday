@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO / AI 搜尋優化（群集 6）
 author: GeoSeoToday
 date_published: 2026-08-07
-date_updated: 2026-08-07
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hans: ai-content-freshness-signals
   en: ai-content-freshness-signals
@@ -15,14 +16,14 @@ translations:
 
 **AI 搜尋確實偏好近期更新的來源，但它看的是「內容有沒有真的變」，不是 `date_updated` 這個數字本身。只把日期從 2024 改成 2026、正文一字不動，屬於假新鮮，反而累積不信任訊號。真正有效的做法是按頁面類型排更新節奏——核心資料頁季更、時效頁月更、長青概念頁半年更——並用替換過時數字、補上新子問題、重寫結論這類實質改版來證明新鮮度。**
 
-新鮮度（freshness）從來不是全站一體適用的開關。Google 的 Query Deserves Freshness（QDF）機制早在 2007 年就承認：不同查詢對時效的敏感度天差地別。到了生成式 AI 時代，這個邏輯被放大——AI 在為一個問題挑選來源時，會把「這份資料是不是還成立」當成可信度訊號之一。問題是，多數網站主誤以為新鮮度等於改日期，於是每季批次把幾百頁的 `date_updated` 往前推，內容卻毫無變動。這一節先講清楚 AI 到底怎麼判斷新鮮，再給你一張可直接照做的節奏表。
+新鮮度（freshness）從來不是全站一體適用的開關。Google 的[排名系統指南](https://developers.google.com/search/docs/appearance/ranking-systems-guide)列有「query deserves freshness」系統，專門處理預期需要較新內容的查詢——不同查詢對時效的敏感度天差地別。到了生成式 AI 時代，這個邏輯被放大——AI 在為一個問題挑選來源時，會把「這份資料是不是還成立」當成可信度訊號之一。問題是，多數網站主誤以為新鮮度等於改日期，於是每季批次把幾百頁的 `date_updated` 往前推，內容卻毫無變動。這一節先講清楚 AI 到底怎麼判斷新鮮，再給你一張可直接照做的節奏表。
 
 ## AI 判斷新鮮度看的是什麼，不看什麼
 
 先破除最大的迷思：**AI 引擎不會只憑一個顯示日期就相信你是新的。** 它至少交叉三類訊號：
 
-- **內容實質差異**：檢索系統對同一 URL 的前後版本做比對，正文變動幅度小到只有日期在跳，權重極低。這正是「只改日期」失效的技術原因。
-- **頁面級時間戳一致性**：`date_updated`（結構化資料的 `dateModified`）、正文中明寫的「本文更新於」、以及 sitemap 的 `<lastmod>` 三者要對得上。三個地方講三個不同日期，反而是低品質訊號。
+- **內容實質差異**：我們的判斷是：正文幾乎沒動、只有日期在跳的更新，很難被視為真正的更新。Google 對此的公開立場是：日期必須描述頁面真實的發布或更新時間（[日期文件](https://developers.google.com/search/docs/appearance/publication-dates)），sitemap 的 `lastmod` 也[只在持續且可驗證準確時才會被採用，且應反映「重大更新」](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。
+- **頁面級時間戳一致性**：`date_updated`（結構化資料的 `dateModified`）、正文中明寫的「本文更新於」、以及 sitemap 的 `<lastmod>` 三者要對得上（[Google 要求](https://developers.google.com/search/docs/appearance/publication-dates)可見日期與結構化資料日期一致；結構化資料的 [dateModified](https://schema.org/dateModified) 即「最近一次修改的日期」）。三個地方講三個不同日期，反而是低品質訊號。
 - **主題本身的時效需求**：問「2026 最新的 AI 爬蟲清單」與問「什麼是語意集群」，AI 對前者的新鮮度要求高得多。長青概念頁天天改反而顯得可疑。
 
 換句話說，新鮮度是「改了什麼」乘上「這題需不需要新」，不是單純「日期多近」。一個 2023 年寫的定義型長青頁，只要定義仍然正確，被引用的機會不會因為日期舊而崩掉；但一個宣稱是「2026 最新」卻列著 2024 資料的頁面，會被 AI 判為自相矛盾。
@@ -57,6 +58,13 @@ translations:
 - **對齊三處時間戳**：確認 `dateModified` schema、正文明寫的更新日、sitemap `<lastmod>` 三者一致。
 - **確認可被重新抓取**：檢查該 URL 沒有被 robots.txt 或 CDN 誤擋，AI 檢索爬蟲讀得到新版正文——這是新鮮度能被看見的底線，可對照〈[AI 爬蟲管理](/zh-hant/blog/ai-crawler-management/)〉逐項核對。
 - **實測提問**：對目標問題直接去問 ChatGPT、Perplexity，記錄它引用的版本與日期，隔一至兩週再問一次，觀察是否換成新版。這種抽樣追蹤法在〈[追蹤 AI 可見度](/zh-hant/blog/track-ai-visibility/)〉有完整方法。
+
+## 參考資料
+
+- [Publication dates in Google Search](https://developers.google.com/search/docs/appearance/publication-dates) (Google Search Central，2026)
+- [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) (Google Search Central，2026)
+- [A guide to Google Search ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide) (Google Search Central，2026)
+- [dateModified](https://schema.org/dateModified) (schema.org)
 
 ## 常見問題（FAQ）
 

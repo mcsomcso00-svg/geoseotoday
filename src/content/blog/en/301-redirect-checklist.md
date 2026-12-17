@@ -6,14 +6,15 @@ intent: informational
 cluster: On-page SEO
 author: GeoSeoToday
 date_published: 2026-07-17
-date_updated: 2026-07-17
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hant: 301-redirect-checklist
   zh-hans: 301-redirect-checklist
 ---
 # The 301 Redirect Checklist for Migrating a Site Without Losing Rankings
 
-**Keeping your rankings through a site migration comes down to one rule: every old URL must 301-redirect to the content-matching new URL — one-to-one, single-hop, and permanent.** Everything else is just preparation and verification around that rule. Work through the 20 items across the three stages below, and the traffic swing a migration causes can usually be recovered within a few weeks.
+**Keeping your rankings through a site migration comes down to one rule: every old URL must 301-redirect to the content-matching new URL — one-to-one, single-hop, and permanent.** Everything else is just preparation and verification around that rule. Work through the 20 items across the three stages below, and you can keep the traffic swing a migration causes to a minimum.
 
 ## First, figure out which kind of "migration" you're doing
 
@@ -24,13 +25,13 @@ The 301 checklist applies to four scenarios, from lowest to highest risk:
 3. **Changing domains**: high risk, involves the GSC Change of Address tool.
 4. **Changing domain + redesign + restructure all at once**: highest risk — **split it up if you possibly can.** Change one variable at a time so that when something breaks, you know exactly what caused it. As of 2026, this remains the number-one lesson from migration disasters.
 
-Even when everything is done right, a 5–15% traffic swing in the first one to three months after a move is normal — Google needs time to reprocess the whole batch of signals.
+Even when everything is done right, temporary ranking fluctuation during a move is normal — [Google's site-move documentation](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) tells you to expect it. We don't quote a fixed percentage because Google doesn't publish one.
 
 ## Before the move: the map is everything (8 items)
 
 1. Export a full list of every URL on the site: crawl the whole site, pull the GSC Performance report, and add your sitemap — the union of all three sources.
 2. Build a **one-to-one map**: old URL → new URL, one row per pair, saved as a spreadsheet.
-3. Identify old URLs with no matching page on the new site: redirect them to the most relevant parent page. **Do not dump them all on the homepage** — mass homepage redirects get treated as soft 404s.
+3. Identify old URLs with no matching page on the new site: redirect them to the most relevant parent page. **Do not dump them all on the homepage** — [Google advises against](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) redirecting many old URLs to one irrelevant destination such as the new site's homepage.
 4. Validate the map in staging first: sample 50 rows and confirm the response code is really a 301 (not a 302, not a 200).
 5. Confirm **single hops**: old A → new B in one step. No A→B→C redirect chains.
 6. Record your baseline: the 30 days before the move — impressions, clicks, and your top 50 keywords. Without a baseline you can't tell whether anything actually dropped.
@@ -41,7 +42,7 @@ Even when everything is done right, a 5–15% traffic swing in the first one to 
 
 - Deploy the 301 rules and spot-check across the site (homepage, high-traffic pages, and parameterized URLs included).
 - Update the sitemap to the new URLs and resubmit it in GSC.
-- If you're changing domains: use the Change of Address tool in GSC to notify Google.
+- If you're changing domains: use the Change of Address tool in GSC to notify Google (per [Google's docs](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), it applies to domain or subdomain changes).
 - Check that robots.txt isn't accidentally blocking the new site (a forgotten staging-site `Disallow` is the classic accident).
 - Update every URL inside canonicals, hreflang, and Schema to point to the new address.
 
@@ -53,15 +54,20 @@ Even when everything is done right, a 5–15% traffic swing in the first one to 
 | Weeks 2–4 | Old-URL indexing should fall while new-URL indexing rises; patch any 301s you missed |
 | Months 1–3 | Compare against your baseline; contact high-value backlink sources and ask them to point at the new address |
 
-Keep the 301 rules for at least a year — Google officially recommends keeping them as long as you can, because external links and users' bookmarks won't update themselves.
+Keep the 301 rules for at least a year — [Google recommends](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) keeping them "as long as possible, generally at least 1 year", because external links and users' bookmarks won't update themselves.
+
+## Sources
+
+- [Site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) (Google Search Central, 2026)
+- [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) (Google Search Central, 2026)
 
 ## Frequently asked questions (FAQ)
 
 **Q1: Do 301s leak link equity?**
-Google has stated publicly, more than once, that 301s no longer discount PageRank. In practice, ranking swings are caused by mapping errors and content changes, not by the 301 itself.
+[Google's redirect documentation](https://developers.google.com/search/docs/crawling-indexing/301-redirects) does not say 301s lose ranking value; it says a 301 signals a permanent move and the new target is what shows in search results. In practice, ranking swings are usually caused by mapping errors and content changes — that is our own experience-based judgment, not official data.
 
 **Q2: What's the difference between a 302 and a 301? Can I use a 302 for a migration?**
-A 302 is a temporary redirect; it consolidates signals more slowly and less definitively than a 301. For a permanent move, always use a 301.
+A 302 is a temporary redirect; per [Google's docs](https://developers.google.com/search/docs/crawling-indexing/301-redirects), a temporary redirect keeps the source page in search results, while a permanent one shows the new target. For a permanent move, always use a 301 (or 308).
 
 **Q3: How long should I keep renewing the old domain?**
 As long as any backlinks still point to the old domain, keep renewing it and keep the 301s live. The general advice is at least a year; for sites with lots of backlinks, keep it permanently.

@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page SEO
 author: GeoSeoToday
 date_published: 2026-08-03
-date_updated: 2026-08-03
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hant: ai-bot-blocking-mistakes
   zh-hans: ai-bot-blocking-mistakes
@@ -15,18 +16,18 @@ translations:
 
 **No matter how good your content is, if your server blocks AI crawlers at the door, you will never show up in ChatGPT, Perplexity, or AI Overview answers — and that block is usually something you didn't set on purpose. It's Cloudflare's one-click toggle, a CDN default rule, or something an engineer did in passing during a JS rewrite.** These five mistakes share one trait: the site owner has no idea they're blocking anything, because in a browser everything looks fine — only the AI crawler eats a 403. Here's how to detect and fix each one.
 
-Start with one core idea: an AI crawler's entire interaction with your site is a single HTTP request. It sends a `GET`; if your server replies 200 with complete HTML, you have a shot at being cited. If it replies 403, 429, or an empty shell that needs JavaScript to fill in, that one request fails — and most AI crawlers won't retry. Each of the five mistakes below slams the door on that single request.
+Start with one core idea: an AI crawler's entire interaction with your site is a single HTTP request. It sends a `GET`; if your server replies 200 with complete HTML, you have a shot at being cited. If it replies 403, 429, or an empty shell that needs JavaScript to fill in, that one request fails — and you can't count on the crawler retrying. Each of the five mistakes below slams the door on that single request.
 
 ## Mistake 1: Cloudflare's "Block AI Bots / Bot Fight Mode" one-click blanket block
 
-This is the single most common one in 2026. The Cloudflare dashboard has a "Block AI Scrapers and Crawlers" toggle plus Bot Fight Mode, and plenty of people flip it on to "stop my content being used for AI training" — but neither switch distinguishes training crawlers from retrieval crawlers. Turning it on also blocks **OAI-SearchBot** and **PerplexityBot**, the crawlers whose job is to retrieve and cite you in real time. The result: you think you only blocked training, but you also forfeited any chance of being cited by ChatGPT search and Perplexity.
+This is the single most common one in 2026. The Cloudflare dashboard has a "Block AI Scrapers and Crawlers" toggle plus Bot Fight Mode, and plenty of people flip it on to "stop my content being used for AI training" — but neither switch distinguishes training crawlers from retrieval crawlers. Turning it on also blocks **OAI-SearchBot** and **PerplexityBot**, the crawlers whose job is to retrieve and cite you in real time (per the official docs from [OpenAI](https://developers.openai.com/api/docs/bots) and [Perplexity](https://docs.perplexity.ai/guides/bots), OAI-SearchBot and PerplexityBot handle search results, GPTBot is the training crawler, and PerplexityBot is not used to train foundation models). The result: you think you only blocked training, but you also forfeited any chance of being cited by ChatGPT search and Perplexity.
 
 **How to detect it**: Cloudflare dashboard → Security → Bots, and check whether "Block AI bots" is on; on the same page, check Bot Fight Mode's status.
 
 **How to fix it**:
 1. Turn off the global "Block AI bots" and Bot Fight Mode.
 2. If you genuinely only want to block training crawlers (GPTBot, ClaudeBot) while keeping the retrieval ones, control it precisely with robots.txt instead of Cloudflare's indiscriminate switch.
-3. If you must do it at the WAF layer, switch to a custom rule that blocks only specific user-agents, and whitelist OAI-SearchBot, PerplexityBot, and Google-Extended.
+3. If you must do it at the WAF layer, switch to a custom rule that blocks only specific user-agents, and whitelist OAI-SearchBot and PerplexityBot (and Claude-SearchBot). Google Search and AI Overviews depend on Googlebot, not Google-Extended.
 
 ## Mistake 2: The CDN or WAF returns 403 to any "non-browser" user-agent
 
@@ -48,7 +49,7 @@ If the browser UA returns 200 but the crawler UA returns 403 or 503, you're bein
 
 ## Mistake 3: Your important body content only renders with JavaScript
 
-This one is purely technical and the easiest to overlook. Most AI retrieval crawlers **do not execute JavaScript** — what they get is the initial HTML your server returns. If your site is client-side rendered (a CSR SPA), that initial HTML is just an empty `<div id="root">`, and the body only appears once the browser runs the JS. So even with a 200, even with nothing blocked, the crawler reads a blank page. Seeing the content in your browser does not mean the crawler sees it.
+This one is purely technical and the easiest to overlook. Not every crawler executes JavaScript ([Google's own docs](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) note that "not all bots can run JavaScript"), and in practice we treat most AI retrieval crawlers as **not executing JavaScript** — what they get is the initial HTML your server returns. If your site is client-side rendered (a CSR SPA), that initial HTML is just an empty `<div id="root">`, and the body only appears once the browser runs the JS. So even with a 200, even with nothing blocked, the crawler reads a blank page. Seeing the content in your browser does not mean the crawler sees it.
 
 **How to detect it**: pull down your page's raw HTML and check whether the body text is in there.
 
@@ -65,7 +66,7 @@ If it's not found (grep prints nothing), that sentence was rendered by JS and th
 
 Sometimes what blocks AI isn't the firewall — it's one line of robots.txt nobody remembers. Common scenarios: the site set `User-agent: * Disallow: /` during staging to keep unpublished content out of the index, then forgot to remove it at launch; or a batch of `Disallow` rules was added years ago to "block AI," and now that you want to be cited, you've forgotten they're still there. robots.txt is a convention that compliant crawlers obey — one Disallow line can stop every well-behaved AI crawler in its tracks.
 
-**How to detect it**: open `yourdomain/robots.txt` directly and go line by line, checking for `User-agent: * Disallow: /` or a Disallow targeting OAI-SearchBot / PerplexityBot / Google-Extended.
+**How to detect it**: open `yourdomain/robots.txt` directly and go line by line, checking for `User-agent: * Disallow: /` or a Disallow targeting OAI-SearchBot / PerplexityBot / Claude-SearchBot.
 
 **How to fix it**: remove the site-wide Disallow and any block on retrieval crawlers. If you only want to block training crawlers, explicitly write a Disallow for GPTBot and ClaudeBot only, and keep the retrieval crawlers allowed. After editing, confirm the live version has updated using each engine's robots testing tool, or just curl the `robots.txt` (watch out for CDN caching).
 
@@ -97,6 +98,15 @@ AI crawlers sometimes fetch several pages in a short window. If your rate-limiti
 
 Only when all five pass is your door actually open. Content quality decides whether you're *worth* citing, but these five settings decide whether the crawler ever gets to *read* you — the latter is the foundation of the former, and you can't reverse the order.
 
+## Sources
+
+- [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots) (OpenAI, 2026)
+- [Perplexity crawlers](https://docs.perplexity.ai/guides/bots) (Perplexity, 2026)
+- [Does Anthropic crawl data from the web?](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) (Anthropic, 2026)
+- [Google's common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) (Google Search Central, 2026)
+- [Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro) (Google Search Central, 2026)
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) (Google Search Central, 2026)
+
 ## Frequently asked questions (FAQ)
 
 **Q1: My site looks completely fine in a browser — why should I worry about crawlers being blocked?**
@@ -106,10 +116,10 @@ Because a browser and an AI crawler are two entirely different clients. A browse
 No. Their user-agents differ and the rules are often configured separately. You might allow Googlebot with normal rankings intact, while simultaneously blocking OAI-SearchBot and PerplexityBot — so Google can find you but ChatGPT and Perplexity can't cite you. The two kinds of visibility have to be checked separately.
 
 **Q3: I just want to stop my content being used for AI training — am I doing it wrong?**
-The goal is fine, but use the right tool. Cloudflare's one-click "Block AI bots" also blocks retrieval crawlers, which is indiscriminate blocking. The correct approach is robots.txt that Disallows only the training crawlers (GPTBot, ClaudeBot) and keeps the retrieval crawlers (OAI-SearchBot, PerplexityBot, Google-Extended) allowed — so you avoid training while keeping the exposure that gets you cited.
+The goal is fine, but use the right tool. Cloudflare's one-click "Block AI bots" also blocks retrieval crawlers, which is indiscriminate blocking. The correct approach is robots.txt that Disallows only the training crawlers (GPTBot, ClaudeBot) and keeps the retrieval crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot) allowed. Note that [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) is only a robots.txt control token, not a separate retrieval crawler — so you avoid training while keeping the exposure that gets you cited.
 
 **Q4: After I fix the settings, how long until AI crawls and cites me again?**
-There's no guaranteed timeframe. Retrieval crawlers revisit on their own schedule, typically anywhere from days to weeks. You can proactively submit your sitemap and watch the access log to see whether crawlers resume fetching with 200s. Fixing the settings only opens the door; being cited still depends on your content's structure and credibility.
+There's no guaranteed timeframe. Retrieval crawlers revisit on their own schedule; [OpenAI](https://developers.openai.com/api/docs/bots) and [Perplexity](https://docs.perplexity.ai/guides/bots) both say robots.txt changes take about 24 hours to take effect, with no public guarantee on when a recrawl follows. You can proactively submit your sitemap and watch the access log to see whether crawlers resume fetching with 200s. Fixing the settings only opens the door; being cited still depends on your content's structure and credibility.
 
 **Q5: Do static sites have these problems too?**
 Far fewer, but they're not immune. Mistake 3 (JS rendering) basically doesn't exist on a purely static site, but Mistakes 1, 2, 4, and 5 all live at the server/CDN/robots.txt layer and have nothing to do with whether your site is static or dynamic. A static site can still be blocked by a Cloudflare toggle or an old robots.txt, so run the same checklist above.

@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO / AI 搜索优化（群集 6）
 author: GeoSeoToday
 date_published: 2026-08-07
-date_updated: 2026-08-07
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hant: ai-overview-lost-recovery
   en: ai-overview-lost-recovery
@@ -41,11 +42,11 @@ translations:
 2. **把子问题写成独立答案块**：每个漏掉的追问，在文章里新增一个 H2 或 H3，段落第一句就用 40 到 60 字自足回答，不要用代词开头。这是 AI 以 chunk 为单位取材时最容易被摘走的形状。
 3. **补一张比较表或步骤清单**：AI Overview 特别爱引用结构化区块。把文中任何「多选项比较」做成表格、任何「流程」做成编号清单——结构本身就是被引用信号。
 4. **更新到今年的数据与版本**：把所有「去年的数字、旧版本名称、过时价格」逐一换成 2026 的现况；找不到新数据就明说「截至 2026 年 8 月」的时间界定，让 AI 知道你是近期来源。
-5. **做实质改版，不要只改日期**：只改 `date_updated`、正文一字没动，AI（与 Google）识别得出来。改版幅度建议至少动到 20% 的正文，才算真的新鲜。
+5. **做实质改版，不要只改日期**：只改 `date_updated`、正文一字没动，AI（与 Google）识别得出来。改版幅度建议至少动到 20% 的正文（这是我们的经验法则，非官方数字）；[Google 的日期文档](https://developers.google.com/search/docs/appearance/publication-dates)要求日期反映页面真实的更新。
 6. **同步更新发布／更新日期**：正文实质改动后，把 `date_updated` 设为改版当天，让页面明确带出近期时间戳——新鲜度是九项 GEO 信号里最便宜的一项。
 7. **让品牌与作者实体明确**：页面上清楚写出作者与品牌名，别让署名只藏在页脚。AI 要能确信「这个答案该归给谁」才敢引用。
 8. **补齐结构化数据**：加上 Organization 与 Article／FAQPage schema，用 sameAs 串接你的社交与知识面板，帮 AI 把你当明确实体而非泛称。做法见〈[Schema 结构化数据如何帮助被 AI 引用](/zh-hans/blog/schema-for-geo/)〉。
-9. **确认没把 AI 爬虫挡掉**：改版后复查 robots.txt 与 CDN，确认 Googlebot 与 Google-Extended 没被误挡——挡掉抓取等于自动退出引用池。
+9. **确认没把 AI 爬虫挡掉**：改版后复查 robots.txt 与 CDN，确认 Googlebot 没被误挡——依 [Google 文档](https://developers.google.com/search/docs/appearance/ai-features)，页面要出现在 AI Overview／AI Mode，须已被索引且可显示摘要，不需要特殊标记；而 [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) 只是另外的 robots.txt 控制 token，并非引用资格条件。挡掉抓取等于自动退出引用池。
 
 验收标准：改完后这篇的目标查询，AI Overview 引用的来源里「你回答得比对手完整」的子问题应占多数；用〈[答案优先段落怎么写](/zh-hans/blog/answer-first-paragraph/)〉的自足段落检查每个 H2 开头。
 
@@ -64,6 +65,12 @@ translations:
 要说清楚：**有些引用位你抢不回，因为对手在该主题的整体权威就是比你强**，补单篇补不平。而且 AI Overview 的来源本来就会轮替——同一查询不同时间、不同地区可能引用不同来源，这是常态，不必为单日波动焦虑。把力气放在「你确实能赢、且商业价值高」的查询上，比雨露均沾更划算。
 
 夺回的本质，是持续用「更完整、更新、实体更清楚」的内容参加每一次重挑。这和从零开始被引用是同一套功夫——完整策略见 [AIO 完整指南](/zh-hans/blog/aio-complete-guide/)、工具入口见 [/zh-hans/aio/](/zh-hans/aio/)。若你的困扰其实是「被引用了但点击变少」，那是另一个题目，见〈[AI Overview 让点击掉了？零点击搜索的应对策略](/zh-hans/blog/ai-overview-traffic-drop/)〉。
+
+## 参考资料
+
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central，2026)
+- [Google's common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) (Google Search Central，2026)
+- [Publication dates in Google Search](https://developers.google.com/search/docs/appearance/publication-dates) (Google Search Central，2026)
 
 ## 常见问题（FAQ）
 

@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO / AI 搜尋優化（群集 6）
 author: GeoSeoToday
 date_published: 2026-08-07
-date_updated: 2026-08-07
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hans: ai-overview-lost-recovery
   en: ai-overview-lost-recovery
@@ -41,11 +42,11 @@ translations:
 2. **把子問題寫成獨立答案塊**：每個漏掉的追問，在文章裡新增一個 H2 或 H3，段落第一句就用 40 到 60 字自足回答，不要用代名詞開頭。這是 AI 以 chunk 為單位取材時最容易被摘走的形狀。
 3. **補一張比較表或步驟清單**：AI Overview 特別愛引用結構化區塊。把文中任何「多選項比較」做成表格、任何「流程」做成編號清單——結構本身就是被引用訊號。
 4. **更新到今年的數據與版本**：把所有「去年的數字、舊版本名稱、過時價格」逐一換成 2026 的現況；找不到新數據就明講「截至 2026 年 8 月」的時間界定，讓 AI 知道你是近期來源。
-5. **做實質改版，不要只改日期**：只改 `date_updated`、正文一字沒動，AI（與 Google）辨識得出來。改版幅度建議至少動到 20% 的正文，才算真的新鮮。
+5. **做實質改版，不要只改日期**：只改 `date_updated`、正文一字沒動，AI（與 Google）辨識得出來。改版幅度建議至少動到 20% 的正文（這是我們的經驗法則，非官方數字）；[Google 的日期文件](https://developers.google.com/search/docs/appearance/publication-dates)要求日期反映頁面真實的更新。
 6. **同步更新發布／更新日期**：正文實質改動後，把 `date_updated` 設為改版當天，讓頁面明確帶出近期時間戳——新鮮度是九項 GEO 訊號裡最便宜的一項。
 7. **讓品牌與作者實體明確**：頁面上清楚寫出作者與品牌名，別讓署名只藏在頁尾。AI 要能確信「這個答案該歸給誰」才敢引用。
 8. **補齊結構化資料**：加上 Organization 與 Article／FAQPage schema，用 sameAs 串接你的社群與知識面板，幫 AI 把你當明確實體而非泛稱。做法見〈[Schema 結構化資料如何幫助被 AI 引用](/zh-hant/blog/schema-for-geo/)〉。
-9. **確認沒把 AI 爬蟲擋掉**：改版後複查 robots.txt 與 CDN，確認 Googlebot 與 Google-Extended 沒被誤擋——擋掉抓取等於自動退出引用池。
+9. **確認沒把 AI 爬蟲擋掉**：改版後複查 robots.txt 與 CDN，確認 Googlebot 沒被誤擋——依 [Google 文件](https://developers.google.com/search/docs/appearance/ai-features)，頁面要出現在 AI Overview／AI Mode，須已被索引且可顯示摘要，不需要特殊標記；而 [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) 只是另外的 robots.txt 控制 token，並非引用資格條件。擋掉抓取等於自動退出引用池。
 
 驗收標準：改完後這篇的目標查詢，AI Overview 引用的來源裡「你回答得比對手完整」的子問題應占多數；用〈[答案優先段落怎麼寫](/zh-hant/blog/answer-first-paragraph/)〉的自足段落檢查每個 H2 開頭。
 
@@ -64,6 +65,12 @@ translations:
 要說清楚：**有些引用位你搶不回，因為對手在該主題的整體權威就是比你強**，補單篇補不平。而且 AI Overview 的來源本來就會輪替——同一查詢不同時間、不同地區可能引用不同來源，這是常態，不必為單日波動焦慮。把力氣放在「你確實能贏、且商業價值高」的查詢上，比雨露均霑更划算。
 
 奪回的本質，是持續用「更完整、更新、實體更清楚」的內容參加每一次重挑。這和從零開始被引用是同一套功夫——完整策略見 [AIO 完整指南](/zh-hant/blog/aio-complete-guide/)、工具入口見 [/zh-hant/aio/](/zh-hant/aio/)。若你的困擾其實是「被引用了但點擊變少」，那是另一個題目，見〈[AI Overview 讓點擊掉了？零點擊搜尋的應對策略](/zh-hant/blog/ai-overview-traffic-drop/)〉。
+
+## 參考資料
+
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central，2026)
+- [Google's common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) (Google Search Central，2026)
+- [Publication dates in Google Search](https://developers.google.com/search/docs/appearance/publication-dates) (Google Search Central，2026)
 
 ## 常見問題（FAQ）
 

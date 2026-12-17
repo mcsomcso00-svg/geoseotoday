@@ -318,3 +318,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/image-seo/
   - 简中 https://geoseotoday.com/zh-hans/blog/image-seo/
   - EN https://geoseotoday.com/en/blog/image-seo/
+
+## 2026-12-17 — Enhancement batch
+- 網站搬家不掉排名的 301 轉址清單 — 2 sources; removed unsupported "5–15% traffic swing" figure and "Google said 301 no longer loses PageRank" claim; added Google site-move guidance
+  - 繁中 https://geoseotoday.com/zh-hant/blog/301-redirect-checklist/
+  - 简中 https://geoseotoday.com/zh-hans/blog/301-redirect-checklist/
+  - EN https://geoseotoday.com/en/blog/301-redirect-checklist/
+- 五個把 AI 流量擋在門外的設定錯誤（2026） — 6 sources; Google-Extended is a robots.txt control token, not a retrieval crawler (removed from allow-list); added Claude-SearchBot; softened "most AI crawlers don't retry/run JS"; recrawl timing now cites ~24h robots.txt change per OpenAI/Perplexity
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-bot-blocking-mistakes/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-bot-blocking-mistakes/
+  - EN https://geoseotoday.com/en/blog/ai-bot-blocking-mistakes/
+- 可被引用的排版：清單、表格、定義句如何提高被 AI 採用率 — 3 sources; removed claim FAQPage is the main entry path (FAQ rich results retired 2026-05-07); removed "AI Overview prefers tables"; added Google no-chunking-needed note
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-citation-formatting/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-citation-formatting/
+  - EN https://geoseotoday.com/en/blog/ai-citation-formatting/
+- AI 搜尋的新鮮度訊號：更新日期、改版幅度如何影響被引用 — 4 sources; removed unsourced "QDF admitted in 2007" and "retrieval diffs versions" claims; now cites Google ranking-systems, date and lastmod guidance
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-content-freshness-signals/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-content-freshness-signals/
+  - EN https://geoseotoday.com/en/blog/ai-content-freshness-signals/
+- 曾被 AI Overview 引用又消失了：診斷與奪回步驟 — 3 sources; Google-Extended is not an AI Overview eligibility factor (fixed step 9); added eligibility requirements; 20% revision labelled as rule of thumb
+  - 繁中 https://geoseotoday.com/zh-hant/blog/ai-overview-lost-recovery/
+  - 简中 https://geoseotoday.com/zh-hans/blog/ai-overview-lost-recovery/
+  - EN https://geoseotoday.com/en/blog/ai-overview-lost-recovery/

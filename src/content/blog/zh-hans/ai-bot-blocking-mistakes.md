@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技术 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-08-03
-date_updated: 2026-08-03
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hant: ai-bot-blocking-mistakes
   en: ai-bot-blocking-mistakes
@@ -15,18 +16,18 @@ translations:
 
 **内容写得再好，只要服务器把 AI 爬虫挡在门外，你就永远不会出现在 ChatGPT、Perplexity、AI Overview 的答案里——而且这种挡通常不是你故意设的，是 Cloudflare 的一键开关、CDN 的默认规则、或某任工程师的 JS 改版顺手做掉的。** 这五个错误有个共通点：站长完全不知道自己在挡，因为浏览器看起来一切正常，只有 AI 爬虫吃到 403。以下逐一给出判断方法与修复步骤。
 
-先建立一个核心认知：AI 爬虫跟你网站的互动只有一次 HTTP 请求。它发出 `GET`，你的服务器如果回 200 加完整 HTML，你就有机会被引用；回 403、429、或回一页空壳要 JavaScript 才长出内容，这一次请求就失败，而且多数 AI 爬虫不会重试。以下五个错误，每一个都是在这一次请求上把门关上。
+先建立一个核心认知：AI 爬虫跟你网站的互动只有一次 HTTP 请求。它发出 `GET`，你的服务器如果回 200 加完整 HTML，你就有机会被引用；回 403、429、或回一页空壳要 JavaScript 才长出内容，这一次请求就失败，而且不能指望爬虫会重试。以下五个错误，每一个都是在这一次请求上把门关上。
 
 ## 错误一：Cloudflare 的「Block AI Bots / Bot Fight Mode」一键全挡
 
-这是 2026 年最常见的一个。Cloudflare 控制台有一个「Block AI Scrapers and Crawlers」开关，以及 Bot Fight Mode，很多人为了「防止内容被 AI 拿去训练」而打开——但这两个开关不分训练型与检索型，一开就连 **OAI-SearchBot、PerplexityBot** 这种负责「实时检索并引用你」的爬虫一起挡掉。结果是：你以为只挡掉训练，其实同时放弃了被 ChatGPT 搜索与 Perplexity 引用的机会。
+这是 2026 年最常见的一个。Cloudflare 控制台有一个「Block AI Scrapers and Crawlers」开关，以及 Bot Fight Mode，很多人为了「防止内容被 AI 拿去训练」而打开——但这两个开关不分训练型与检索型，一开就连 **OAI-SearchBot、PerplexityBot** 这种负责「实时检索并引用你」的爬虫（依 [OpenAI](https://developers.openai.com/api/docs/bots) 与 [Perplexity](https://docs.perplexity.ai/guides/bots) 官方文档，OAI-SearchBot 与 PerplexityBot 负责搜索结果呈现，GPTBot 才与训练有关，PerplexityBot 则不用于训练基础模型）一起挡掉。结果是：你以为只挡掉训练，其实同时放弃了被 ChatGPT 搜索与 Perplexity 引用的机会。
 
 **怎么判断**：Cloudflare 控制台 → Security → Bots，看「Block AI bots」是否为开启；同一页看 Bot Fight Mode 状态。
 
 **怎么修**：
 1. 关闭全局的「Block AI bots」与 Bot Fight Mode。
 2. 若你真的只想挡训练型（GPTBot、ClaudeBot）、保留检索型，改用 robots.txt 精准控制，而非 Cloudflare 的无差别开关。
-3. 若需要在 WAF 层做，改成「只挡特定 user-agent」的自定义规则，白名单放行 OAI-SearchBot、PerplexityBot、Google-Extended。
+3. 若需要在 WAF 层做，改成「只挡特定 user-agent」的自定义规则，白名单放行 OAI-SearchBot、PerplexityBot（以及 Claude-SearchBot）。Google 搜索与 AI Overview 看的是 Googlebot，不是 Google-Extended。
 
 ## 错误二：CDN 或 WAF 对「非浏览器」User-Agent 一律回 403
 
@@ -48,7 +49,7 @@ curl -A "Mozilla/5.0" -s -o /dev/null -w "%{http_code}\n" https://你的域名/
 
 ## 错误三：重要正文要 JavaScript 才渲染得出来
 
-这是纯技术面、也最容易被忽略的一个。多数 AI 检索爬虫**不执行 JavaScript**——它们拿到的是服务器返回的初始 HTML。如果你的站是纯前端渲染（CSR 的 SPA），初始 HTML 只有一个空的 `<div id="root">`，正文全靠浏览器跑 JS 才长出来，那么爬虫即使拿到 200、即使你什么都没挡，它读到的也是一页空白。你在浏览器里看得到内容，不代表爬虫看得到。
+这是纯技术面、也最容易被忽略的一个。并非所有爬虫都能执行 JavaScript（[Google 自己的文档](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)也提醒「不是所有 bot 都能跑 JavaScript」），我们实务上也把多数 AI 检索爬虫视为**不执行 JavaScript**——它们拿到的是服务器返回的初始 HTML。如果你的站是纯前端渲染（CSR 的 SPA），初始 HTML 只有一个空的 `<div id="root">`，正文全靠浏览器跑 JS 才长出来，那么爬虫即使拿到 200、即使你什么都没挡，它读到的也是一页空白。你在浏览器里看得到内容，不代表爬虫看得到。
 
 **怎么判断**：把你的页面源 HTML 抓下来，看正文在不在里面。
 
@@ -65,7 +66,7 @@ curl -s https://你的域名/你的文章/ | grep "你正文里的某一句话"
 
 有时挡掉 AI 的不是防火墙，而是一行没人记得的 robots.txt。常见情境：网站在 staging 阶段设了 `User-agent: * Disallow: /` 防止未上线内容被收录，上线时忘了拿掉；或早年为了「防 AI」加了一批 `Disallow`，如今想被引用却忘了这些规则还在。robots.txt 是合规爬虫会遵守的约定，一行 Disallow 就能让所有守规矩的 AI 爬虫全部止步。
 
-**怎么判断**：直接打开 `你的域名/robots.txt`，逐行确认有没有 `User-agent: * Disallow: /`、或针对 OAI-SearchBot／PerplexityBot／Google-Extended 的 Disallow。
+**怎么判断**：直接打开 `你的域名/robots.txt`，逐行确认有没有 `User-agent: * Disallow: /`、或针对 OAI-SearchBot／PerplexityBot／Claude-SearchBot 的 Disallow。
 
 **怎么修**：移除全站 Disallow 与针对检索型爬虫的封锁；若只想挡训练型，明确只写 GPTBot、ClaudeBot 的 Disallow，并保留检索型放行。改完用各引擎的 robots 测试工具或直接 curl `robots.txt` 确认线上版本已更新（注意 CDN 缓存）。
 
@@ -97,6 +98,15 @@ AI 爬虫有时会在短时间内抓多个页面。若你的速率限制（rate 
 
 五项全过，才代表你的门是开的。内容质量决定「值不值得被引用」，但这五个设置决定「爬虫有没有机会读到你」——后者是前者的地基，顺序不能颠倒。
 
+## 参考资料
+
+- [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots)（OpenAI，2026）
+- [Perplexity crawlers](https://docs.perplexity.ai/guides/bots)（Perplexity，2026）
+- [Does Anthropic crawl data from the web?](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)（Anthropic，2026）
+- [Google's common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers)（Google Search Central，2026）
+- [Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)（Google Search Central，2026）
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)（Google Search Central，2026）
+
 ## 常见问题（FAQ）
 
 **Q1：我在浏览器看网站一切正常，为什么还要担心爬虫被挡？**
@@ -106,10 +116,10 @@ AI 爬虫有时会在短时间内抓多个页面。若你的速率限制（rate 
 不是。这两者的 user-agent 不同、规则常常分开设置。你可能 Googlebot 放行、传统排名正常，却同时把 OAI-SearchBot、PerplexityBot 挡掉，于是 Google 搜得到你、但 ChatGPT 与 Perplexity 引用不到你。两套可见度要分开检查。
 
 **Q3：我只是想防止内容被 AI 拿去训练，这样做错了吗？**
-没错，但工具要用对。用 Cloudflare 一键「Block AI bots」会连检索型爬虫一起挡，属于无差别封锁。正解是用 robots.txt 精准只 Disallow 训练型（GPTBot、ClaudeBot），保留检索型（OAI-SearchBot、PerplexityBot、Google-Extended）放行，这样既不被训练、又保得住被引用的曝光。
+没错，但工具要用对。用 Cloudflare 一键「Block AI bots」会连检索型爬虫一起挡，属于无差别封锁。正解是用 robots.txt 精准只 Disallow 训练型（GPTBot、ClaudeBot），保留检索型（OAI-SearchBot、PerplexityBot、Claude-SearchBot）放行；注意 [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) 只是 robots.txt 里的控制用 token，不是独立的检索爬虫，这样既不被训练、又保得住被引用的曝光。
 
 **Q4：修好设置后，多久会重新被 AI 爬到并引用？**
-没有保证的时间。检索型爬虫会依自己的排程回访，通常数天到数周不等；你可以主动提交 sitemap、并在 access log 观察爬虫是否恢复以 200 抓取。修好只是把门打开，被引用还取决于内容本身的结构与可信度。
+没有保证的时间。检索型爬虫会依自己的排程回访；[OpenAI](https://developers.openai.com/api/docs/bots) 与 [Perplexity](https://docs.perplexity.ai/guides/bots) 文档都说明 robots.txt 的调整约需 24 小时生效，之后何时重抓则无公开保证；你可以主动提交 sitemap、并在 access log 观察爬虫是否恢复以 200 抓取。修好只是把门打开，被引用还取决于内容本身的结构与可信度。
 
 **Q5：静态网站也会有这些问题吗？**
 会少很多，但不是免疫。错误三（JS 渲染）在纯静态站基本不存在，但错误一、二、四、五全在服务器／CDN／robots.txt 层，跟你网站是静态或动态无关。静态站一样可能被 Cloudflare 开关或旧 robots.txt 挡掉，同样要跑上面的检查清单。

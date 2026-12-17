@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO
 author: GeoSeoToday
 date_published: 2026-08-01
-date_updated: 2026-08-01
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hant: ai-citation-formatting
   zh-hans: ai-citation-formatting
@@ -19,7 +20,7 @@ translations:
 
 Because when an AI generates an answer, the path of least resistance is to find a self-contained fragment with clean semantic boundaries and paste it in, lightly rewritten. Prose fails here for a reason: the information is spread across three or four sentences, the subject hides behind a pronoun, the key number is buried in a subordinate clause. To extract it, the engine first has to understand the whole passage - high cost, high error rate. A definition sentence, a table row, a numbered step, by contrast, is semantically self-sufficient with sharp edges. Extraction is nearly risk-free.
 
-The 2023 paper *GEO: Generative Engine Optimization* backs this direction empirically: with the content unchanged, adjusting only presentation (adding statistics, source citations, clear statements) lifted source visibility by up to roughly 40%. That means on a single page, **which passage the AI adopts is largely decided by that passage's shape - not only by whether the content is correct.**
+The 2023 paper *[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)* backs this direction empirically: with the content unchanged, adjusting only presentation (adding statistics, source citations, clear statements) lifted source visibility by up to roughly 40%. That means on a single page, **which passage the AI adopts is largely decided by that passage's shape - not only by whether the content is correct.**
 
 ## Adoption rate by format: one reference table
 
@@ -47,7 +48,7 @@ Rules: full-noun subject (don't open with "it" or "this method"), declarative fo
 
 ### 2. Comparison table: turn "how do they differ" into columns
 
-Any time a sentence says "A tends to…, B tends to…" or "the difference is…," that's your signal to convert to a table. Give it clear comparison dimensions (columns), one option per row, and concrete values in the cells rather than adjectives. AI Overview especially favors a straight-to-paste comparison table.
+Any time a sentence says "A tends to…, B tends to…" or "the difference is…," that's your signal to convert to a table. Give it clear comparison dimensions (columns), one option per row, and concrete values in the cells rather than adjectives. A straight-to-paste comparison table is also a common answer shape (our practical observation — Google hasn't published a preference for any format).
 
 ### 3. Numbered steps: turn "how to do it" into an ordered list
 
@@ -55,7 +56,7 @@ Processes, tutorials, and ordered operations always go in an ordered list. Start
 
 ### 4. FAQ: spell out the questions users actually ask
 
-Use the fixed format "**Qn: question?**" with the answer on the next line, 3-5 entries. Sources for the questions: Google's People Also Ask, Perplexity's follow-up suggestions, and the things customers have actually asked you. Paired with FAQPage schema, this is the main entry path for question-type queries.
+Use the fixed format "**Qn: question?**" with the answer on the next line, 3-5 entries. Sources for the questions: Google's People Also Ask, Perplexity's follow-up suggestions, and the things customers have actually asked you. FAQPage schema helps machines read the Q&A, but Google [stopped showing FAQ rich results](https://developers.google.com/search/docs/appearance/structured-data/faqpage) from May 7, 2026, and [says](https://developers.google.com/search/docs/appearance/ai-features) generative AI search needs no special markup — so don't treat it as an inclusion guarantee. See [FAQ rich result retired: should you keep FAQPage schema?](/en/blog/faq-rich-result-deprecated/).
 
 ## Five steps to retrofit a prose post into a citable one
 
@@ -69,7 +70,15 @@ Most 1,500-word old posts can be retrofitted in about 30-60 minutes this way. Pr
 
 ## An honest boundary: formatting is necessary, not sufficient
 
+One note on Google's position first: [Google's AI features documentation](https://developers.google.com/search/docs/appearance/ai-features) says you don't need to break content into small chunks — write for readers, use clear headings, and use semantic HTML where practical. Read this article's structure advice as "easier for readers and other AI engines to parse," not as a Google-specific format.
+
 Let's be clear: **good formatting makes content that is already credible and correct easier to extract; it cannot make wrong or empty content get cited.** If the content has no hard, citable conclusion, if the numbers have no source, if the claims don't hold up, no amount of pretty tables will save it - the AI's reranking stage filters it out on credibility signals. So the right order is always: first have content worth citing (first-hand data, concrete examples, honest tradeoffs), then pack it in citable formatting. Treat formatting as an amplifier, not a substitute, and you won't put the cart before the horse.
+
+## Sources
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) (Aggarwal et al., arXiv, 2023)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central, 2026)
+- [FAQPage structured data](https://developers.google.com/search/docs/appearance/structured-data/faqpage) (Google Search Central, 2026)
 
 ## FAQ
 

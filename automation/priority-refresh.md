@@ -6,7 +6,7 @@ Refreshes use the existing slug in all 3 languages; bump `date_updated`; do NOT 
 
 | Existing slug | Trigger | What to change | Related new row | When | status |
 |---|---|---|---|---|---|
-| 301-redirect-checklist, ai-bot-blocking-mistakes, ai-citation-formatting, ai-content-freshness-signals, ai-overview-lost-recovery | GSC "Crawled - currently not indexed" (2026-12-16 export), not yet enhanced; group 1/7 | Normal enhancement only (no extra change) | none (refresh only) | now | todo |
+| 301-redirect-checklist, ai-bot-blocking-mistakes, ai-citation-formatting, ai-content-freshness-signals, ai-overview-lost-recovery | GSC "Crawled - currently not indexed" (2026-12-16 export), not yet enhanced; group 1/7 | Normal enhancement only (no extra change) | none (refresh only) | now | done 2026-12-17 |
 | anchor-text-diversity, brand-search-authority, cited-by-grok, comparison-page-seo, competitor-backlink-analysis | GSC "Crawled - currently not indexed" (2026-12-16 export), not yet enhanced; group 2/7 | Normal enhancement only (no extra change) | none (refresh only) | now | todo |
 | conversational-query-optimization, digital-pr-links, exact-match-anchor-risk, geo-competitor-analysis, geo-for-local-business | GSC "Crawled - currently not indexed" (2026-12-16 export), not yet enhanced; group 3/7 | Normal enhancement only (no extra change) | none (refresh only) | now | todo |
 | geo-for-news-media, geo-for-ymyl, geo-share-of-voice, hreflang-generator-guide, hreflang-mistakes | GSC "Crawled - currently not indexed" (2026-12-16 export), not yet enhanced; group 4/7 | Normal enhancement only (no extra change) | none (refresh only) | now | todo |

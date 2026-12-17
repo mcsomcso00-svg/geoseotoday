@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO
 author: GeoSeoToday
 date_published: 2026-08-07
-date_updated: 2026-08-07
+date_updated: 2026-12-17
+enhanced: true
 translations:
   zh-hant: ai-overview-lost-recovery
   zh-hans: ai-overview-lost-recovery
@@ -41,11 +42,11 @@ Do the block that matches your root cause; if all three apply, do them in order.
 2. **Turn each sub-question into a standalone answer block.** For every missed follow-up, add an H2 or H3, and make the first sentence a self-contained 40-to-60-word answer that doesn't open with a pronoun. That's the shape AI extracts most easily when it pulls sources chunk by chunk.
 3. **Add a comparison table or step list.** AI Overview especially loves citing structured blocks. Turn any "multi-option comparison" into a table and any "process" into a numbered list — structure is itself a citation signal.
 4. **Refresh data and versions to this year.** Replace every "last-year number, old version name, outdated price" with the 2026 reality; if no new data exists, state the time boundary explicitly ("as of August 2026") so AI knows you're a recent source.
-5. **Do a substantive revision, not just a date change.** If you only touch `date_updated` and don't move a word of the body, AI (and Google) can tell. Aim to change at least 20% of the body for it to count as genuinely fresh.
+5. **Do a substantive revision, not just a date change.** If you only touch `date_updated` and don't move a word of the body, AI (and Google) can tell. Aim to change at least 20% of the body (our rule of thumb, not an official figure); [Google's date guidance](https://developers.google.com/search/docs/appearance/publication-dates) asks that dates reflect real updates.
 6. **Update the published/updated date in sync.** After a real body edit, set `date_updated` to the revision day so the page carries a clear recent timestamp — freshness is the cheapest of the nine GEO signals.
 7. **Make the brand and author entity explicit.** State the author and brand name clearly on the page; don't bury the byline in the footer. AI has to be confident *who* the answer belongs to before it will cite it.
 8. **Complete your structured data.** Add Organization and Article/FAQPage schema, and use `sameAs` to link your social profiles and knowledge panel, helping AI treat you as a defined entity rather than a generic mention. See [How Schema Helps You Get Cited by AI](/en/blog/schema-for-geo/).
-9. **Confirm you haven't blocked AI crawlers.** After the revision, recheck robots.txt and your CDN to confirm Googlebot and Google-Extended aren't accidentally blocked — blocking the crawl auto-ejects you from the citation pool.
+9. **Confirm you haven't blocked AI crawlers.** After the revision, recheck robots.txt and your CDN to confirm Googlebot isn't accidentally blocked — per [Google's docs](https://developers.google.com/search/docs/appearance/ai-features), a page must be indexed and snippet-eligible to appear in AI Overviews / AI Mode, with no special markup needed, while [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) is just a separate robots.txt control token, not an eligibility condition — blocking the crawl auto-ejects you from the citation pool.
 
 Acceptance test: after the edit, for this page's target query, the sub-questions where "you answer more completely than the rival" should be the majority of what AI Overview cites; check each H2 opener against the self-contained rules in [How to Write an Answer-First Paragraph](/en/blog/answer-first-paragraph/).
 
@@ -64,6 +65,12 @@ If it's been over 6 weeks, your content is genuinely better, and you're still ou
 Let's be clear: **some citation seats you can't win back, because the rival's overall authority on that topic is simply higher** — one article can't close that gap. And AI Overview sources rotate by nature: the same query can cite different sources at different times and in different regions, which is normal, so don't agonize over a single day's fluctuation. Spending your energy on "queries you can genuinely win that also carry commercial value" beats spreading it evenly.
 
 The essence of recovery is to keep entering every re-pick with content that's "more complete, more current, and clearer on entity." That's the same craft as getting cited from scratch — for the full strategy, see the [AIO Complete Guide](/en/blog/aio-complete-guide/) and the tools hub at [/en/aio/](/en/aio/). If your real problem is "I'm cited but getting fewer clicks," that's a different topic — see [Did AI Overview Tank Your Clicks?](/en/blog/ai-overview-traffic-drop/).
+
+## Sources
+
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central, 2026)
+- [Google's common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) (Google Search Central, 2026)
+- [Publication dates in Google Search](https://developers.google.com/search/docs/appearance/publication-dates) (Google Search Central, 2026)
 
 ## FAQ
 
