@@ -18,6 +18,8 @@ User-agent: Claude-SearchBot
 Allow: /
 User-agent: Claude-User
 Allow: /
+User-agent: Claude-Agent
+Allow: /
 # Perplexity
 User-agent: PerplexityBot
 Allow: /
