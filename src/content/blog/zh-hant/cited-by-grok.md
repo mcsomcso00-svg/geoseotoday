@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-29
-date_updated: 2026-07-29
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hans: cited-by-grok
   en: cited-by-grok
@@ -17,7 +18,7 @@ translations:
 
 ## Grok 取材為什麼跟別的 AI 不一樣？
 
-多數生成式引擎（ChatGPT Search、Perplexity、Gemini）的檢索來源是「網頁索引」——它們爬全網、建索引、回答時檢索。Grok 由 xAI 開發、深度整合進 X 平台，它的資料源多了一層別家沒有的東西：**X 上的即時貼文**。
+多數生成式引擎（ChatGPT Search、Perplexity、Gemini）的檢索來源是「網頁索引」——它們爬全網、建索引、回答時檢索。Grok 由 xAI 開發、深度整合進 X 平台，它的資料源多了一層別家沒有的東西：**X 上的即時貼文**——xAI 官方文件說明 Grok 可透過 [X Search 工具](https://docs.grok.com/developers/tools/x-search)即時搜尋貼文、使用者與討論串，並能[即時搜尋網頁](https://docs.grok.com/docs/guides/tools/search-tools)，回答附有[引用來源](https://docs.grok.com/developers/tools/citations)。
 
 這帶來三個實務後果：
 
@@ -47,7 +48,7 @@ translations:
 2. **確認 xAI 的爬蟲抓得到你**。檢查 `robots.txt` 沒有封鎖檢索型 AI 爬蟲；很多站用「一鍵擋 AI」外掛時把 Grok 的檢索一起擋了。重要內容要在 HTML 原始碼就讀得到，別全靠 JS 渲染。
 3. **在 X 建立與網站一致的品牌實體**。帳號名稱、頭像、簡介裡的網址，都要與網站的品牌名一致。這是讓 Grok 把「這個 X 帳號」與「這個網站」認成同一實體的基礎。
 4. **在 X 上發佈並連回站內時效內容**。每產出一篇時效文，就用一則貼文摘要重點並附連結。這同時餵給 Grok 兩份對齊的訊號：X 上的即時討論，加上背後有深度的網頁。
-5. **用 sameAs 把 X 連結寫進結構化資料**。在網站的 Organization schema 的 `sameAs` 陣列裡放上你的 X 個人頁網址，形成網站與 X 帳號的雙向確認，強化實體消歧。
+5. **用 sameAs 把 X 連結寫進結構化資料**。在網站的 [Organization schema](https://developers.google.com/search/docs/appearance/structured-data/organization) 的 `sameAs` 陣列裡放上你的 X 個人頁網址，形成網站與 X 帳號的雙向確認，強化實體消歧。
 
 做完這五步，你等於同時在 Grok 的「網頁」與「X」兩條取材通道上都留下了一致訊號。
 
@@ -56,6 +57,13 @@ translations:
 長青內容（evergreen）在傳統 SEO 與其他 GEO 引擎是資產，但在 Grok 的**即時類問題**上有結構性劣勢：當問題本身帶「現在／最新／剛剛」的意圖，Grok 會優先掃 X 上近期討論，一篇兩年前寫得再完整的指南，時效訊號輸給今天一則相關貼文。
 
 正確做法不是放棄長青文，而是**分層**：長青文負責承接穩定的知識型查詢與其他引擎的引用；時效內容加 X 貼文負責攻 Grok 的即時通道。兩者都要，缺一角就漏掉一整類流量。
+
+## 參考資料
+
+- [xAI 文件：X Search 工具](https://docs.grok.com/developers/tools/x-search)（xAI，2026）
+- [xAI 文件：Web Search 工具](https://docs.grok.com/docs/guides/tools/search-tools)（xAI，2026）
+- [xAI 文件：Citations（引用）](https://docs.grok.com/developers/tools/citations)（xAI，2026）
+- [Google：Organization 結構化資料（含 sameAs）](https://developers.google.com/search/docs/appearance/structured-data/organization)（Google Search Central，2026）
 
 ## 常見問題（FAQ）
 

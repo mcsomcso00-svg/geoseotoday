@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page SEO
 author: GeoSeoToday
 date_published: 2026-07-22
-date_updated: 2026-07-22
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hant: comparison-page-seo
   zh-hans: comparison-page-seo
@@ -17,7 +18,7 @@ translations:
 
 ## Why are comparison pages such a disaster zone?
 
-Because "A vs B" and "A alternative" are the most valuable terms in commercial intent — the person searching has already reached the final step before buying. So swarms of SaaS companies use one template to mass-produce dozens of "us vs the competition" pages, and every page concludes with a clean sweep in their own favor. Since 2022 Google has folded its Reviews System into the core algorithm, explicitly demanding that review-style content demonstrate first-hand experience and evidence; and **in the eyes of the engine, a comparison page is a kind of review page**, so the same standard applies. When batch-produced brag pages run into that system, the mild outcome is sinking out of sight and the severe one is dragging down the quality rating of your whole site.
+Because "A vs B" and "A alternative" are the most valuable terms in commercial intent — the person searching has already reached the final step before buying. So swarms of SaaS companies use one template to mass-produce dozens of "us vs the competition" pages, and every page concludes with a clean sweep in their own favor. Google's [reviews system documentation](https://developers.google.com/search/docs/appearance/reviews-system) explicitly counts head-to-head comparisons and ranked lists as reviews and stresses insightful analysis and original research; **in the eyes of the engine, a comparison page is a kind of review page**, so the same standard applies. That system is only one of many ranking factors, but mass-producing near-identical pages falls under [scaled content abuse](https://developers.google.com/search/docs/essentials/spam-policies) in the spam policies. When batch-produced brag pages run into that system, the mild outcome is sinking out of sight and the severe one is dragging down the quality rating of your whole site.
 
 ## The four traits that get you flagged as spam (confess first)
 
@@ -50,6 +51,11 @@ Programmatic SEO isn't a violation in itself: flight pages and exchange-rate pag
 - How many items plainly state where we lose? (target ≥2)
 - Does the pricing note the month it was checked?
 - Cover the brand names — can you still tell this page apart from the competitor's comparison page? If you can't, it's a template piece.
+
+## Sources
+
+- [Google: Reviews system](https://developers.google.com/search/docs/appearance/reviews-system)（Google Search Central, 2026）
+- [Google Search spam policies (link spam)](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central, 2026）
 
 ## Frequently asked questions (FAQ)
 

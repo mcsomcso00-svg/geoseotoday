@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 關鍵字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-21
-date_updated: 2026-07-21
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hans: brand-search-authority
   en: brand-search-authority
@@ -25,7 +26,7 @@ translations:
 | 內容量 | 高 | AI 時代量產成本趨近於零 |
 | 品牌搜尋 | 低 | 需要大量真實使用者的自主行為 |
 
-2023 年美國司法部反壟斷案披露的 Google 內部文件，證實了使用者互動訊號（如 Navboost 系統）在排名中的角色——使用者「找什麼、點什麼、回不回來」都被納入評估。品牌搜尋正是這類互動訊號的上游：會搜品牌名的人，點擊你、停留久、不跳回搜尋結果的機率都更高，形成正向循環。
+美國司法部反壟斷案的庭審證詞與文件中曾討論使用者互動訊號（如 Navboost 系統）在排名中的角色（細節以 Google 官方說法為準，本站未能以 Google 官方文件核實）——使用者「找什麼、點什麼、回不回來」都被納入評估。品牌搜尋正是這類互動訊號的上游：會搜品牌名的人，點擊你、停留久、不跳回搜尋結果的機率都更高，形成正向循環。
 
 Google 前工程師與多位業界人士也長期表達同一觀點的不同版本：演算法對「真實品牌」有系統性的偏好，因為品牌代表可問責的實體——這也正是 E-E-A-T 框架想衡量的東西。
 
@@ -35,7 +36,7 @@ AI 引擎（ChatGPT、Perplexity、Google AI Overview）在選擇引用來源時
 
 ## 品牌搜尋量怎麼看？
 
-1. **Google Search Console**：Performance 報表用品牌名（含錯拼變體）篩選查詢，看曝光與點擊的長期趨勢——這是最準的免費來源。
+1. **Google Search Console**：[Performance 報表](https://support.google.com/webmasters/answer/7576553)用品牌名（含錯拼變體）篩選查詢，看曝光與點擊的長期趨勢——這是最準的免費來源。
 2. **Google Trends**：跟競爭對手的品牌名放在一起比相對聲量，適合看大方向。
 3. **關鍵字工具**：Ahrefs／Semrush 查品牌詞的月搜尋量估計，新品牌通常查不到，正常。
 
@@ -60,12 +61,17 @@ AI 引擎（ChatGPT、Perplexity、Google AI Overview）在選擇引用來源時
 1. 首頁穩坐品牌詞第 1 名（做不到代表有嚴重的技術或信任問題）。
 2. Sitelinks 顯示的子頁面合理。
 3. 品牌名＋「評價」「dcard」「ptt」等組合詞的結果沒有失控的負評霸榜。
-4. 有 Organization schema，讓知識面板／AI 能正確描述你是誰。
+4. 有 Organization schema，讓知識面板／AI 能正確描述你是誰（Google 的 [Organization 結構化資料說明](https://developers.google.com/search/docs/appearance/structured-data/organization)建議用 sameAs 連到你在其他網站的官方檔案）。
+
+## 參考資料
+
+- [Google：Organization 結構化資料（含 sameAs）](https://developers.google.com/search/docs/appearance/structured-data/organization)（Google Search Central，2026）
+- [Search Console 成效報表說明](https://support.google.com/webmasters/answer/7576553)（Google Search Console 說明，2026）
 
 ## 常見問題（FAQ）
 
 **Q1：Google 官方承認品牌搜尋量是排名因素嗎？**
-沒有以這個名目承認。但反壟斷案文件證實使用者互動訊號存在於排名系統，而品牌搜尋是互動訊號的直接來源；把它理解為「上游指標」比爭論「是不是直接因素」更有用。
+沒有以這個名目承認。但反壟斷案庭審曾討論使用者互動訊號在排名系統中的角色，而品牌搜尋是互動訊號的直接來源；把它理解為「上游指標」比爭論「是不是直接因素」更有用。
 
 **Q2：新網站沒有品牌搜尋量，是不是就沒救？**
 每個品牌都從零開始。前期靠長尾內容累積接觸面，同時用工具或報告給人「記住你的理由」；品牌搜尋通常在穩定經營 6–12 個月後開始有可見的趨勢線。

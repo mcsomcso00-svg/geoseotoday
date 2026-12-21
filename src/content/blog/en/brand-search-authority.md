@@ -9,7 +9,8 @@ translations:
   zh-hant: brand-search-authority
   zh-hans: brand-search-authority
 date_published: 2026-07-21
-date_updated: 2026-07-21
+date_updated: 2026-12-21
+enhanced: true
 ---
 # Why Brand Search Volume Is the Strongest Authority Signal
 
@@ -25,7 +26,7 @@ Go back to what a signal is for: search engines need trust evidence that is hard
 | Content volume | High | In the AI era, the cost of mass production trends toward zero |
 | Brand search | Low | It requires the independent action of large numbers of real users |
 
-The Google internal documents disclosed in the 2023 US Department of Justice antitrust case confirmed the role of user-interaction signals (such as the Navboost system) in ranking — what users search for, what they click, and whether they come back are all fed into the evaluation. Brand search sits upstream of exactly these interaction signals: people who search your brand name are more likely to click you, dwell longer, and not bounce back to the results page, which creates a virtuous cycle.
+Testimony and documents in the US Department of Justice antitrust case discussed the role of user-interaction signals (such as the Navboost system) in ranking (details should be checked against Google's own statements; we could not verify them against official Google documentation) — what users search for, what they click, and whether they come back are all fed into the evaluation. Brand search sits upstream of exactly these interaction signals: people who search your brand name are more likely to click you, dwell longer, and not bounce back to the results page, which creates a virtuous cycle.
 
 Former Google engineers and many industry voices have long expressed different versions of the same view: the algorithm has a systematic preference for "real brands," because a brand represents an accountable entity — which is precisely what the E-E-A-T framework is trying to measure.
 
@@ -35,7 +36,7 @@ When AI engines (ChatGPT, Perplexity, Google AI Overview) choose which sources t
 
 ## How do you read brand search volume?
 
-1. **Google Search Console**: In the Performance report, filter queries by your brand name (including misspelled variants) and watch the long-term trend in impressions and clicks — this is the most accurate free source.
+1. **Google Search Console**: In the [Performance report](https://support.google.com/webmasters/answer/7576553), filter queries by your brand name (including misspelled variants) and watch the long-term trend in impressions and clicks — this is the most accurate free source.
 2. **Google Trends**: Put your brand name alongside a competitor's to compare relative share of voice, which is good for reading the big picture.
 3. **Keyword tools**: Ahrefs / Semrush give an estimated monthly search volume for brand terms; new brands usually show up as no data, which is normal.
 
@@ -60,12 +61,17 @@ When someone searches your brand name, the page they see is the first impression
 1. Your homepage holds the number 1 spot for the brand term (failing this points to a serious technical or trust problem).
 2. The subpages shown in your sitelinks make sense.
 3. Combinations of your brand name with words like "review," "reddit," or "complaints" do not have runaway negative results dominating the page.
-4. You have Organization schema, so the knowledge panel / AI can describe who you are correctly.
+4. You have Organization schema, so the knowledge panel / AI can describe who you are correctly (Google's [Organization structured data guidance](https://developers.google.com/search/docs/appearance/structured-data/organization) recommends sameAs to point to your official profiles elsewhere).
+
+## Sources
+
+- [Google: Organization structured data (including sameAs)](https://developers.google.com/search/docs/appearance/structured-data/organization)（Google Search Central, 2026）
+- [Search Console Performance report](https://support.google.com/webmasters/answer/7576553)（Google Search Console Help, 2026）
 
 ## Frequently asked questions (FAQ)
 
 **Q1: Has Google officially admitted that brand search volume is a ranking factor?**
-Not under that name. But the antitrust documents confirm that user-interaction signals exist inside the ranking system, and brand search is a direct source of those interaction signals. Treating it as an "upstream indicator" is more useful than arguing over whether it is a "direct factor."
+Not under that name. But the antitrust trial discussed user-interaction signals inside the ranking system, and brand search is a direct source of those interaction signals. Treating it as an "upstream indicator" is more useful than arguing over whether it is a "direct factor."
 
 **Q2: A new site has no brand search volume — is it doomed?**
 Every brand starts from zero. Early on, you build reach with long-tail content while giving people a reason to remember you with a tool or a report; brand search usually starts showing a visible trend line after 6–12 months of steady operation.

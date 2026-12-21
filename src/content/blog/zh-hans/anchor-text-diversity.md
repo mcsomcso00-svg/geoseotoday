@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 关键字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-18
-date_updated: 2026-07-18
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hant: anchor-text-diversity
   en: anchor-text-diversity
@@ -17,7 +18,7 @@ translations:
 
 ## 为什么锚文本分布这么重要？
 
-Google 从 2012 年的 Penguin 算法开始，就把「不自然的锚文本分布」列为链接操纵的核心特征之一；2016 年 Penguin 4.0 之后更是实时运作、直接内建在核心算法里。也就是说，这不是每年扫一次的惩罚，而是每天都在看的信号。
+Google 自 2012 年推出 Penguin 针对链接垃圾信号；[2016 年 Penguin 4.0 之后实时运作、成为核心算法的一部分，并改为更细致地降低垃圾信号的影响而非整站降权](https://developers.google.com/search/blog/2016/09/penguin-is-now-part-of-our-core)。Google 的[垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)也明列「在客座文章或新闻稿中放入优化锚文本」属于链接垃圾。也就是说，这不是每年扫一次的惩罚，而是每天都在看的信号。
 
 重点是：**Google 从来没有公告过任何「安全比例」**。网络上流传的「精确匹配控制在 1%–2%」之类的数字，全部是从业者的经验值或逆向猜测，不是官方规则。与其背数字，不如理解原理：自然引用是乱的，人为操纵是整齐的。
 
@@ -56,6 +57,12 @@ Google 从 2012 年的 Penguin 算法开始，就把「不自然的锚文本分�
 - 写客座文章、做数字 PR 时，**让对方自己决定怎么连你**，你只确保品牌名写对。
 - 自己能控制锚文本的场合（作者简介、目录站），一律用品牌名或裸网址。
 - 精确关键字锚？自然发生就让它发生，永远不要主动要求。
+
+## 参考资料
+
+- [Google 搜索垃圾内容政策（Link spam）](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central，2026）
+- [Google：让链接可被抓取与锚文本最佳实践](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)（Google Search Central，2026）
+- [Penguin is now part of our core algorithm](https://developers.google.com/search/blog/2016/09/penguin-is-now-part-of-our-core)（Google Search Central Blog，2016）
 
 ## 常见问题（FAQ）
 

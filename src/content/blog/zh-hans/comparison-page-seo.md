@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 关键字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-22
-date_updated: 2026-07-22
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hant: comparison-page-seo
   en: comparison-page-seo
@@ -17,7 +18,7 @@ translations:
 
 ## 为什么比较页是重灾区？
 
-因为「A vs B」「A 替代方案」是商业意图里最值钱的词——查的人已经走到选购最后一步。于是大量 SaaS 用同一套模板量产几十页「我们 vs 竞品」，每页结论都是自己全胜。Google 从 2022 年起把评论内容系统（Reviews System）并入核心算法，明确要求评测型内容展现第一手经验与证据；而**比较页在引擎眼中就是评测页的一种**，同一套标准照样适用。批量自夸比较页撞上这套系统，轻则沉底、重则拖累全站质量评价。
+因为「A vs B」「A 替代方案」是商业意图里最值钱的词——查的人已经走到选购最后一步。于是大量 SaaS 用同一套模板量产几十页「我们 vs 竞品」，每页结论都是自己全胜。Google 的[评论系统（Reviews system）文档](https://developers.google.com/search/docs/appearance/reviews-system)明确把「A 对 B 的正面比较」与排行榜都纳入评论内容，并强调深入分析与原创研究；**比较页在引擎眼中就是评测页的一种**，同一套标准照样适用。该系统只是众多排名因素之一，但大量套版的[大规模内容滥用](https://developers.google.com/search/docs/essentials/spam-policies)则直接违反垃圾内容政策。批量自夸比较页撞上这套系统，轻则沉底、重则拖累全站质量评价。
 
 ## 被判 spam 的四个特征（先自首）
 
@@ -50,6 +51,11 @@ translations:
 - 明写自己输的地方有几项？（目标 ≥2）
 - 价格有没有标注核查月份？
 - 把品牌名遮住，这页和竞品的比较页还分得出来吗？分不出来就是模板文。
+
+## 参考资料
+
+- [Google：评论系统（Reviews system）](https://developers.google.com/search/docs/appearance/reviews-system)（Google Search Central，2026）
+- [Google 搜索垃圾内容政策（Link spam）](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central，2026）
 
 ## 常见问题（FAQ）
 

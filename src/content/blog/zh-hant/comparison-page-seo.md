@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 關鍵字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-22
-date_updated: 2026-07-22
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hans: comparison-page-seo
   en: comparison-page-seo
@@ -17,7 +18,7 @@ translations:
 
 ## 為什麼比較頁是重災區？
 
-因為「A vs B」「A 替代方案」是商業意圖裡最值錢的詞——查的人已經走到選購最後一步。於是大量 SaaS 用同一套模板量產幾十頁「我們 vs 競品」，每頁結論都是自己全勝。Google 從 2022 年起把評論內容系統（Reviews System）併入核心演算法，明確要求評測型內容展現第一手經驗與證據；而**比較頁在引擎眼中就是評測頁的一種**，同一套標準照樣適用。批量自誇比較頁撞上這套系統，輕則沉底、重則拖累全站品質評價。
+因為「A vs B」「A 替代方案」是商業意圖裡最值錢的詞——查的人已經走到選購最後一步。於是大量 SaaS 用同一套模板量產幾十頁「我們 vs 競品」，每頁結論都是自己全勝。Google 的[評論系統（Reviews system）文件](https://developers.google.com/search/docs/appearance/reviews-system)明確把「A 對 B 的正面比較」與排行榜都納入評論內容，並強調深入分析與原創研究；**比較頁在引擎眼中就是評測頁的一種**，同一套標準照樣適用。該系統只是眾多排名因素之一，但大量套版的[大規模內容濫用](https://developers.google.com/search/docs/essentials/spam-policies)則直接違反垃圾內容政策。批量自誇比較頁撞上這套系統，輕則沉底、重則拖累全站品質評價。
 
 ## 被判 spam 的四個特徵（先自首）
 
@@ -50,6 +51,11 @@ translations:
 - 明寫自己輸的地方有幾項？（目標 ≥2）
 - 價格有沒有標注查核月份？
 - 把品牌名遮住，這頁和競品的比較頁還分得出來嗎？分不出來就是模板文。
+
+## 參考資料
+
+- [Google：評論系統（Reviews system）](https://developers.google.com/search/docs/appearance/reviews-system)（Google Search Central，2026）
+- [Google 搜尋垃圾內容政策（Link spam）](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central，2026）
 
 ## 常見問題（FAQ）
 

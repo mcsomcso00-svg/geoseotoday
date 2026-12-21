@@ -9,7 +9,8 @@ translations:
   zh-hant: brand-search-authority
   en: brand-search-authority
 date_published: 2026-07-21
-date_updated: 2026-07-21
+date_updated: 2026-12-21
+enhanced: true
 ---
 # 品牌搜索量为什么是最强的权威信号
 
@@ -25,7 +26,7 @@ date_updated: 2026-07-21
 | 内容量 | 高 | AI 时代量产成本趋近于零 |
 | 品牌搜索 | 低 | 需要大量真实用户的自主行为 |
 
-2023 年美国司法部反垄断案披露的 Google 内部文件，证实了用户互动信号（如 Navboost 系统）在排名中的角色——用户「找什么、点什么、回不回来」都被纳入评估。品牌搜索正是这类互动信号的上游：会搜品牌名的人，点击你、停留久、不跳回搜索结果的概率都更高，形成正向循环。
+美国司法部反垄断案的庭审证词与文件中曾讨论用户互动信号（如 Navboost 系统）在排名中的角色（细节以 Google 官方说法为准，本站未能以 Google 官方文档核实）——用户「找什么、点什么、回不回来」都被纳入评估。品牌搜索正是这类互动信号的上游：会搜品牌名的人，点击你、停留久、不跳回搜索结果的概率都更高，形成正向循环。
 
 Google 前工程师与多位业界人士也长期表达同一观点的不同版本：算法对「真实品牌」有系统性的偏好，因为品牌代表可问责的实体——这也正是 E-E-A-T 框架想衡量的东西。
 
@@ -35,7 +36,7 @@ AI 引擎（ChatGPT、Perplexity、Google AI Overview）在选择引用来源时
 
 ## 品牌搜索量怎么看？
 
-1. **Google Search Console**：Performance 报表用品牌名（含错拼变体）筛选查询，看曝光与点击的长期趋势——这是最准的免费来源。
+1. **Google Search Console**：[Performance 报表](https://support.google.com/webmasters/answer/7576553)用品牌名（含错拼变体）筛选查询，看曝光与点击的长期趋势——这是最准的免费来源。
 2. **Google Trends**：跟竞争对手的品牌名放在一起比相对声量，适合看大方向。
 3. **关键字工具**：Ahrefs／Semrush 查品牌词的月搜索量估计，新品牌通常查不到，正常。
 
@@ -60,12 +61,17 @@ AI 引擎（ChatGPT、Perplexity、Google AI Overview）在选择引用来源时
 1. 首页稳坐品牌词第 1 名（做不到代表有严重的技术或信任问题）。
 2. Sitelinks 显示的子页面合理。
 3. 品牌名＋「评价」「小红书」「知乎」等组合词的结果没有失控的负评霸榜。
-4. 有 Organization schema，让知识面板／AI 能正确描述你是谁。
+4. 有 Organization schema，让知识面板／AI 能正确描述你是谁（Google 的 [Organization 结构化数据说明](https://developers.google.com/search/docs/appearance/structured-data/organization)建议用 sameAs 链接到你在其他网站的官方档案）。
+
+## 参考资料
+
+- [Google：Organization 结构化数据（含 sameAs）](https://developers.google.com/search/docs/appearance/structured-data/organization)（Google Search Central，2026）
+- [Search Console 效果报告说明](https://support.google.com/webmasters/answer/7576553)（Google Search Console 帮助，2026）
 
 ## 常见问题（FAQ）
 
 **Q1：Google 官方承认品牌搜索量是排名因素吗？**
-没有以这个名目承认。但反垄断案文件证实用户互动信号存在于排名系统，而品牌搜索是互动信号的直接来源；把它理解为「上游指标」比争论「是不是直接因素」更有用。
+没有以这个名目承认。但反垄断案庭审曾讨论用户互动信号在排名系统中的角色，而品牌搜索是互动信号的直接来源；把它理解为「上游指标」比争论「是不是直接因素」更有用。
 
 **Q2：新网站没有品牌搜索量，是不是就没救？**
 每个品牌都从零开始。前期靠长尾内容累积接触面，同时用工具或报告给人「记住你的理由」；品牌搜索通常在稳定经营 6–12 个月后开始有可见的趋势线。

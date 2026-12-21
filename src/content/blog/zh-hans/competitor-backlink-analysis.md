@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 关键字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-21
-date_updated: 2026-07-21
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hant: competitor-backlink-analysis
   en: competitor-backlink-analysis
@@ -27,7 +28,7 @@ translations:
 
 这是整个流程里投报率最高的一招。Ahrefs → Competitive Analysis（Link Intersect）→ 填入 2–4 个对手网域、你自己的网域放在「but doesn't link to」栏位，跑出来的清单就是：**链了多个对手、却没链你的网站**。
 
-这张清单为什么珍贵？因为链了 3 个对手的网站，等于用行动证明了三次「我愿意链这类主题」——你缺的只是一个接触理由。逐条标记类型：
+（Link Intersect 的用途见 [Ahrefs 官方说明](https://ahrefs.com/blog/link-intersect/)。）这张清单为什么珍贵？因为链了 3 个对手的网站，等于用行动证明了三次「我愿意链这类主题」——你缺的只是一个接触理由。逐条标记类型：
 
 | 来源类型 | 代表机会 | 动作 |
 |---|---|---|
@@ -52,7 +53,7 @@ Site Explorer → Backlinks → 筛选 **New**，看对手最近 30–90 天拿�
 
 ## 重要：学会辨认「不该抄的作业」
 
-对手的外链里通常混着他们买的链接。照单全收等于替别人的风险买单。付费链接的典型特征：
+对手的外链里通常混着他们买的链接。照单全收等于替别人的风险买单。付费链接违反 [Google 的链接垃圾政策](https://developers.google.com/search/docs/essentials/spam-policies)，典型特征：
 
 - 锚文本是精确商业关键字（自然引用极少这样，原理见〈[锚文本多样化实战](/zh-hans/blog/anchor-text-diversity/)〉）。
 - 来源站什么主题都写、每篇都外链不同行业的商业站。
@@ -63,6 +64,11 @@ Site Explorer → Backlinks → 筛选 **New**，看对手最近 30–90 天拿�
 ## 从分析到执行：一份可操作的输出
 
 分析的终点是一张行动表，建议栏位：来源网域、链接对手的哪一页、来源类型、接触窗口（记者名／站长信箱）、优先级、我方对应资产。每月安排固定时段执行 10–20 个接触，比一次性冲刺更能累积。没有对应资产的机会（例如对方链的是对手的工具），先记下来，让它进入你的内容排程。
+
+## 参考资料
+
+- [Ahrefs：Link Intersect 说明](https://ahrefs.com/blog/link-intersect/)（Ahrefs，2026）
+- [Google 搜索垃圾内容政策（Link spam）](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central，2026）
 
 ## 常见问题（FAQ）
 

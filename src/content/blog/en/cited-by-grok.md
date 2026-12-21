@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-07-29
-date_updated: 2026-07-29
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hant: cited-by-grok
   zh-hans: cited-by-grok
@@ -17,7 +18,7 @@ translations:
 
 ## Why does Grok source answers differently from other AIs?
 
-Most generative engines (ChatGPT Search, Perplexity, Gemini) retrieve from a **web index** — they crawl the open web, build an index, and retrieve at answer time. Grok, built by xAI and deeply integrated into X, adds a layer nobody else has: **live posts on X**.
+Most generative engines (ChatGPT Search, Perplexity, Gemini) retrieve from a **web index** — they crawl the open web, build an index, and retrieve at answer time. Grok, built by xAI and deeply integrated into X, adds a layer nobody else has: **live posts on X** — xAI's documentation says Grok can search posts, users and threads in real time through the [X Search tool](https://docs.grok.com/developers/tools/x-search), can [search the web in real time](https://docs.grok.com/docs/guides/tools/search-tools), and returns answers with [citations](https://docs.grok.com/developers/tools/citations).
 
 That has three practical consequences:
 
@@ -47,7 +48,7 @@ A do-it-now checklist — the first two steps cover your site, the last three co
 2. **Confirm xAI's crawler can reach you.** Check that `robots.txt` doesn't block retrieval-type AI crawlers; many sites using a "block AI" plugin shut Grok's retrieval out along with the rest. Keep important content in the HTML source, not JS-rendered only.
 3. **Build a brand entity on X that matches your site.** Account name, avatar, and the URL in your bio should all match your website's brand name. This is the basis for Grok recognizing "this X account" and "this website" as the same entity.
 4. **Post on X and link back to your timely content.** Every time you publish a timely piece, summarize the point in a post and attach the link. That feeds Grok two aligned signals at once: the live discussion on X, and the deeper web page behind it.
-5. **Put your X link in schema via sameAs.** Add your X profile URL to the `sameAs` array of your site's Organization schema, creating a two-way confirmation between site and X account that strengthens entity disambiguation.
+5. **Put your X link in schema via sameAs.** Add your X profile URL to the `sameAs` array of your site's [Organization schema](https://developers.google.com/search/docs/appearance/structured-data/organization), creating a two-way confirmation between site and X account that strengthens entity disambiguation.
 
 Do these five and you've left a consistent signal on both of Grok's sourcing channels — web and X.
 
@@ -56,6 +57,13 @@ Do these five and you've left a consistent signal on both of Grok's sourcing cha
 Evergreen content is an asset in traditional SEO and on other GEO engines, but it has a structural disadvantage on Grok's **real-time questions**: when the query itself carries "now / latest / just happened" intent, Grok scans recent X discussion first, and a two-year-old guide — however complete — loses on the recency signal to a relevant post from today.
 
 The fix isn't to abandon evergreen — it's to **layer**. Evergreen handles stable knowledge queries and citations from other engines; timely content plus X posts attack Grok's real-time channel. You want both; drop either corner and you lose a whole class of traffic.
+
+## Sources
+
+- [xAI docs: X Search tool](https://docs.grok.com/developers/tools/x-search)（xAI, 2026）
+- [xAI docs: Web Search tool](https://docs.grok.com/docs/guides/tools/search-tools)（xAI, 2026）
+- [xAI docs: Citations](https://docs.grok.com/developers/tools/citations)（xAI, 2026）
+- [Google: Organization structured data (including sameAs)](https://developers.google.com/search/docs/appearance/structured-data/organization)（Google Search Central, 2026）
 
 ## FAQ
 

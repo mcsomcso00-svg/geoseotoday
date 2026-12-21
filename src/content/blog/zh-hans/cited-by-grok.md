@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-29
-date_updated: 2026-07-29
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hant: cited-by-grok
   en: cited-by-grok
@@ -17,7 +18,7 @@ translations:
 
 ## Grok 取材为什么跟别的 AI 不一样？
 
-多数生成式引擎（ChatGPT Search、Perplexity、Gemini）的检索来源是「网页索引」——它们爬全网、建索引、回答时检索。Grok 由 xAI 开发、深度整合进 X 平台，它的数据源多了一层别家没有的东西：**X 上的实时帖子**。
+多数生成式引擎（ChatGPT Search、Perplexity、Gemini）的检索来源是「网页索引」——它们爬全网、建索引、回答时检索。Grok 由 xAI 开发、深度整合进 X 平台，它的数据源多了一层别家没有的东西：**X 上的实时帖子**——xAI 官方文档说明 Grok 可通过 [X Search 工具](https://docs.grok.com/developers/tools/x-search)实时搜索帖子、用户与讨论串，并能[实时搜索网页](https://docs.grok.com/docs/guides/tools/search-tools)，回答附有[引用来源](https://docs.grok.com/developers/tools/citations)。
 
 这带来三个实际后果：
 
@@ -47,7 +48,7 @@ translations:
 2. **确认 xAI 的爬虫抓得到你**。检查 `robots.txt` 没有屏蔽检索型 AI 爬虫；很多站用「一键挡 AI」插件时把 Grok 的检索一起挡了。重要内容要在 HTML 源代码就读得到，别全靠 JS 渲染。
 3. **在 X 建立与网站一致的品牌实体**。账号名称、头像、简介里的网址，都要与网站的品牌名一致。这是让 Grok 把「这个 X 账号」与「这个网站」认成同一实体的基础。
 4. **在 X 上发布并链回站内时效内容**。每产出一篇时效文，就用一条帖子摘要重点并附链接。这同时喂给 Grok 两份对齐的信号：X 上的实时讨论，加上背后有深度的网页。
-5. **用 sameAs 把 X 链接写进结构化数据**。在网站的 Organization schema 的 `sameAs` 数组里放上你的 X 主页网址，形成网站与 X 账号的双向确认，强化实体消歧。
+5. **用 sameAs 把 X 链接写进结构化数据**。在网站的 [Organization schema](https://developers.google.com/search/docs/appearance/structured-data/organization) 的 `sameAs` 数组里放上你的 X 主页网址，形成网站与 X 账号的双向确认，强化实体消歧。
 
 做完这五步，你等于同时在 Grok 的「网页」与「X」两条取材通道上都留下了一致信号。
 
@@ -56,6 +57,13 @@ translations:
 长青内容（evergreen）在传统 SEO 与其他 GEO 引擎是资产，但在 Grok 的**实时类问题**上有结构性劣势：当问题本身带「现在／最新／刚刚」的意图，Grok 会优先扫 X 上近期讨论，一篇两年前写得再完整的指南，时效信号输给今天一条相关帖子。
 
 正确做法不是放弃长青文，而是**分层**：长青文负责承接稳定的知识型查询与其他引擎的引用；时效内容加 X 帖子负责攻 Grok 的实时通道。两者都要，缺一角就漏掉一整类流量。
+
+## 参考资料
+
+- [xAI 文档：X Search 工具](https://docs.grok.com/developers/tools/x-search)（xAI，2026）
+- [xAI 文档：Web Search 工具](https://docs.grok.com/docs/guides/tools/search-tools)（xAI，2026）
+- [xAI 文档：Citations（引用）](https://docs.grok.com/developers/tools/citations)（xAI，2026）
+- [Google：Organization 结构化数据（含 sameAs）](https://developers.google.com/search/docs/appearance/structured-data/organization)（Google Search Central，2026）
 
 ## 常见问题（FAQ）
 

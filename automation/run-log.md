@@ -340,3 +340,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/ai-overview-lost-recovery/
   - 简中 https://geoseotoday.com/zh-hans/blog/ai-overview-lost-recovery/
   - EN https://geoseotoday.com/en/blog/ai-overview-lost-recovery/
+
+## 2026-12-21 — Enhancement batch
+- 錨文本多樣化實戰：五類錨怎麼配 — 3 sources; Penguin 4.0 wording corrected (real-time, granular, core algorithm); removed claim that anchor distribution is Penguin's core signal; cites Google link spam policy
+  - 繁中 https://geoseotoday.com/zh-hant/blog/anchor-text-diversity/
+  - 简中 https://geoseotoday.com/zh-hans/blog/anchor-text-diversity/
+  - EN https://geoseotoday.com/en/blog/anchor-text-diversity/
+- 品牌搜尋量為什麼是最強的權威訊號 — 2 sources; softened unverified Navboost/DOJ 'confirmed' claim to 'discussed at trial'; added Organization sameAs and GSC Performance refs
+  - 繁中 https://geoseotoday.com/zh-hant/blog/brand-search-authority/
+  - 简中 https://geoseotoday.com/zh-hans/blog/brand-search-authority/
+  - EN https://geoseotoday.com/en/blog/brand-search-authority/
+- 如何被 Grok 引用：X 生態與即時資料源的特殊性 — 4 sources; Grok X Search/web search/citations backed by xAI docs; sameAs backed by Google docs; no corrections
+  - 繁中 https://geoseotoday.com/zh-hant/blog/cited-by-grok/
+  - 简中 https://geoseotoday.com/zh-hans/blog/cited-by-grok/
+  - EN https://geoseotoday.com/en/blog/cited-by-grok/
+- 比較頁／vs 頁怎麼寫才不被判 spam — 2 sources; removed unsupported 'Reviews System folded into core in 2022' claim, now cites reviews system doc (covers comparisons) and scaled content abuse policy
+  - 繁中 https://geoseotoday.com/zh-hant/blog/comparison-page-seo/
+  - 简中 https://geoseotoday.com/zh-hans/blog/comparison-page-seo/
+  - EN https://geoseotoday.com/en/blog/comparison-page-seo/
+- 競爭對手外鏈分析：用 Ahrefs 找機會 — 2 sources; Link Intersect per Ahrefs, paid links per Google link spam policy; no corrections
+  - 繁中 https://geoseotoday.com/zh-hant/blog/competitor-backlink-analysis/
+  - 简中 https://geoseotoday.com/zh-hans/blog/competitor-backlink-analysis/
+  - EN https://geoseotoday.com/en/blog/competitor-backlink-analysis/

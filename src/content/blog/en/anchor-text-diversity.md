@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page SEO
 author: GeoSeoToday
 date_published: 2026-07-18
-date_updated: 2026-07-18
+date_updated: 2026-12-21
+enhanced: true
 translations:
   zh-hant: anchor-text-diversity
   zh-hans: anchor-text-diversity
@@ -17,7 +18,7 @@ translations:
 
 ## Why does anchor distribution matter so much?
 
-Ever since the 2012 Penguin algorithm, Google has treated an "unnatural anchor text distribution" as one of the core fingerprints of link manipulation. After Penguin 4.0 in 2016 it runs in real time, baked directly into the core algorithm. In other words, this isn't a penalty that sweeps through once a year — it's a signal Google watches every single day.
+Google launched Penguin in 2012 to target link-spam signals; [since Penguin 4.0 in 2016 it runs in real time as part of the core algorithm and devalues spam signals more granularly instead of demoting a whole site](https://developers.google.com/search/blog/2016/09/penguin-is-now-part-of-our-core). Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) also list "links with optimized anchor text in articles, guest posts, or press releases" as link spam. In other words, this isn't a penalty that sweeps through once a year — it's a signal Google watches every single day.
 
 Here's the key point: **Google has never published any "safe ratio."** The numbers you see floating around the web — "keep exact-match under 1%–2%" and the like — are all practitioner rules of thumb or reverse-engineered guesses, not official rules. Rather than memorizing a number, understand the principle: natural citations are messy, and manufactured manipulation is tidy.
 
@@ -56,6 +57,12 @@ Don't walk in with a table that reads "brand 60%, bare URL 20%…" and try to hi
 - When you write guest posts or do digital PR, **let the other party decide how to link you** — you only make sure the brand name is spelled right.
 - In places where you do control the anchor (author bios, directory listings), always use the brand name or a bare URL.
 - Exact keyword anchors? Let them happen when they happen naturally, and never actively request them.
+
+## Sources
+
+- [Google Search spam policies (link spam)](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central, 2026）
+- [Google: Link best practices (crawlable links and anchor text)](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)（Google Search Central, 2026）
+- [Penguin is now part of our core algorithm](https://developers.google.com/search/blog/2016/09/penguin-is-now-part-of-our-core)（Google Search Central Blog, 2016）
 
 ## Frequently asked questions (FAQ)
 
