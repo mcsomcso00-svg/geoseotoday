@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO
 author: GeoSeoToday
 date_published: 2026-08-06
-date_updated: 2026-08-06
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hant: conversational-query-optimization
   zh-hans: conversational-query-optimization
@@ -17,7 +18,7 @@ translations:
 
 ## Why did queries shift from phrases to full sentences?
 
-When Google shipped the BERT update in 2019, it stated that 15% of searches every day were brand-new queries never seen before, and that average query length had been growing year over year. Voice assistants and AI chat pushed this trend to its extreme — when typing at ChatGPT, most people just dump the whole question in their head, rather than mentally compressing it into keywords first.
+When Google [announced its BERT update in 2019](https://blog.google/products/search/search-language-understanding-bert/), it said that 15% of the searches it sees every day are ones it has never seen before, and that BERT particularly helps with longer, more conversational queries. Voice assistants and AI chat pushed this trend to its extreme — when typing at ChatGPT, most people just dump the whole question in their head, rather than mentally compressing it into keywords first.
 
 The implication for content is direct: traditional SEO taught you to write the heading as "conversational query optimization" because that's the highest-volume *term*. But AI search matches on *semantic similarity*, and an H2 written as a question — "How do you optimize for conversational queries?" — sits closer to the user's real input both literally and in vector space. So it's easier to retrieve and to pull out as the "topic sentence" that answers that section.
 
@@ -63,7 +64,14 @@ For a 10-H2 article, you can usually convert 5–7 of them naturally into questi
 
 ## Will this hurt traditional rankings?
 
-No, and it's usually complementary. A question-style H2 still contains the core keyword ("How do I do internal linking the right way?" still has "internal linking"), so Google still understands the topic; meanwhile you pick up long-tail questions and featured-snippet triggers. The one thing to watch: **don't let a heading get bloated or contrived just to force it into a question.** A fake question nobody would actually type is worse than the original keyword heading.
+No, and it's usually complementary. A question-style H2 still contains the core keyword ("How do I do internal linking the right way?" still has "internal linking"), so Google still understands the topic; meanwhile you pick up long-tail questions and a format closer to what featured snippets tend to show (Google's systems decide this on their own; its [documentation](https://developers.google.com/search/docs/appearance/featured-snippets) says you can't mark a page as a featured snippet). The one thing to watch: **don't let a heading get bloated or contrived just to force it into a question.** A fake question nobody would actually type is worse than the original keyword heading.
+
+## Sources
+
+- [Understanding searches better than ever before](https://blog.google/products/search/search-language-understanding-bert/) (Google, 2019)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central: AI Overviews and AI Mode draw on core Search ranking and quality systems and use query fan-out; no special files or formats are needed)
+- [Featured snippets and your website](https://developers.google.com/search/docs/appearance/featured-snippets) (Google Search Central)
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) (Aggarwal et al., arXiv / KDD 2024)
 
 ## FAQ
 

@@ -362,3 +362,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/competitor-backlink-analysis/
   - 简中 https://geoseotoday.com/zh-hans/blog/competitor-backlink-analysis/
   - EN https://geoseotoday.com/en/blog/competitor-backlink-analysis/
+
+## 2026-12-24 — Enhancement batch
+- 對話式查詢優化：從關鍵字到整句提問的內容改法 — 4 sources; softened BERT query-length claim and featured-snippet trigger claim
+  - 繁中 https://geoseotoday.com/zh-hant/blog/conversational-query-optimization/
+  - 简中 https://geoseotoday.com/zh-hans/blog/conversational-query-optimization/
+  - EN https://geoseotoday.com/en/blog/conversational-query-optimization/
+- 數位 PR／新聞稿如何帶來自然連結 — 2 sources; replaced "Google ignores press-release links" with the spam-policy wording
+  - 繁中 https://geoseotoday.com/zh-hant/blog/digital-pr-links/
+  - 简中 https://geoseotoday.com/zh-hans/blog/digital-pr-links/
+  - EN https://geoseotoday.com/en/blog/digital-pr-links/
+- 買外鏈全用同一關鍵字為什麼是災難 — 3 sources; removed unsupported "Google ignores third-party spam links by default"
+  - 繁中 https://geoseotoday.com/zh-hant/blog/exact-match-anchor-risk/
+  - 简中 https://geoseotoday.com/zh-hans/blog/exact-match-anchor-risk/
+  - EN https://geoseotoday.com/en/blog/exact-match-anchor-risk/
+- GEO 競品分析：拆解對手為何被 AI 引用而你沒有 — 2 sources; fixed "AI citations never reach Search Console" (Generative AI report exists)
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-competitor-analysis/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-competitor-analysis/
+  - EN https://geoseotoday.com/en/blog/geo-competitor-analysis/
+- 在地商家的 GEO：讓 AI 在附近推薦時提到你 — 3 sources; openingHours corrected to openingHoursSpecification, softened unsourced ChatGPT/Perplexity sourcing claim
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-for-local-business/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-for-local-business/
+  - EN https://geoseotoday.com/en/blog/geo-for-local-business/

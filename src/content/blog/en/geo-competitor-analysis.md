@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-08-08
-date_updated: 2026-08-08
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hant: geo-competitor-analysis
   zh-hans: geo-competitor-analysis
@@ -19,7 +20,7 @@ translations:
 
 Because Ahrefs, Semrush, and their kin measure the "blue link" world: whose page is on the first page, who has more backlinks. But AI answers don't follow the rankings. In practice, a page ranking #6 getting cited by Perplexity while the #1 page goes unmentioned is completely ordinary — because AI picks the passage that's easiest to extract and most trustworthy, not the page Google puts on top.
 
-So GEO competitor analysis needs a different data source: **not rankings, citations**. You have to prompt AI yourself and record who it cites. No off-the-shelf dashboard fully does this for you (AI citations never reach Search Console) — but precisely because it's tedious, most of your competitors haven't done it. Whoever moves first gets an information edge.
+So GEO competitor analysis needs a different data source: **not rankings, citations**. You have to prompt AI yourself and record who it cites. No off-the-shelf dashboard fully does this for you (Search Console now has a [Generative AI performance report](https://developers.google.com/search/docs/appearance/ai-features), but it shows your own site's exposure in AI features, not who your competitors are cited alongside) — but precisely because it's tedious, most of your competitors haven't done it. Whoever moves first gets an information edge.
 
 ## Step 1: build a prompt bank that actually triggers citations
 
@@ -54,7 +55,7 @@ When "Rival A" shows up five times across three questions and you show up once, 
 
 Once you've locked onto the repeatedly-cited rival, dissect each page to see "why it got picked." Look at exactly three dimensions:
 
-**Dimension 1: structure (extractability).** Open the rival's cited page. Is the first paragraph under each H2 a self-contained 40–60-word answer block? Are there comparison tables, numbered steps, definition sentences? AI prefers structures it can copy-paste verbatim — if the rival leads every subhead with one clean conclusion while your body is a long argument you have to stitch across paragraphs, that's the gap. (For how to write self-contained answer blocks, see [How to Structure GEO Content](/en/blog/geo-content-structure/).)
+**Dimension 1: structure (extractability).** Open the rival's cited page. Is the first paragraph under each H2 a self-contained 40–60-word answer block? Are there comparison tables, numbered steps, definition sentences? AI prefers structures it can copy-paste verbatim (the GEO research paper tested content changes such as citing sources, adding statistics and adding quotations, and reports visibility gains of up to about 40% that vary by domain; see [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)) — if the rival leads every subhead with one clean conclusion while your body is a long argument you have to stitch across paragraphs, that's the gap. (For how to write self-contained answer blocks, see [How to Structure GEO Content](/en/blog/geo-content-structure/).)
 
 **Dimension 2: data (fact density).** Count the concrete numbers, dates, and verifiable claims on the rival's page. AI cites facts, not slogans. "Response time dropped from 24 hours to 4" gets cited; "dramatically improved efficiency" does not. If the rival's page is wall-to-wall numbered conclusions and yours is adjectives, what you're missing is research, not prose.
 
@@ -73,6 +74,11 @@ Once you've finished dissecting, turn every gap into one executable, checkable t
 - [ ] Rival's update date is within three months → schedule a substantive revision (update the data, not just the date)
 
 Check them off one by one and your page moves from "AI skips it" to "AI can pick it." The list is reusable, too — rerun the prompt bank each quarter and the gap list refreshes itself.
+
+## Sources
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) (Aggarwal et al., arXiv / KDD 2024)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central: source links in AI Overviews and AI Mode, query fan-out, and the Search Console Generative AI report)
 
 ## FAQ
 

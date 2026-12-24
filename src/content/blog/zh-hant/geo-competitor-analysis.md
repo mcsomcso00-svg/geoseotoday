@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-08-08
-date_updated: 2026-08-08
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hans: geo-competitor-analysis
   en: geo-competitor-analysis
@@ -19,7 +20,7 @@ translations:
 
 因為 Ahrefs、Semrush 這類工具衡量的是「藍色連結」世界：誰的頁面在第一頁、誰的外鏈多。但 AI 答案不照排名走。實測裡，一個排名第 6 的頁面被 Perplexity 引用、而排名第 1 的頁面完全沒被提到，是很常見的事——因為 AI 挑的是「最好摘取、最可信」的那一段，不是 Google 排最前面的那一頁。
 
-所以 GEO 競品分析要換一套資料源：**不是排名，是引用**。你要親自對 AI 提問、記錄它引用了誰。這件事沒有現成儀表板能完全代勞（AI 引用不進 Search Console），但也正因為麻煩，多數對手根本沒做——先做的人就有資訊優勢。
+所以 GEO 競品分析要換一套資料源：**不是排名，是引用**。你要親自對 AI 提問、記錄它引用了誰。這件事沒有現成儀表板能完全代勞（Search Console 雖已提供 [Generative AI 成效報表](https://developers.google.com/search/docs/appearance/ai-features)，但它呈現的是你自己的網站在 AI 功能中的曝光，看不到對手被引用的情況），但也正因為麻煩，多數對手根本沒做——先做的人就有資訊優勢。
 
 ## 第一步：建一組能觸發引用的題庫
 
@@ -54,7 +55,7 @@ translations:
 
 鎖定被反覆引用的對手後，逐頁拆解它「為什麼被選中」。就看三個維度：
 
-**維度一：結構（可摘取性）。** 打開對手被引用的那一頁，看它的 H2 底下第一段是不是 40–60 字的自足答案塊？有沒有比較表、編號步驟、定義句？AI 偏好可直接複製貼上的結構——如果對手每個小標下都先給一句乾淨結論，而你的正文是需要跨段拼湊的長論述，差距就在這裡。（自足答案塊的寫法見〈[GEO 內容結構怎麼寫](/zh-hant/blog/geo-content-structure/)〉。）
+**維度一：結構（可摘取性）。** 打開對手被引用的那一頁，看它的 H2 底下第一段是不是 40–60 字的自足答案塊？有沒有比較表、編號步驟、定義句？AI 偏好可直接複製貼上的結構（GEO 研究論文測試了引用來源、加入統計數據、加入引述等內容調整，並報告最高約 40% 的可見度提升，效果依領域而異，見〈[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)〉）——如果對手每個小標下都先給一句乾淨結論，而你的正文是需要跨段拼湊的長論述，差距就在這裡。（自足答案塊的寫法見〈[GEO 內容結構怎麼寫](/zh-hant/blog/geo-content-structure/)〉。）
 
 **維度二：數據（事實密度）。** 數一數對手那頁有幾個具體數字、日期、可查證的宣稱。AI 引用的是事實不是口號。「回覆時間從 24 小時降到 4 小時」會被引用，「大幅提升效率」不會。如果對手滿頁都是帶數字的硬結論，而你的是形容詞，你缺的是研究不是文筆。
 
@@ -73,6 +74,11 @@ translations:
 - [ ] 對手更新日期近三個月 → 我方安排實質改版（更新數據，非只改日期）
 
 逐項打勾追上，你的頁面就從「AI 略過」變成「AI 可選」。這份清單也是可複用的——每季重跑一次題庫，差距清單就自動刷新。
+
+## 參考資料
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal 等，arXiv／KDD 2024）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central：AI 摘要與 AI 模式的來源連結、query fan-out 與 Search Console 的 Generative AI 報表）
 
 ## 常見問題（FAQ）
 

@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 关键字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-19
-date_updated: 2026-07-19
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hant: exact-match-anchor-risk
   en: exact-match-anchor-risk
@@ -17,7 +18,7 @@ translations:
 
 ## 这个灾难的原理：整齐就是罪证
 
-回顾历史就懂了。2012 年 Google 推出 Penguin 算法，大规模打击链接操纵，当年最主流的中招模式正是「精确匹配锚文本灌爆」；2016 年 Penguin 4.0 之后这套侦测直接并入核心算法、实时运作。十多年过去，这仍然是最容易被机器识别的操纵模式，因为它在统计上太显眼：
+回顾历史就懂了。2012 年 Google 推出 Penguin 算法，大规模打击链接操纵，当年最主流的中招模式正是「精确匹配锚文本灌爆」；2016 年 Penguin 改版后[并入核心算法、实时更新](https://developers.google.com/search/blog/2016/09/penguin-is-now-part-of-our-core)，并改为依特定垃圾信号降低排名。Google 的[垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)也明列「为排名而买卖链接」与「在他站发布的文章、客座文章或新闻稿中使用优化锚文本」属于链接垃圾，违规由自动系统侦测，必要时加上人工审查。十多年过去，这仍然是最容易被机器识别的操纵模式，因为它在统计上太显眼：
 
 - 自然的 backlink profile 里，**品牌名＋裸网址通常是最大宗**，精确关键字锚是最稀有的一类。
 - 你买的外链如果 100 条里有 90 条锚文本一模一样，这个分布在任何正常网站上都不会出现。
@@ -57,6 +58,12 @@ translations:
 - **来源要真的有人读**：有真实流量、有真实内容的网站，而不是专门卖链的农场。
 - **速度像自然成长**：一个新站第一个月冒出 200 条外链，本身就是异常信号。
 
+## 参考资料
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central，链接垃圾章节）
+- [Penguin is now part of our core algorithm](https://developers.google.com/search/blog/2016/09/penguin-is-now-part-of-our-core)（Google Search Central Blog，2016）
+- [Manual Actions report](https://support.google.com/webmasters/answer/9044175)（Google Search Console 帮助）
+
 ## 常见问题（FAQ）
 
 **Q1：精确匹配锚是不是一条都不能有？**
@@ -66,10 +73,10 @@ translations:
 不保证，也未必要全撤。先确认下跌与这批链接的时间关系，再优先处理最畸形的部分（同锚、同时段、同来源类型）。算法性的贬值通常是链接被「无效化」，撤掉后靠正常信号重新累积，需要时间。
 
 **Q3：对手能不能用这招害我（负面 SEO）？**
-理论上可以灌你精确锚垃圾链，但 Google 这些年对第三方垃圾链接的预设处理是忽略。真正该担心的永远是你「自己付钱请人做」的那批，因为量大、集中、可持续。
+理论上可以灌你精确锚垃圾链，但 Google 的垃圾政策针对的是「为操纵排名而建立的链接」，我们也没有公开资料证明第三方灌链必然会伤到你。真正该担心的永远是你「自己付钱请人做」的那批，因为量大、集中、可持续。
 
 **Q4：买外链被抓到会收到通知吗？**
-只有人工处置（Manual Action）会在 Google Search Console 通知你；算法性的贬值不会有任何通知，排名就是安静地不动或下滑，这也是它可怕的地方。
+只有人工处置（[Manual Action](https://support.google.com/webmasters/answer/9044175)，含「指向你网站的不自然链接」类型）会在 Google Search Console 通知你；算法性的贬值不会有任何通知，排名就是安静地不动或下滑，这也是它可怕的地方。
 
 ---
 

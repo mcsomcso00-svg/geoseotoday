@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 关键字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-20
-date_updated: 2026-07-20
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hant: digital-pr-links
   en: digital-pr-links
@@ -24,9 +25,9 @@ translations:
 | 逻辑 | 付费让稿件出现在 N 个网站 | 让记者主动想写你 |
 | 链接性质 | 转载页、常带 nofollow／sponsored | 编辑自主给的正文链接 |
 | 内容 | 公司想说的话 | 记者的读者想看的事 |
-| SEO 价值 | 趋近于零（Google 明确表示会忽略） | 高，且伴随品牌搜索增长 |
+| SEO 价值 | 趋近于零（带优化锚文本的转载链接被 Google 列为链接垃圾） | 高，且伴随品牌搜索增长 |
 
-Google 对新闻稿链接的立场很早就讲明白了：发布服务里的链接应该加 nofollow，大量发稿换链属于链接方案。所以发稿平台可以用——当作触达媒体的通知渠道——但不要把「发布成功 50 站」当成外链成果。
+Google 对新闻稿链接的立场很明确：[垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)把「在其他网站发布的文章、客座文章或新闻稿中带有优化锚文本的链接」列为链接垃圾；付费或交换取得的链接则应按[官方说明](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)加上 rel="sponsored" 或 nofollow。所以发稿平台可以用——当作触达媒体的通知渠道——但不要把「发布成功 50 站」当成外链成果。
 
 ## 记者要什么？四种可操作的题材
 
@@ -48,6 +49,11 @@ Google 对新闻稿链接的立场很早就讲明白了：发布服务里的链�
 ## 合理的期待值
 
 数字 PR 是命中率的游戏：提案 50 封，能换 3–5 篇报道就是不错的战绩，而一篇主流媒体报道常会被其他网站二次引用，带来后续的长尾链接。它的成本结构是「前期重、复利长」——跟买链的「即时到货、随时归零」正好相反。预算有限的小网站，可以从 newsjacking 和本地媒体开始练手，不必一开始就挑战全国性媒体。
+
+## 参考资料
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central，链接垃圾章节）
+- [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)（Google Search Central，nofollow／sponsored／ugc）
 
 ## 常见问题（FAQ）
 

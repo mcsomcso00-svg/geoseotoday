@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page SEO
 author: GeoSeoToday
 date_published: 2026-07-20
-date_updated: 2026-07-20
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hant: digital-pr-links
   zh-hans: digital-pr-links
@@ -24,9 +25,9 @@ Plenty of people conflate the two, then spend a wire-service budget while expect
 | Logic | Pay to place the release on N sites | Make a reporter *want* to write about you |
 | Link type | Syndicated pages, often nofollow/sponsored | Editorial in-body links given by choice |
 | Content | What the company wants to say | What the reporter's readers want to read |
-| SEO value | Close to zero (Google says it ignores them) | High, and comes with brand-search growth |
+| SEO value | Close to zero (Google lists optimized-anchor links in distributed releases as link spam) | High, and comes with brand-search growth |
 
-Google stated its position on press-release links a long time ago: links inside distribution services should carry nofollow, and mass-blasting releases to build links counts as a link scheme. So a wire service is fine to use — as a notification channel for reaching media — but don't treat "published on 50 sites" as a backlink result.
+Google's position on press-release links is clear: its [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) list "links with optimized anchor text in articles, guest posts, or press releases distributed on other sites" as link spam, and paid or exchanged links should be qualified with rel="sponsored" or nofollow as [described in its documentation](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links). So a wire service is fine to use — as a notification channel for reaching media — but don't treat "published on 50 sites" as a backlink result.
 
 ## What do journalists want? Four actionable story angles
 
@@ -48,6 +49,11 @@ Digital PR succeeds or fails on the material, not the list. What reporters lack 
 ## Setting realistic expectations
 
 Digital PR is a batting-average game: 50 pitches that turn into 3–5 pieces of coverage is a solid result, and one piece in a mainstream outlet often gets re-cited by other sites, bringing a long tail of follow-on links. Its cost structure is "front-loaded, long-compounding" — the exact opposite of buying links, which is "instant delivery, can zero out at any time." A small site on a tight budget can start with newsjacking and local outlets to build the muscle, without taking on national media from day one.
+
+## Sources
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies) (Google Search Central, link spam section)
+- [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) (Google Search Central, nofollow/sponsored/ugc)
 
 ## Frequently asked questions (FAQ)
 

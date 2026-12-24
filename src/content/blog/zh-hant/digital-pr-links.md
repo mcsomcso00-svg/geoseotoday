@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 關鍵字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-20
-date_updated: 2026-07-20
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hans: digital-pr-links
   en: digital-pr-links
@@ -24,9 +25,9 @@ translations:
 | 邏輯 | 付費讓稿件出現在 N 個網站 | 讓記者主動想寫你 |
 | 連結性質 | 轉載頁、常帶 nofollow／sponsored | 編輯自主給的正文連結 |
 | 內容 | 公司想說的話 | 記者的讀者想看的事 |
-| SEO 價值 | 趨近於零（Google 明確表示會忽略） | 高，且伴隨品牌搜尋成長 |
+| SEO 價值 | 趨近於零（帶優化錨文本的轉載連結被 Google 列為連結垃圾） | 高，且伴隨品牌搜尋成長 |
 
-Google 對新聞稿連結的立場很早就講明白了：發布服務裡的連結應該加 nofollow，大量發稿換鏈屬於連結計畫。所以發稿平台可以用——當作觸及媒體的通知管道——但不要把「發布成功 50 站」當成外鏈成果。
+Google 對新聞稿連結的立場很明確：[垃圾內容政策](https://developers.google.com/search/docs/essentials/spam-policies)把「在其他網站發布的文章、客座文章或新聞稿中帶有優化錨文本的連結」列為連結垃圾；付費或交換取得的連結則應依[官方說明](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)加上 rel="sponsored" 或 nofollow。所以發稿平台可以用——當作觸及媒體的通知管道——但不要把「發布成功 50 站」當成外鏈成果。
 
 ## 記者要什麼？四種可操作的題材
 
@@ -48,6 +49,11 @@ Google 對新聞稿連結的立場很早就講明白了：發布服務裡的連�
 ## 合理的期待值
 
 數位 PR 是打擊率的遊戲：提案 50 封，能換 3–5 篇報導就是不錯的戰績，而一篇主流媒體報導常會被其他網站二次引用，帶來後續的長尾連結。它的成本結構是「前期重、複利長」——跟買鏈的「即時到貨、隨時歸零」正好相反。預算有限的小網站，可以從 newsjacking 和在地媒體開始練手，不必一開始就挑戰全國性媒體。
+
+## 參考資料
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central，連結垃圾章節）
+- [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)（Google Search Central，nofollow／sponsored／ugc）
 
 ## 常見問題（FAQ）
 

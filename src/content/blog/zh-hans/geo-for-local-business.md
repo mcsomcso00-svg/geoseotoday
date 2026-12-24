@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-07-31
-date_updated: 2026-07-31
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hant: geo-for-local-business
   en: geo-for-local-business
@@ -19,7 +20,7 @@ translations:
 
 一般 GEO 是内容之争：谁的文章结构清晰、数据可引用，谁就进得了 AI 的引用池。本地商家不是。用户问的是「附近」，AI 要先解出两件事——你是谁（实体消歧）、你在哪（地理关联）——才轮得到内容。这两件事的答案不在你的文章里，而在你散落全网的商家数据。
 
-ChatGPT、Perplexity、Google AI Overview 回答本地问题时，背后大量依赖地图与商家数据层：Google 的答案直接接 Business Profile 与地图评论；ChatGPT 与 Perplexity 则同时抓取公开网页、地图类数据与评论聚合站。共通点是——**它们信任「多个独立来源互相印证」的实体，胜过单一网站的自我宣称**。这就是为什么本地 GEO 的功夫，八成在网站之外。
+Google 官方说明本地排名主要看[三个因素：相关性、距离与知名度](https://support.google.com/business/answer/7091)——商家档案资料越完整越容易被匹配到相关搜索，知名度则参考评论数量与指向该商家的网站链接等。ChatGPT、Perplexity 等 AI 引擎的本地取材来源并未完整公开，但实务上可以合理推测，它们会参考公开网页与评论类网站；以「多个独立来源互相印证」的实体为优先，是我们的经验判断，而非官方保证。这也是为什么本地 GEO 的功夫，大半在网站之外。
 
 ## 三个 AI 本地取材来源，各要做什么
 
@@ -42,7 +43,7 @@ NAP 指 Name、Address、Phone。AI（与 Google）靠它把散落全网的提�
 
 1. **电话格式乱**：官网写 `010-1234-5678`、微信/社媒写 `(010) 1234 5678`、商家档案又是另一版。AI 做字符串比对，格式差异就可能被当成不同实体。全网统一一种写法。
 2. **地址写法不一**：「3 楼」vs「3F」、有无楼层、路名全简称。挑一种官方写法，全平台照抄。
-3. **店名夹营销词**：商家档案叫「XX 牙医（无痛种植专家・周日看诊）」，官网却只叫「XX 牙医」。店名就是纯店名，关键词塞在店名里违反 Google 规范，也让 AI 抓不准实体。
+3. **店名夹营销词**：商家档案叫「XX 牙医（无痛种植专家・周日看诊）」，官网却只叫「XX 牙医」。店名就是纯店名，依 [Google 商家档案指南](https://support.google.com/business/answer/3038177)，店名须与实体招牌、官网一致，营销标语、营业时间、服务描述都不得放进店名，也让 AI 抓不准实体。
 
 自我检查：把你的店名、地址、电话，在官网页脚、Google 商家档案、社媒、行业目录（如本地黄页、外卖平台）逐一比对，任何一个字不同就是一个要修的洞。
 
@@ -52,7 +53,7 @@ NAP 指 Name、Address、Phone。AI（与 Google）靠它把散落全网的提�
 
 1. **认领并填满 Google 商家档案**：类别选最精准的主类别（「意式冰淇淋店」胜过「餐厅」），补齐营业时间、服务项目、10 张以上实景照。
 2. **全网 NAP 对齐**：用上一节的三项标准，把官网、社媒、目录的店名／地址／电话改成同一版。
-3. **网站补 LocalBusiness schema**：在首页或分店页加入 `LocalBusiness`（或更精准的子类型如 `Dentist`、`CafeOrCoffeeShop`）结构化数据，字段含 name、address、telephone、openingHours、geo 坐标。做法见 [GEO 的 Schema 结构化数据](/zh-hans/blog/schema-for-geo/)。
+3. **网站补 LocalBusiness schema**：在首页或分店页加入 `LocalBusiness`（或更精准的子类型如 `Dentist`、`CafeOrCoffeeShop`）结构化数据，字段含 name、address（Google 列为必填）与建议填写的 telephone、openingHoursSpecification、geo 坐标，并尽量使用最精准的子类型（见 [Google 的 LocalBusiness 结构化数据说明](https://developers.google.com/search/docs/appearance/structured-data/local-business)）。做法见 [GEO 的 Schema 结构化数据](/zh-hans/blog/schema-for-geo/)。
 4. **启动评论引擎**：结账或服务后主动邀评，设定一周内回复所有评论（尤其差评），目标是「有近期、有数量、有回应」。
 5. **每分店一页**：多分店不要挤在同一页。每个网点一个独立网址、各自的 NAP 与 schema，AI 才能分别关联到正确地点。
 6. **最后才写本地内容**：地基稳了，再写「本地场景」问答（见下节），把品牌实体信号补强。品牌一致性的整体逻辑见 [品牌搜索与权威](/zh-hans/blog/brand-search-authority/)。
@@ -67,10 +68,16 @@ NAP 指 Name、Address、Phone。AI（与 Google）靠它把散落全网的提�
 
 每篇都用答案优先开头、放具体信息，并自然链接回对应的分店页——形成「内容 → 分店实体」的路径。切记量不是重点：三篇扎实、链接到位的本地文，胜过三十篇空泛通稿。
 
+## 参考资料
+
+- [How to improve your local ranking on Google](https://support.google.com/business/answer/7091)（Google 商家档案帮助：相关性、距离、知名度）
+- [Guidelines for representing your business on Google](https://support.google.com/business/answer/3038177)（Google 商家档案帮助：店名与服务范围商家规范）
+- [Local business structured data](https://developers.google.com/search/docs/appearance/structured-data/local-business)（Google Search Central）
+
 ## 常见问题（FAQ）
 
 **Q1：我没有实体店面，是上门服务，也能做本地 GEO 吗？**
-可以。Google 商家档案支持「服务范围商家」（Service-area business），隐藏街道地址、改设服务区域。NAP 一致与评论经营的原则完全相同，只是地址字段改用服务范围。
+可以。Google 商家档案支持「服务范围商家」（Service-area business）：若你的地址不接待客人，[官方指南](https://support.google.com/business/answer/3038177)要求隐藏地址、改设服务区域。NAP 一致与评论经营的原则完全相同，只是地址字段改用服务范围。
 
 **Q2：多分店连锁，要每家各开一个商家档案吗？**
 要。每个实体网点各一个商家档案、官网各一个分店页、各自的 NAP 与 LocalBusiness schema。共用一页会让 AI 无法把评论与提及关联到正确地点，反而稀释每家店的信号。

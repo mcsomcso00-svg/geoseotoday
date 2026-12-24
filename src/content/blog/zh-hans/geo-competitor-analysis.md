@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-08-08
-date_updated: 2026-08-08
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hant: geo-competitor-analysis
   en: geo-competitor-analysis
@@ -19,7 +20,7 @@ translations:
 
 因为 Ahrefs、Semrush 这类工具衡量的是「蓝色链接」世界：谁的页面在第一页、谁的外链多。但 AI 答案不照排名走。实测里，一个排名第 6 的页面被 Perplexity 引用、而排名第 1 的页面完全没被提到，是很常见的事——因为 AI 挑的是「最好摘取、最可信」的那一段，不是 Google 排最前面的那一页。
 
-所以 GEO 竞品分析要换一套数据源：**不是排名，是引用**。你要亲自对 AI 提问、记录它引用了谁。这件事没有现成仪表盘能完全代劳（AI 引用不进 Search Console），但也正因为麻烦，多数对手根本没做——先做的人就有信息优势。
+所以 GEO 竞品分析要换一套数据源：**不是排名，是引用**。你要亲自对 AI 提问、记录它引用了谁。这件事没有现成仪表盘能完全代劳（Search Console 虽已提供 [Generative AI 效果报告](https://developers.google.com/search/docs/appearance/ai-features)，但它呈现的是你自己的网站在 AI 功能中的曝光，看不到对手被引用的情况），但也正因为麻烦，多数对手根本没做——先做的人就有信息优势。
 
 ## 第一步：建一组能触发引用的题库
 
@@ -54,7 +55,7 @@ translations:
 
 锁定被反复引用的对手后，逐页拆解它「为什么被选中」。就看三个维度：
 
-**维度一：结构（可摘取性）。** 打开对手被引用的那一页，看它的 H2 底下第一段是不是 40–60 字的自足答案块？有没有对比表、编号步骤、定义句？AI 偏好可直接复制粘贴的结构——如果对手每个小标下都先给一句干净结论，而你的正文是需要跨段拼凑的长论述，差距就在这里。（自足答案块的写法见〈[GEO 内容结构怎么写](/zh-hans/blog/geo-content-structure/)〉。）
+**维度一：结构（可摘取性）。** 打开对手被引用的那一页，看它的 H2 底下第一段是不是 40–60 字的自足答案块？有没有对比表、编号步骤、定义句？AI 偏好可直接复制粘贴的结构（GEO 研究论文测试了引用来源、加入统计数据、加入引述等内容调整，并报告最高约 40% 的可见度提升，效果因领域而异，见〈[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)〉）——如果对手每个小标下都先给一句干净结论，而你的正文是需要跨段拼凑的长论述，差距就在这里。（自足答案块的写法见〈[GEO 内容结构怎么写](/zh-hans/blog/geo-content-structure/)〉。）
 
 **维度二：数据（事实密度）。** 数一数对手那页有几个具体数字、日期、可查证的陈述。AI 引用的是事实不是口号。「响应时间从 24 小时降到 4 小时」会被引用，「大幅提升效率」不会。如果对手满页都是带数字的硬结论，而你的是形容词，你缺的是研究不是文笔。
 
@@ -73,6 +74,11 @@ translations:
 - [ ] 对手更新日期近三个月 → 我方安排实质改版（更新数据，非只改日期）
 
 逐项打钩追上，你的页面就从「AI 略过」变成「AI 可选」。这份清单也是可复用的——每季度重跑一次题库，差距清单就自动刷新。
+
+## 参考资料
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal 等，arXiv／KDD 2024）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central：AI 摘要与 AI 模式的来源链接、query fan-out 与 Search Console 的 Generative AI 报告）
 
 ## 常见问题（FAQ）
 

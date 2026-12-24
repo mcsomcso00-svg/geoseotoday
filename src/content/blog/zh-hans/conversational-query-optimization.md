@@ -6,7 +6,8 @@ intent: informational
 cluster: AIO / AI 搜索优化（群集 6）
 author: GeoSeoToday
 date_published: 2026-08-06
-date_updated: 2026-08-06
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hant: conversational-query-optimization
   en: conversational-query-optimization
@@ -17,7 +18,7 @@ translations:
 
 ## 为什么查询从短语变成整句？
 
-Google 官方在 2019 年 BERT 更新时就公布：当时每天的搜索有 15% 是史上从未出现过的新 query，且平均长度逐年变长。语音助手与 AI 聊天把这个趋势推到极致——对着 ChatGPT 打字时，多数人直接把脑中的问题整句敲出来，而不是先在心里压缩成关键词。
+Google 官方在 [2019 年公布 BERT 更新](https://blog.google/products/search/search-language-understanding-bert/)时指出：每天的搜索中有 15% 是从未见过的新 query，且 BERT 特别有助于理解较长、较口语化的查询。语音助手与 AI 聊天把这个趋势推到极致——对着 ChatGPT 打字时，多数人直接把脑中的问题整句敲出来，而不是先在心里压缩成关键词。
 
 这对内容的意义很直接：传统 SEO 教你把标题写成「对话式查询优化」，因为那是搜索量最高的「词」；但 AI 搜索比对的是「语义相似度」，一个写成问句的 H2「如何优化对话式查询？」在字面与向量上都更贴近用户的真实输入，于是更容易被检索、被当成该段落的「主题句」抽出来回答。
 
@@ -63,7 +64,14 @@ Google 官方在 2019 年 BERT 更新时就公布：当时每天的搜索有 15%
 
 ## 这样做会不会伤传统排名？
 
-不会，而且通常互补。问句式 H2 依然包含核心关键词（「内部链接要怎么做才对？」里就有「内部链接」），Google 一样能理解主题；同时你多命中了长尾问句与精选摘要的触发条件。唯一要留意的是**标题别为了凑问句而变得冗长或做作**——一个没人会真的敲出来的假问句，比原本的关键词标题更糟。
+不会，而且通常互补。问句式 H2 依然包含核心关键词（「内部链接要怎么做才对？」里就有「内部链接」），Google 一样能理解主题；同时你多命中了长尾问句，也更贴近可能出现在精选摘要的写法（是否入选由 Google 系统自行判断，[官方说明](https://developers.google.com/search/docs/appearance/featured-snippets)指出无法指定页面成为精选摘要）。唯一要留意的是**标题别为了凑问句而变得冗长或做作**——一个没人会真的敲出来的假问句，比原本的关键词标题更糟。
+
+## 参考资料
+
+- [Understanding searches better than ever before](https://blog.google/products/search/search-language-understanding-bert/)（Google，2019）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central：AI 摘要与 AI 模式依核心搜索排名与质量系统选取内容，并以 query fan-out 生成相关查询；不需为此另建特殊文件或格式）
+- [Featured snippets and your website](https://developers.google.com/search/docs/appearance/featured-snippets)（Google Search Central）
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal 等，arXiv／KDD 2024）
 
 ## 常见问题（FAQ）
 

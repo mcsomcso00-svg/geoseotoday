@@ -6,7 +6,8 @@ intent: informational
 cluster: Off-page & 關鍵字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-19
-date_updated: 2026-07-19
+date_updated: 2026-12-24
+enhanced: true
 translations:
   zh-hans: exact-match-anchor-risk
   en: exact-match-anchor-risk
@@ -17,7 +18,7 @@ translations:
 
 ## 這個災難的原理：整齊就是罪證
 
-回顧歷史就懂了。2012 年 Google 推出 Penguin 演算法，大規模打擊連結操縱，當年最主流的中招模式正是「精確匹配錨文本灌爆」；2016 年 Penguin 4.0 之後這套偵測直接併入核心演算法、即時運作。十多年過去，這仍然是最容易被機器識別的操縱模式，因為它在統計上太顯眼：
+回顧歷史就懂了。2012 年 Google 推出 Penguin 演算法，大規模打擊連結操縱，當年最主流的中招模式正是「精確匹配錨文本灌爆」；2016 年 Penguin 改版後[併入核心演算法、即時更新](https://developers.google.com/search/blog/2016/09/penguin-is-now-part-of-our-core)，並改為依特定垃圾訊號降低排名。Google 的[垃圾內容政策](https://developers.google.com/search/docs/essentials/spam-policies)也明列「為排名而買賣連結」與「在他站發布的文章、客座文章或新聞稿中使用優化錨文本」屬於連結垃圾，違規由自動系統偵測，必要時加上人工審查。十多年過去，這仍然是最容易被機器識別的操縱模式，因為它在統計上太顯眼：
 
 - 自然的 backlink profile 裡，**品牌名＋裸網址通常是最大宗**，精確關鍵字錨是最稀有的一類。
 - 你買的外鏈如果 100 條裡有 90 條錨文本一模一樣，這個分布在任何正常網站上都不會出現。
@@ -57,6 +58,12 @@ translations:
 - **來源要真的有人讀**：有真實流量、有真實內容的網站，而不是專門賣鏈的農場。
 - **速度像自然成長**：一個新站第一個月冒出 200 條外鏈，本身就是異常訊號。
 
+## 參考資料
+
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central，連結垃圾章節）
+- [Penguin is now part of our core algorithm](https://developers.google.com/search/blog/2016/09/penguin-is-now-part-of-our-core)（Google Search Central Blog，2016）
+- [Manual Actions report](https://support.google.com/webmasters/answer/9044175)（Google Search Console 說明）
+
 ## 常見問題（FAQ）
 
 **Q1：精確匹配錨是不是一條都不能有？**
@@ -66,10 +73,10 @@ translations:
 不保證，也未必要全撤。先確認下跌與這批連結的時間關係，再優先處理最畸形的部分（同錨、同時段、同來源類型）。演算法性的貶值通常是連結被「無效化」，撤掉後靠正常訊號重新累積，需要時間。
 
 **Q3：對手能不能用這招害我（負面 SEO）？**
-理論上可以灌你精確錨垃圾鏈，但 Google 這些年對第三方垃圾連結的預設處理是忽略。真正該擔心的永遠是你「自己付錢請人做」的那批，因為量大、集中、可持續。
+理論上可以灌你精確錨垃圾鏈，但 Google 的垃圾政策針對的是「為操縱排名而建立的連結」，我們也沒有公開資料證明第三方灌鏈必然會傷到你。真正該擔心的永遠是你「自己付錢請人做」的那批，因為量大、集中、可持續。
 
 **Q4：買外鏈被抓到會收到通知嗎？**
-只有人工處置（Manual Action）會在 Google Search Console 通知你；演算法性的貶值不會有任何通知，排名就是安靜地不動或下滑，這也是它可怕的地方。
+只有人工處置（[Manual Action](https://support.google.com/webmasters/answer/9044175)，含「指向你網站的不自然連結」類型）會在 Google Search Console 通知你；演算法性的貶值不會有任何通知，排名就是安靜地不動或下滑，這也是它可怕的地方。
 
 ---
 
