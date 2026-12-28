@@ -6,7 +6,8 @@ intent: commercial
 cluster: 多語言 / 國際 SEO（群集 5）
 author: GeoSeoToday
 date_published: 2026-07-26
-date_updated: 2026-07-26
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hans: hreflang-generator-guide
   en: hreflang-generator-guide
@@ -20,8 +21,8 @@ translations:
 hreflang 的規則不難懂，但手寫極易出錯，而且錯了不會報錯——只會默默失效：
 
 1. **缺回連**：三語網站的一組標註要在 3 個頁面各出現 4 行、共 12 行完全一致的程式碼。手動維護時改了一頁忘了另外兩頁，整組作廢。
-2. **漏自我參照**：直覺上「自己不用標自己」，但 hreflang 規範要求每頁必須把自己列進清單，漏了就失效。
-3. **語言代碼寫錯**：`zh-tw` 與 `zh-Hant` 的選擇、`en-UK`（錯）與 `en-GB`（對）的差異，每次手寫都是一次犯錯機會。
+2. **漏自我參照**：直覺上「自己不用標自己」，但 [Google 文件](https://developers.google.com/search/docs/specialty/international/localized-versions)明確要求「每個語言版本都必須列出自己與所有其他語言版本」，漏了就是不合規格的標註。
+3. **語言代碼寫錯**：`zh-tw` 與 `zh-Hant` 的選擇、`en-UK`（錯）與 `en-GB`（對，Google 文件亦指出使用 `UK` 不會產生效果）的差異，每次手寫都是一次犯錯機會。
 
 這些錯誤正是繁簡自我蠶食的頭號原因。產生器的價值不是省打字時間，而是**把規則寫進工具，讓錯誤沒有發生的機會**。
 
@@ -72,6 +73,11 @@ hreflang 的規則不難懂，但手寫極易出錯，而且錯了不會報錯�
 - **canonical 打架**：各語言版本的 canonical 必須指向自己；指向其他語言版本會抵銷 hreflang。
 - **內容根本沒有在地化**：hreflang 解決「端給誰」，不解決「值不值得看」。機翻直出的頁面就算分流正確，還是拿不到點擊。
 
+## 參考資料
+
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions)（Google Search Central）
+- [How to specify a canonical URL with rel="canonical" and other methods](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)（Google Search Central）
+
 ## 常見問題（FAQ）
 
 **Q1：產生器是免費的嗎？需要註冊嗎？**
@@ -81,7 +87,7 @@ GeoSeoToday 的 hreflang 產生器完全免費、免註冊，做成網頁工具�
 不用。產生器適合用來「確立正確格式」與處理重點頁面；量大時，把產出的格式套進 CMS 或框架模板（如 Astro/Next.js 的 layout），依路由自動輸出全站標籤才是正解。
 
 **Q3：產生的標籤放 HTML 還是 sitemap 好？**
-頁數少、模板可控放 HTML head；頁數多、sitemap 由系統產生就放 sitemap。重點是擇一，兩處並存且不一致是常見事故。
+頁數少、模板可控放 HTML head；頁數多、sitemap 由系統產生就放 sitemap。Google 指出三種方式（HTML、HTTP 標頭、sitemap）對它而言是等價的，同時使用沒有額外好處；重點是擇一，兩處並存且不一致是常見事故。
 
 **Q4：用了產生器還會發生繁簡蠶食嗎？**
 標籤層面的錯誤會被杜絕，但蠶食還有其他成因：canonical 設錯、簡中版內容與繁中過近。搭配〈[hreflang 常見錯誤導致繁簡自我蠶食](/zh-hant/blog/hreflang-mistakes/)〉的排查清單一起用。

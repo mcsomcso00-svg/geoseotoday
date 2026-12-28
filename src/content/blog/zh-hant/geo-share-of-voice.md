@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-08-04
-date_updated: 2026-08-04
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hans: geo-share-of-voice
   en: geo-share-of-voice
@@ -17,7 +18,7 @@ translations:
 
 ## 為什麼 SoV 是 GEO 的北極星指標？
 
-因為 GEO 的本質是「在一個位置有限的答案裡搶占席次」。傳統 SEO 的排名是連續的——你在第 8 名也還在第一頁；但 AI 答案通常只提 3 到 5 個來源，是贏者全拿的零和賽局。在這種賽局裡，「被引用率」這種絕對指標會騙人：你被引用率從 20% 升到 30% 看似進步，但若同期對手從 40% 升到 60%，你其實正在輸。
+因為 GEO 的本質是「在一個位置有限的答案裡搶占席次」。傳統 SEO 的排名是連續的——你在第 8 名也還在第一頁；但 AI 答案能附上的來源連結數量有限（例如 Google 的生成式回應只會附上「相關、可支持回應內容的網頁」連結，[見 Google 說明](https://developers.google.com/search/docs/appearance/ai-features)），席次稀缺，接近贏者全拿的零和賽局。在這種賽局裡，「被引用率」這種絕對指標會騙人：你被引用率從 20% 升到 30% 看似進步，但若同期對手從 40% 升到 60%，你其實正在輸。
 
 SoV 的價值就在於它是**相對**且**有分母**的。它把「所有品牌在這批問題上的總曝光」當作 100%，算你切走多少。這讓它能回答三個決策問題：我現在的市場位置在哪、我和領先者差多少、我這季的動作有沒有真的擴大席次。這正是「北極星指標」該做的事——一個數字對齊全隊方向。
 
@@ -45,6 +46,8 @@ SoV 的價值就在於它是**相對**且**有分母**的。它把「所有品�
 
 ## 一步步算出你的第一份 SoV
 
+學術界也用類似的「在答案中的可見度」概念評估內容：GEO 論文〈[GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)〉提出以基準測試（GEO-bench）衡量生成式引擎回應中的來源可見度，並指出不同優化策略的效果因領域而異。這也是本文強調固定題組、分領域追蹤的原因。
+
 不需要任何付費工具，一張試算表即可。照做即得基準線：
 
 1. **選定 20 到 30 個目標提問**：用讀者真正會問的整句自然語言（例如「2026 年最好用的 GEO 工具是哪個」），涵蓋你想被推薦的情境。這批問題固定下來，日後每次都問同一批。
@@ -64,6 +67,11 @@ SoV 的價值就在於它是**相對**且**有分母**的。它把「所有品�
 - **品牌題（含你品牌名的問題）**：這裡你該接近 100%；若自己的品牌題 SoV 都偏低，代表實體資料或 schema 有漏，優先修。
 
 比起追某個絕對數字，更該盯**和領先者的差距**與**自己的月斜率**。SoV 從 12% 穩步爬到 20%，比一次衝到 30% 又掉回來，對長期 GEO 更有意義。
+
+## 參考資料
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal 等，arXiv，2023）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
 
 ## 常見問題（FAQ）
 

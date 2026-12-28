@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-08-05
-date_updated: 2026-08-05
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hans: geo-for-news-media
   en: geo-for-news-media
@@ -23,7 +24,7 @@ translations:
 
 AI 判斷「這是不是最新的」，第一眼看的不是內文寫的日期，是結構化的時間欄位。實務上要做齊：
 
-- **`datePublished` 與 `dateModified`** 同時放進 NewsArticle schema，格式用 ISO 8601（含時區，如 `2026-08-05T09:30:00+08:00`）。
+- **`datePublished` 與 `dateModified`** 同時放進 NewsArticle schema，格式用 ISO 8601（含時區，如 `2026-08-05T09:30:00+08:00`）；[Google 的 Article 結構化資料文件](https://developers.google.com/search/docs/appearance/structured-data/article)建議附上時區，缺少時會以 Googlebot 的時區推算。
 - **可見的發布時間**與 schema 一致，別頁面寫「今天上午」但 schema 是三天前。
 - **重大更新就更新 `dateModified`**，並在文中標注「更新於 …」——即時查詢中，較新的 `dateModified` 常是被選中的關鍵。
 - **別用相對時間當唯一訊號**：「2 小時前」對人友善，但機器要的是絕對時間戳。
@@ -47,7 +48,7 @@ AI 判斷「這是不是最新的」，第一眼看的不是內文寫的日期�
 
 - **URL 上線後不要改**：改網址又沒做 301，等於把剛被 AI 記下的來源變成死連結。
 - **別把正文鎖在 JS 後面**：若初始 HTML 不含內文，多數 AI 爬蟲讀到的是空殼，抓不到就不會引用（技術細節見〈[AI 爬蟲清單與管理](/zh-hant/blog/ai-crawler-management/)〉）。
-- **別擋即時檢索爬蟲**：OAI-SearchBot、PerplexityBot 等「檢索型」爬蟲若被 robots.txt 或 CDN 擋掉，你就直接退出即時答案的候選池。
+- **別擋即時檢索爬蟲**：[OpenAI 說明](https://developers.openai.com/api/docs/bots)，擋掉 OAI-SearchBot 的網站不會出現在 ChatGPT 搜尋答案中；[Perplexity 說明](https://docs.perplexity.ai/guides/bots)，要出現在其搜尋結果就應在 robots.txt 允許 PerplexityBot。這類「檢索型」爬蟲若被 robots.txt 或 CDN 擋掉，你就直接退出即時答案的候選池。（使用者主動觸發的 ChatGPT-User、Perplexity-User 則可能不受 robots.txt 規範。）
 - **快、不要牆**：即時抓取講求速度，付費牆或反爬蟲驗證會讓引擎放棄你這一則。
 
 ## 新聞 GEO vs 長青文 GEO：一張表看差異
@@ -70,8 +71,17 @@ AI 判斷「這是不是最新的」，第一眼看的不是內文寫的日期�
 3. `about`／`mentions` 用實體 URL 標明核心事件與主體。
 4. 標題與首段點名核心實體全稱。
 5. 初始 HTML 已含完整正文（非 JS 才載入）。
-6. OAI-SearchBot、PerplexityBot、Google-Extended 未被 robots.txt／CDN 誤擋。
+6. OAI-SearchBot、PerplexityBot、Googlebot 未被 robots.txt／CDN 誤擋（Google-Extended 依 [Google 文件](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers)只是 robots.txt 控制標記，並非獨立的爬蟲，所以不屬於「檢索型爬蟲」清單）。
 7. URL 為永久網址，上線後不再變動。
+
+## 參考資料
+
+- [Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article)（Google Search Central）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
+- [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots)（OpenAI）
+- [Perplexity crawlers](https://docs.perplexity.ai/guides/bots)（Perplexity）
+- [Google's common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers)（Google Search Central）
+- [NewsArticle](https://schema.org/NewsArticle)（schema.org）
 
 ## 常見問題（FAQ）
 
@@ -82,7 +92,7 @@ AI 判斷「這是不是最新的」，第一眼看的不是內文寫的日期�
 不夠。速度是必要條件不是充分條件。發得快但沒有機器可讀的時間戳、正文鎖在 JS 後、或檢索爬蟲被擋，AI 一樣抓不到、引不了。三要件要一起到位。
 
 **Q3：一定要用 NewsArticle schema 嗎？用 Article 可以嗎？**
-時效內容建議用 NewsArticle，它的語意明確告訴引擎「這是有時效的新聞」，並支援日期與事件實體欄位。Article 可用但語意較弱，時間與事件訊號的表達不如 NewsArticle 精準。
+時效內容建議用 NewsArticle，它是 Article 的子類型，語意明確表示「這是新聞」；`about`、`mentions`、`datePublished`、`dateModified` 等欄位在 [schema.org](https://schema.org/NewsArticle) 上皆可使用。不過 Google 的文件同樣接受 Article、NewsArticle 與 BlogPosting，且指出要符合 Google News 功能並無強制標記要求，所以用 Article 並不會被排除，重點是日期與實體欄位填對。
 
 **Q4：怎麼知道自己的報導有沒有進即時答案？**
 在事件熱度期間，拿相關問題去問 ChatGPT（開搜尋）、Perplexity、Google AI Overview，看來源清單有沒有你。系統化的追蹤方法，見〈[AI 搜尋可見度怎麼追蹤](/zh-hant/blog/track-ai-visibility/)〉。

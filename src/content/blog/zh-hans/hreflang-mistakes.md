@@ -6,7 +6,8 @@ intent: informational
 cluster: 多语言 / 国际 SEO（群集 5）
 author: GeoSeoToday
 date_published: 2026-07-23
-date_updated: 2026-07-23
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hant: hreflang-mistakes
   en: hreflang-mistakes
@@ -17,13 +18,13 @@ translations:
 
 ## 为什么繁简站特别容易中招？
 
-繁体与简体中文页面在算法眼中相似度极高——很多时候只差字形与少数用词。英文对法文这种「明显不同语言」的组合，就算 hreflang 出错，Google 还能靠语言检测自行分辨；但繁中对简中，一旦 hreflang 失效，Google 几乎必然混淆两者。这就是为什么 hreflang 从 2011 年推出至今，繁简网站仍是出错后果最严重的族群：**同一组关键字，繁简两页轮流出现、互抢点击，最后两边都做不起来。**
+繁体与简体中文页面在算法眼中相似度极高——很多时候只差字形与少数用词。英文对法文这种「明显不同语言」的组合，就算 hreflang 出错，Google 还能靠语言检测自行分辨；但繁中对简中，一旦 hreflang 失效，Google 几乎必然混淆两者。这就是为什么繁简网站是 hreflang 出错后果最严重的族群：**同一组关键字，繁简两页轮流出现、互抢点击，最后两边都做不起来。**
 
 ## 7 个最常见的 hreflang 错误
 
 ### 错误 1：缺少回链（return tag）
 
-hreflang 是「双向合约」：繁中页指向简中页，简中页也必须指回繁中页。只要任一方向缺失，**整组标注直接被 Google 忽略**。这是最常见也最致命的错误，通常发生在只改了一个语言模板、忘了同步其他语言。
+hreflang 是「双向合约」：繁中页指向简中页，简中页也必须指回繁中页。依 [Google 官方文档](https://developers.google.com/search/docs/specialty/international/localized-versions)，若两个页面没有互相指向，**标注会被忽略**。这是最常见也最致命的错误，通常发生在只改了一个语言模板、忘了同步其他语言。
 
 ### 错误 2：漏掉自我引用
 
@@ -38,7 +39,7 @@ hreflang 是「双向合约」：繁中页指向简中页，简中页也必须�
 
 ### 错误 3：语言代码写错
 
-hreflang 用的是 ISO 639-1 语言码＋ISO 15924 文字码／ISO 3166-1 地区码，常见的错误写法：
+Google 仅支持 ISO 639-1 语言码与 ISO 3166-1 Alpha 2 地区码，且不能单独只写地区码；中文可用 `zh-Hant`（繁体）与 `zh-Hans`（简体）指定文字（见 [Google 的多语言版本说明](https://developers.google.com/search/docs/specialty/international/localized-versions)）。常见的错误写法：
 
 | 错误写法 | 问题 | 正确写法 |
 |---|---|---|
@@ -53,7 +54,7 @@ hreflang 指向的 URL 必须是**可直接收录的最终网址**。指向 301 
 
 ### 错误 5：canonical 与 hreflang 打架
 
-每个语言版本的 canonical 必须指向自己。若简中页的 canonical 指向繁中页，等于一边叫 Google「收录简中版」、一边叫它「以繁中版为准」，信号互相矛盾，通常以简中版消失收场。
+每个语言版本的 canonical 必须指向自己（Google 要求 canonical 指定「同语言」的页面，且搭配 hreflang 的 canonical 标注不用于规范化，见 [Google 重复网址整并说明](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)）。若简中页的 canonical 指向繁中页，等于一边叫 Google「收录简中版」、一边叫它「以繁中版为准」，信号互相矛盾，通常以简中版消失收场。
 
 ### 错误 6：只在部分页面实现
 
@@ -61,13 +62,19 @@ hreflang 指向的 URL 必须是**可直接收录的最终网址**。指向 301 
 
 ### 错误 7：HTML 与 sitemap 两处标注互相矛盾
 
-两种放置方式择一即可。若 HTML head 写一套、sitemap 又写另一套且内容不一致，Google 收到矛盾信号后的行为不可预测。
+Google 说明 HTML、HTTP 标头与 sitemap 三种方式「对 Google 而言是等价的」，择一即可。若 HTML head 写一套、sitemap 又写另一套且内容不一致，Google 收到矛盾信号后的行为不可预测。
 
 ## 如何确认自己有没有中招？
 
 1. **GSC 成效报表分流检查**：分别以「网页」筛选 `/zh-hant/` 与 `/zh-hans/`，比对各自的曝光国家。若简中页在台湾拿到大量曝光，八成是 hreflang 失效。
 2. **同关键字排名轮替**：追踪主要关键字时，发现繁简两个 URL 轮流上下，是典型蚕食征兆。
 3. **抽查源代码**：随机抽 5 页，逐行核对「全语言＋自我引用＋x-default、双向一致」。
+
+## 参考资料
+
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions)（Google Search Central）
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)（Google Search Central）
+- [How to specify a canonical URL with rel="canonical" and other methods](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)（Google Search Central）
 
 ## 常见问题（FAQ）
 
@@ -80,8 +87,8 @@ hreflang 指向的 URL 必须是**可直接收录的最终网址**。指向 301 
 **Q3：可以只对重要页面做 hreflang 吗？**
 技术上可以，但蚕食最常发生在你没盯着的长尾页。建议在模板层自动输出，一次覆盖全站，成本反而最低。
 
-**Q4：Google 已移除 GSC 的国际定位报表，还能在哪里验证？**
-GSC 的 International Targeting 报表已于 2022 年后陆续退场，现在主要靠成效报表的国家×页面交叉分析，搭配第三方爬虫工具（如 Screaming Frog 的 hreflang 检查）做全站扫描。
+**Q4：怎么验证 hreflang 与国家定位是否生效？**
+Google 的国际目标设定现在主要通过 hreflang、网址结构与 sitemap 等明确信号传达；验证时可靠成效报表的国家×页面交叉分析，搭配第三方爬虫工具（如 Screaming Frog 的 hreflang 检查）做全站扫描。
 
 ---
 

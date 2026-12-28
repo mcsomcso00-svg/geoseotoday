@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-08-04
-date_updated: 2026-08-04
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hant: geo-share-of-voice
   zh-hans: geo-share-of-voice
@@ -17,7 +18,7 @@ translations:
 
 ## Why is SoV the north-star metric of GEO?
 
-Because GEO is fundamentally about claiming a seat in an answer that only has a few. Traditional SEO ranking is continuous — you're at position 8 and still on page one. But an AI answer usually names just 3 to 5 sources: a winner-take-most, near-zero-sum game. In that game, an absolute metric like "citation rate" lies to you. Your citation rate climbing from 20% to 30% looks like progress — but if your rivals went from 40% to 60% over the same period, you're actually losing.
+Because GEO is fundamentally about claiming a seat in an answer that only has a few. Traditional SEO ranking is continuous — you're at position 8 and still on page one. But an AI answer can only attach a limited number of source links (Google's generative responses, for example, include links to pages that support the response — [see Google's explanation](https://developers.google.com/search/docs/appearance/ai-features)), so seats are scarce: a winner-take-most, near-zero-sum game. In that game, an absolute metric like "citation rate" lies to you. Your citation rate climbing from 20% to 30% looks like progress — but if your rivals went from 40% to 60% over the same period, you're actually losing.
 
 SoV is valuable precisely because it's **relative** and **has a denominator**. It treats "total exposure of all brands across this batch of prompts" as 100% and measures the slice you take. That lets it answer three decision questions: where do I stand right now, how far behind the leader am I, and did this quarter's work actually expand my share. That's exactly what a north-star metric should do — one number that aligns the whole team.
 
@@ -64,6 +65,11 @@ There's no absolute pass mark, but there are usable relative anchors:
 - **Brand prompts (questions containing your brand name)**: here you should be near 100%; if SoV is low even on your own brand prompts, your entity data or schema has a hole — fix that first.
 
 Rather than chasing an absolute number, watch the **gap to the leader** and your own **month-over-month slope**. SoV climbing steadily from 12% to 20% matters more for long-term GEO than a one-off spike to 30% that falls back.
+
+## Sources
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) (Aggarwal et al., arXiv, 2023) — introduces GEO-bench to measure source visibility in generative engine responses and notes that strategy effectiveness varies by domain
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central)
 
 ## FAQ
 

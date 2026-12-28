@@ -6,18 +6,19 @@ intent: informational
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-08-01
-date_updated: 2026-08-01
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hant: geo-for-ymyl
   en: geo-for-ymyl
 ---
 # YMYL 主题的 GEO：医疗与金融内容如何安全被引用
 
-**YMYL（Your Money or Your Life：医疗、金融、法律、安全）内容被 AI 引用的门槛，远高于旅游或食谱这类一般主题。ChatGPT、Perplexity、Gemini 在生成健康或投资建议时，会优先挑选「有具名专业作者、有可点开的权威来源、有明确发布与更新日期」的页面；三者缺一，你的内容通常连候选池都进不去。** YMYL 的 GEO 不是靠写得多，而是靠每一句主张都能被机器与人一起验证。
+**YMYL（Your Money or Your Life：医疗、金融、法律、安全）内容被 AI 引用的门槛，远高于旅游或食谱这类一般主题。ChatGPT、Perplexity、Gemini 在生成健康或投资建议时，会优先挑选「有具名专业作者、有可点开的权威来源、有明确发布与更新日期」的页面；三者缺一，你的内容在 YMYL 主题上就明显吃亏。** YMYL 的 GEO 不是靠写得多，而是靠每一句主张都能被机器与人一起验证。
 
 ## 为什么 YMYL 的 AI 引用门槛特别高
 
-AI 引擎在 YMYL 主题上刻意保守，原因是错误答案的代价不对称：一则错误的食谱顶多难吃，一则错误的药物剂量或税务建议可能造成实际伤害。所以模型与其背后的排序系统，会对这类查询套用更严格的来源筛选——这与 Google《搜索质量评估指南》长年对 YMYL 页面要求最高 E-E-A-T 的逻辑一致。
+AI 引擎在 YMYL 主题上刻意保守，原因是错误答案的代价不对称：一则错误的食谱顶多难吃，一则错误的药物剂量或税务建议可能造成实际伤害。所以模型与其背后的排序系统，会对这类查询套用更严格的来源筛选——这与 Google 的立场一致：[Google 的有用内容指引](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)指出，涉及健康、财务或安全的 YMYL 主题，E-E-A-T 的权重「更高」，内容必须「高度准确并符合既有专家共识」，且在 E-E-A-T 各方面中，信任（Trust）最为重要。需注意 Google 也说明 E-E-A-T 本身不是排名因素，而是一组信号的综合。
 
 实务上这代表：在一般主题你可能靠「答案写得清楚」就被引用；在 YMYL，清楚只是入场的最低条件，真正的守门员是**信任信号的密度**。一篇没有作者署名的健康文章，内容再正确，也会在排序阶段被判为低可信而落选——AI 无法验证「谁在为这个主张背书」。
 
@@ -39,11 +40,11 @@ AI 引擎在 YMYL 主题上刻意保守，原因是错误答案的代价不对�
 
 以下每一项都对应一个 AI 排序阶段会检查的可信度信号，缺项即是引用缺口：
 
-1. **挂真实且具名的专业作者**：姓名＋可验证资历（医师、CFP、律师、或引用具资历者），链到作者页。
+1. **挂真实且具名的专业作者**：姓名＋可验证资历（医师、CFP、律师、或引用具资历者），链到作者页。Google 也「强烈建议」在读者预期的地方提供准确的作者信息，并警告不要捏造作者档案（如虚构姓名或 AI 生成的头像）。
 2. **作者页补 Person Schema**：把资历、任职机构、专业链接（`sameAs`）结构化，让 AI 能将作者当明确实体。
 3. **每个关键主张都链权威来源**：药物链到官方药品信息或医学会、税务链到税务机关、法律链到法条原文。
 4. **来源要能点开验证**：避免「研究指出」却无链接；AI 偏好可追溯的引用。
-5. **`date_published` 与 `date_updated` 都写**：并确保更新是实质改版，不是只改日期。
+5. **`date_published` 与 `date_updated` 都写**：并确保更新是实质改版，不是只改日期——Google 明确警告不要为了让页面看起来新鲜而更改日期。
 6. **标注信息时效范围**：如「本文依 2026 年现行税制」，让 AI 判断是否仍适用。
 7. **加入免责声明**：明示「本文为科普／教育信息，非个别诊断或投资建议」，降低风险并提升诚信信号。
 8. **内容审核流程可见**：若有专业审稿人，标示「经 XX 医师审阅」与审阅日期。
@@ -57,6 +58,11 @@ AI 引擎在 YMYL 主题上刻意保守，原因是错误答案的代价不对�
 ## 常见的 YMYL GEO 致命错误
 
 第一个是**匿名发布**：为了量产把作者留白，等于在最需要作者的主题上放弃入场资格。第二个是**引用二手转述而非原始来源**：链到另一篇博客而非官方指引，AI 无法回溯可信度。第三个是**内容过期未更新**：一篇 2023 年的税务或药物文章，即使当年正确，在 YMYL 情境会因时效风险被排除。这三个错误都不是内容不好，而是信任信号缺失——而 YMYL 恰恰不容许这种缺失。
+
+## 参考资料
+
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)（Google Search Central）
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
 
 ## 常见问题（FAQ）
 

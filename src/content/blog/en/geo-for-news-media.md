@@ -6,7 +6,8 @@ intent: informational
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-08-05
-date_updated: 2026-08-05
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hant: geo-for-news-media
   zh-hans: geo-for-news-media
@@ -23,7 +24,7 @@ Because for time-sensitive queries, AI takes the "retrieval" path, not the "memo
 
 The first thing AI looks at to decide "is this the latest?" isn't the date written in the body—it's the structured time fields. In practice, get all of these right:
 
-- **`datePublished` and `dateModified`** both go into the NewsArticle schema, in ISO 8601 format (with timezone, e.g. `2026-08-05T09:30:00+08:00`).
+- **`datePublished` and `dateModified`** both go into the NewsArticle schema, in ISO 8601 format (with timezone, e.g. `2026-08-05T09:30:00+08:00`); [Google's Article structured data documentation](https://developers.google.com/search/docs/appearance/structured-data/article) recommends including the timezone and otherwise falls back to Googlebot's timezone.
 - **The visible publish time** must match the schema—don't show "this morning" on the page while the schema says three days ago.
 - **Bump `dateModified` on any major update**, and note "Updated on…" in the body—in live queries, a fresher `dateModified` is often the deciding factor.
 - **Don't rely on relative time as your only signal**: "2 hours ago" is friendly for humans, but machines want an absolute timestamp.
@@ -47,7 +48,7 @@ The moment the real-time pipeline fetches your page, the URL has to return the f
 
 - **Don't change the URL once it's live**: changing the address without a 301 turns a source AI just noted into a dead link.
 - **Don't lock the body behind JS**: if the initial HTML doesn't contain the text, most AI crawlers see an empty shell, and what they can't fetch they won't cite (technical details in [AI Crawler Management](/en/blog/ai-crawler-management/)).
-- **Don't block real-time retrieval crawlers**: if "retrieval" crawlers like OAI-SearchBot or PerplexityBot are blocked by robots.txt or your CDN, you exit the candidate pool for live answers entirely.
+- **Don't block real-time retrieval crawlers**: [OpenAI states](https://developers.openai.com/api/docs/bots) that sites opted out of OAI-SearchBot won't be shown in ChatGPT search answers, and [Perplexity says](https://docs.perplexity.ai/guides/bots) to allow PerplexityBot in robots.txt to appear in its results. If these "retrieval" crawlers are blocked by robots.txt or your CDN, you exit the candidate pool for live answers entirely. (User-triggered fetchers such as ChatGPT-User and Perplexity-User may not follow robots.txt.)
 - **Fast, no walls**: real-time fetching prizes speed, and a paywall or anti-bot challenge makes the engine give up on your story.
 
 ## News GEO vs evergreen GEO: the difference at a glance
@@ -70,8 +71,17 @@ The two aren't in conflict: a news site should also keep evergreen background/ex
 3. `about` / `mentions` name the core event and subject via entity URLs.
 4. Headline and first paragraph name the core entity in full.
 5. Initial HTML already contains the full body (not JS-loaded).
-6. OAI-SearchBot, PerplexityBot, and Google-Extended are not accidentally blocked by robots.txt / CDN.
+6. OAI-SearchBot, PerplexityBot, and Googlebot are not accidentally blocked by robots.txt / CDN (per [Google's documentation](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers), Google-Extended is only a robots.txt token, not a separate crawler, so it doesn't belong on a list of retrieval crawlers).
 7. The URL is permanent and won't change after going live.
+
+## Sources
+
+- [Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article) (Google Search Central)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central)
+- [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots) (OpenAI)
+- [Perplexity crawlers](https://docs.perplexity.ai/guides/bots) (Perplexity)
+- [Google's common crawlers](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) (Google Search Central)
+- [NewsArticle](https://schema.org/NewsArticle) (schema.org)
 
 ## Frequently asked questions (FAQ)
 
@@ -82,7 +92,7 @@ Yes, but with a division of labor. Traditional SEO earns long-term rankings for 
 Not enough. Speed is necessary but not sufficient. Publish fast but lack a machine-readable timestamp, lock the body behind JS, or block retrieval crawlers, and AI still can't fetch or cite you. All three requirements have to be in place together.
 
 **Q3: Do I have to use NewsArticle schema? Is Article okay?**
-For time-sensitive content, use NewsArticle—its semantics explicitly tell the engine "this is time-sensitive news" and it supports date and event-entity fields. Article works but is semantically weaker; it expresses time and event signals less precisely than NewsArticle.
+For time-sensitive content, use NewsArticle—it's a subtype of Article that explicitly says "this is news," and properties such as `about`, `mentions`, `datePublished` and `dateModified` are all available on [schema.org](https://schema.org/NewsArticle). That said, Google's documentation equally accepts Article, NewsArticle and BlogPosting, and notes there is no markup requirement to be eligible for Google News features, so plain Article won't exclude you—what matters is filling in the date and entity fields correctly.
 
 **Q4: How do I know if my report made it into a live answer?**
 While the event is hot, ask the relevant question in ChatGPT (search on), Perplexity, and Google's AI Overview and check whether you're in the source list. For a systematic approach, see [How to Track AI Search Visibility](/en/blog/track-ai-visibility/).

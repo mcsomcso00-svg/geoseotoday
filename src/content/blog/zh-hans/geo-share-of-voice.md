@@ -6,7 +6,8 @@ intent: commercial
 cluster: GEO（群集 1）
 author: GeoSeoToday
 date_published: 2026-08-04
-date_updated: 2026-08-04
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hant: geo-share-of-voice
   en: geo-share-of-voice
@@ -17,7 +18,7 @@ translations:
 
 ## 为什么 SoV 是 GEO 的北极星指标？
 
-因为 GEO 的本质是「在一个位置有限的答案里抢占席位」。传统 SEO 的排名是连续的——你在第 8 名也还在第一页；但 AI 答案通常只提 3 到 5 个来源，是赢者通吃的零和博弈。在这种博弈里，「被引用率」这种绝对指标会骗人：你被引用率从 20% 升到 30% 看似进步，但若同期对手从 40% 升到 60%，你其实正在输。
+因为 GEO 的本质是「在一个位置有限的答案里抢占席位」。传统 SEO 的排名是连续的——你在第 8 名也还在第一页；但 AI 答案能附上的来源链接数量有限（例如 Google 的生成式回应只会附上「相关、可支持回应内容的网页」链接，[见 Google 说明](https://developers.google.com/search/docs/appearance/ai-features)），席位稀缺，接近赢者通吃的零和博弈。在这种博弈里，「被引用率」这种绝对指标会骗人：你被引用率从 20% 升到 30% 看似进步，但若同期对手从 40% 升到 60%，你其实正在输。
 
 SoV 的价值就在于它是**相对**且**有分母**的。它把「所有品牌在这批问题上的总曝光」当作 100%，算你切走多少。这让它能回答三个决策问题：我现在的市场位置在哪、我和领先者差多少、我这个季度的动作有没有真的扩大席位。这正是「北极星指标」该做的事——一个数字对齐全队方向。
 
@@ -64,6 +65,11 @@ SoV 的价值就在于它是**相对**且**有分母**的。它把「所有品�
 - **品牌题（含你品牌名的问题）**：这里你该接近 100%；若自己的品牌题 SoV 都偏低，代表实体数据或 schema 有漏，优先修。
 
 比起追某个绝对数字，更该盯**和领先者的差距**与**自己的月斜率**。SoV 从 12% 稳步爬到 20%，比一次冲到 30% 又掉回来，对长期 GEO 更有意义。
+
+## 参考资料
+
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal 等，arXiv，2023）——提出 GEO-bench，衡量生成式引擎回应中的来源可见度，并指出不同策略的效果因领域而异
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)（Google Search Central）
 
 ## 常见问题（FAQ）
 

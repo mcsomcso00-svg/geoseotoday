@@ -6,7 +6,8 @@ intent: informational
 cluster: Multilingual SEO
 author: GeoSeoToday
 date_published: 2026-07-23
-date_updated: 2026-07-23
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hant: hreflang-mistakes
   zh-hans: hreflang-mistakes
@@ -17,13 +18,13 @@ translations:
 
 ## Why are near-identical language pairs so vulnerable?
 
-To an algorithm, Traditional and Simplified Chinese pages look almost the same—often the only difference is the glyphs and a handful of word choices. For an obviously different pair like English versus French, Google can still tell the two apart with its own language detection even when hreflang breaks. But for a near-twin pair like Traditional versus Simplified Chinese, once hreflang fails, Google will almost certainly confuse the two. That's why—ever since hreflang launched in 2011—near-identical language sites suffer the worst consequences when it goes wrong: **for the same keyword, the two versions take turns appearing, steal each other's clicks, and in the end neither one gets off the ground.**
+To an algorithm, Traditional and Simplified Chinese pages look almost the same—often the only difference is the glyphs and a handful of word choices. For an obviously different pair like English versus French, Google can still tell the two apart with its own language detection even when hreflang breaks. But for a near-twin pair like Traditional versus Simplified Chinese, once hreflang fails, Google will almost certainly confuse the two. That's why near-identical language sites suffer the worst consequences when hreflang goes wrong: **for the same keyword, the two versions take turns appearing, steal each other's clicks, and in the end neither one gets off the ground.**
 
 ## The 7 most common hreflang mistakes
 
 ### Mistake 1: missing the return tag
 
-hreflang is a "two-way contract": if page A points to page B, page B must point back to page A. The moment either direction is missing, **Google ignores the entire tag set outright.** This is the most common and most fatal mistake—it usually happens when you edit one language template and forget to sync the others.
+hreflang is a "two-way contract": if page A points to page B, page B must point back to page A. Per [Google's documentation](https://developers.google.com/search/docs/specialty/international/localized-versions), if two pages don't both point to each other, **the tags are ignored.** This is the most common and most fatal mistake—it usually happens when you edit one language template and forget to sync the others.
 
 ### Mistake 2: missing the self-reference
 
@@ -38,7 +39,7 @@ Every page's hreflang list must include *itself*. The correct three-language + x
 
 ### Mistake 3: the wrong language code
 
-hreflang uses an ISO 639-1 language code plus an ISO 15924 script code or ISO 3166-1 region code. The common wrong forms:
+Google supports only ISO 639-1 language codes and ISO 3166-1 Alpha 2 region codes, and you can't specify a region code by itself; for Chinese, `zh-Hant` (Traditional) and `zh-Hans` (Simplified) set the script ([Google's localized-versions guide](https://developers.google.com/search/docs/specialty/international/localized-versions)). The common wrong forms:
 
 | Wrong form | The problem | Correct form |
 |---|---|---|
@@ -53,7 +54,7 @@ The URL a hreflang points to must be the **final, directly indexable address.** 
 
 ### Mistake 5: canonical fighting hreflang
 
-Each language version's canonical must point to itself. If the Simplified page's canonical points to the Traditional page, you're telling Google "index the Simplified version" with one hand and "treat the Traditional version as authoritative" with the other—contradictory signals that usually end with the Simplified version disappearing.
+Each language version's canonical must point to itself (Google says to specify a canonical page in the same language, and that canonical annotations combined with hreflang are not used for canonicalization — see [Google's duplicate-URL consolidation guide](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)). If the Simplified page's canonical points to the Traditional page, you're telling Google "index the Simplified version" with one hand and "treat the Traditional version as authoritative" with the other—contradictory signals that usually end with the Simplified version disappearing.
 
 ### Mistake 6: implementing it on only some pages
 
@@ -61,13 +62,19 @@ Only the homepage has hreflang while every inner page runs bare—that's the rea
 
 ### Mistake 7: HTML and sitemap annotations that contradict each other
 
-Pick one placement method. If the HTML head says one thing and the sitemap says another and the two don't match, Google's behavior after receiving contradictory signals is unpredictable.
+Pick one placement method — Google says the HTML, HTTP header and sitemap methods are equivalent from its perspective. If the HTML head says one thing and the sitemap says another and the two don't match, Google's behavior after receiving contradictory signals is unpredictable.
 
 ## How do you tell whether you've been hit?
 
 1. **Split-check the GSC performance report:** filter by "Page" for `/zh-hant/` and `/zh-hans/` separately, then compare the impression countries for each. If the Simplified page is pulling heavy impressions in Taiwan, hreflang has almost certainly failed.
 2. **Ranking swap on the same keyword:** while tracking a primary keyword, if you see the two URLs take turns rising and falling, that's a textbook cannibalization symptom.
 3. **Spot-check the source:** pull 5 random pages and check line by line for "all languages + self-reference + x-default, consistent in both directions."
+
+## Sources
+
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions) (Google Search Central)
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) (Google Search Central)
+- [How to specify a canonical URL with rel="canonical" and other methods](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) (Google Search Central)
 
 ## FAQ
 
@@ -80,8 +87,8 @@ Not always, but it's the prime suspect. The next-most-likely causes include a mi
 **Q3: Can I apply hreflang to only my important pages?**
 Technically yes, but cannibalization happens most on the long-tail pages you aren't watching. The advice is to output it automatically at the template layer and cover the whole site in one pass—which actually costs the least.
 
-**Q4: Google removed the International Targeting report from GSC—where can I verify now?**
-GSC's International Targeting report was phased out after 2022. Today you mainly rely on the country × page cross-analysis in the performance report, paired with a third-party crawler (such as Screaming Frog's hreflang check) for a full-site scan.
+**Q4: How do I verify that hreflang and country targeting are working?**
+Google's international targeting is now communicated mainly through explicit signals such as hreflang, URL structure and sitemaps. To verify, rely on the country × page cross-analysis in the performance report, paired with a third-party crawler (such as Screaming Frog's hreflang check) for a full-site scan.
 
 ---
 

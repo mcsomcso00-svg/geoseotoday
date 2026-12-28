@@ -6,18 +6,19 @@ intent: informational
 cluster: GEO
 author: GeoSeoToday
 date_published: 2026-08-01
-date_updated: 2026-08-01
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hant: geo-for-ymyl
   zh-hans: geo-for-ymyl
 ---
 # GEO for YMYL: How Medical and Financial Content Gets Cited Safely
 
-**For YMYL topics — Your Money or Your Life: health, finance, legal, safety — the bar for getting cited by AI is far higher than for travel or recipes. When ChatGPT, Perplexity, and Gemini generate health or investment guidance, they prioritize pages with a named expert author, clickable authoritative sources, and explicit publish and update dates. Miss any one of the three and your content usually doesn't even enter the candidate pool.** YMYL GEO isn't won by writing more; it's won by making every claim verifiable — by machines and humans alike.
+**For YMYL topics — Your Money or Your Life: health, finance, legal, safety — the bar for getting cited by AI is far higher than for travel or recipes. When ChatGPT, Perplexity, and Gemini generate health or investment guidance, they prioritize pages with a named expert author, clickable authoritative sources, and explicit publish and update dates. Miss any one of the three and your content is at a clear disadvantage on YMYL topics.** YMYL GEO isn't won by writing more; it's won by making every claim verifiable — by machines and humans alike.
 
 ## Why the AI citation bar is so high for YMYL
 
-AI engines are deliberately conservative on YMYL topics because the cost of a wrong answer is asymmetric: a bad recipe is at worst unpleasant, but a wrong drug dose or tax instruction can cause real harm. So the models and the ranking systems behind them apply stricter source filtering to these queries — the same logic Google's Search Quality Rater Guidelines have long used in demanding the highest E-E-A-T from YMYL pages.
+AI engines are deliberately conservative on YMYL topics because the cost of a wrong answer is asymmetric: a bad recipe is at worst unpleasant, but a wrong drug dose or tax instruction can cause real harm. So the models and the ranking systems behind them apply stricter source filtering to these queries — which matches Google's own position: its [helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) says E-E-A-T carries "even more weight" for YMYL topics, that such content "must be highly accurate and consistent with established expert consensus," and that trust is the most important element of E-E-A-T. Google also notes that E-E-A-T itself is not a ranking factor but a mix of signals.
 
 In practice this means: on an ordinary topic you might get cited simply for writing a clear answer; on YMYL, clarity is only the minimum entry condition. The real gatekeeper is the **density of trust signals**. A health article with no author byline, however factually correct, gets judged low-credibility at the ranking stage and drops out — the AI can't verify who is standing behind the claim.
 
@@ -39,11 +40,11 @@ The core takeaway from this table: nearly everything that's a "bonus" on an ordi
 
 Each item below maps to a credibility signal the AI ranking stage checks; a missing item is a citation gap:
 
-1. **Attach a real, named expert author**: name plus verifiable credentials (physician, CFP, attorney, or citing someone with credentials), linked to an author page.
+1. **Attach a real, named expert author**: name plus verifiable credentials (physician, CFP, attorney, or citing someone with credentials), linked to an author page. Google also "strongly encourages" accurate authorship information where readers would expect it, and warns against fabricated creator profiles (made-up names or AI-generated headshots).
 2. **Add Person Schema to the author page**: structure the credentials, affiliation, and professional links (`sameAs`) so AI treats the author as a distinct entity.
 3. **Link every key claim to an authoritative source**: drugs to official drug information or a medical society, tax to the tax authority, law to the statute text.
 4. **Make sources clickable and verifiable**: avoid "studies show" with no link; AI prefers traceable citations.
-5. **Include both `date_published` and `date_updated`**: and ensure the update is a substantive revision, not just a changed date.
+5. **Include both `date_published` and `date_updated`**: and ensure the update is a substantive revision, not just a changed date — Google explicitly warns against changing dates to make pages seem fresh.
 6. **State the information's time scope**: e.g. "based on the 2026 tax code in effect," so AI can judge whether it still applies.
 7. **Add a disclaimer**: explicitly state "this is educational information, not individual diagnosis or investment advice" — it lowers risk and raises the integrity signal.
 8. **Make the review process visible**: if there's an expert reviewer, mark "reviewed by Dr. X" with the review date.
@@ -57,6 +58,11 @@ Ticking off these 12 as your entry ticket decides whether you get cited on a YMY
 ## The fatal YMYL GEO mistakes
 
 The first is **anonymous publishing**: leaving the author blank to scale output means forfeiting entry on the very topics that need an author most. The second is **citing second-hand summaries instead of primary sources**: linking to another blog rather than the official guidance leaves AI unable to trace credibility. The third is **stale, un-updated content**: a 2023 tax or drug article, even if correct then, gets excluded in a YMYL context on time-risk grounds. None of these three is a content-quality problem — they're missing trust signals, and YMYL is exactly where that gap isn't tolerated.
+
+## Sources
+
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) (Google Search Central)
+- [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (Google Search Central)
 
 ## FAQ
 

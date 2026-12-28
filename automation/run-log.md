@@ -384,3 +384,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/geo-for-local-business/
   - 简中 https://geoseotoday.com/zh-hans/blog/geo-for-local-business/
   - EN https://geoseotoday.com/en/blog/geo-for-local-business/
+
+## 2026-12-28 — Enhancement batch
+- 新聞與媒體站的 GEO：時效內容如何被 AI 即時引用 — 6 sources; removed Google-Extended from retrieval-crawler checklist (it is a robots.txt token, not a crawler), softened NewsArticle-vs-Article claim
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-for-news-media/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-for-news-media/
+  - EN https://geoseotoday.com/en/blog/geo-for-news-media/
+- YMYL 主題的 GEO：醫療與金融內容如何安全被引用 — 2 sources; replaced unsourced rater-guidelines claim with Google's helpful-content wording, softened "never enters candidate pool"
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-for-ymyl/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-for-ymyl/
+  - EN https://geoseotoday.com/en/blog/geo-for-ymyl/
+- GEO 聲量佔比：如何衡量品牌在 AI 答案中的出現率 — 2 sources; replaced unsourced "AI answers cite 3-5 sources" with a sourced, softer statement
+  - 繁中 https://geoseotoday.com/zh-hant/blog/geo-share-of-voice/
+  - 简中 https://geoseotoday.com/zh-hans/blog/geo-share-of-voice/
+  - EN https://geoseotoday.com/en/blog/geo-share-of-voice/
+- hreflang 產生器使用教學：一鍵產生正確標籤 — 2 sources; self-reference and en-UK claims now tied to Google docs, "pick one method" sourced
+  - 繁中 https://geoseotoday.com/zh-hant/blog/hreflang-generator-guide/
+  - 简中 https://geoseotoday.com/zh-hans/blog/hreflang-generator-guide/
+  - EN https://geoseotoday.com/en/blog/hreflang-generator-guide/
+- hreflang 常見錯誤導致繁簡自我蠶食 — 3 sources; "whole tag set ignored" corrected to Google's wording; removed unverified 2011 and 2022 International Targeting claims
+  - 繁中 https://geoseotoday.com/zh-hant/blog/hreflang-mistakes/
+  - 简中 https://geoseotoday.com/zh-hans/blog/hreflang-mistakes/
+  - EN https://geoseotoday.com/en/blog/hreflang-mistakes/

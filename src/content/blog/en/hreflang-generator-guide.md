@@ -6,7 +6,8 @@ intent: commercial
 cluster: Multilingual SEO
 author: GeoSeoToday
 date_published: 2026-07-26
-date_updated: 2026-07-26
+date_updated: 2026-12-28
+enhanced: true
 translations:
   zh-hant: hreflang-generator-guide
   zh-hans: hreflang-generator-guide
@@ -20,8 +21,8 @@ translations:
 The hreflang rules aren't hard to understand, but they're brutally easy to get wrong by hand — and a mistake doesn't throw an error, it just silently stops working:
 
 1. **Missing return links.** One annotation set on a trilingual site means 4 lines on each of 3 pages — 12 identical lines that all have to agree. Edit one page and forget the other two, and the whole set is void.
-2. **Missing self-reference.** Intuition says "you don't need to tag yourself," but the hreflang spec requires every page to list itself in the set. Omit it and the annotation fails.
-3. **Wrong language codes.** `zh-tw` versus `zh-Hant`, `en-UK` (wrong) versus `en-GB` (right) — every hand-typed tag is another chance to slip.
+2. **Missing self-reference.** Intuition says "you don't need to tag yourself," but [Google's documentation](https://developers.google.com/search/docs/specialty/international/localized-versions) states that "each language version must list itself as well as all other language versions." Omit it and the annotation is non-compliant.
+3. **Wrong language codes.** `zh-tw` versus `zh-Hant`, `en-UK` (wrong) versus `en-GB` (right; Google notes that using `UK` has no effect) — every hand-typed tag is another chance to slip.
 
 These errors are the number-one cause of Traditional/Simplified Chinese cannibalizing each other. The value of a generator isn't saving keystrokes — it's **baking the rules into the tool so the mistakes can't happen.**
 
@@ -72,6 +73,11 @@ The tags the tool produces are correct, but you have to handle these yourself fi
 - **Canonical conflicts.** Each language version's canonical must point to itself; pointing it at another language version cancels out the hreflang.
 - **The content isn't actually localized.** hreflang solves "who to serve it to," not "is it worth reading." A machine-translated page still won't earn clicks even if the routing is correct.
 
+## Sources
+
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions) (Google Search Central)
+- [How to specify a canonical URL with rel="canonical" and other methods](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) (Google Search Central)
+
 ## Frequently asked questions (FAQ)
 
 **Q1: Is the generator free? Do I need to register?**
@@ -81,7 +87,7 @@ GeoSeoToday's hreflang generator is completely free with no sign-up. We built it
 No. The generator is for "locking in the correct format" and handling key pages. At scale, the real answer is to bake the output format into your CMS or framework template (like an Astro/Next.js layout) so the whole site emits tags automatically per route.
 
 **Q3: Should the tags go in HTML or the sitemap?**
-Few pages and a controllable template → HTML head. Many pages and a system-generated sitemap → the sitemap. The point is to pick one; having both in place and out of sync is a common failure.
+Few pages and a controllable template → HTML head. Many pages and a system-generated sitemap → the sitemap. Google says the three methods are equivalent from its perspective and using more than one brings no benefit. The point is to pick one; having both in place and out of sync is a common failure.
 
 **Q4: Can Traditional/Simplified cannibalization still happen after using the generator?**
 Tag-level errors get eliminated, but cannibalization has other causes: a misconfigured canonical, or Simplified content that's too close to the Traditional. Pair it with a hreflang-mistakes troubleshooting checklist to hunt those down.
