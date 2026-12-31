@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技术 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-17
-date_updated: 2026-07-17
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hant: new-site-90-days-seo
   en: new-site-90-days-seo
@@ -17,14 +18,14 @@ translations:
 
 ## 先接受一个事实：前 90 天几乎不会有排名
 
-新站没有历史、没有外链、没有品牌搜索，Google 需要时间观察你。多数新站要 3–6 个月才开始有稳定的自然流量，这不是你做错了什么，是机制如此。所以 90 天清单的设计逻辑是：**把所有「一次做对就不用重做」的事情做完**，让第 4 个月起的内容火力不被技术债拖累。
+新站没有历史、没有外链、没有品牌搜索，Google 需要时间观察你。Google 官方表示（[SEO 入门指南](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)）调整的效果可能数小时到数个月才显现，建议等几周再评估；实务上新站常需数个月才有稳定的自然流量，这不是你做错了什么，是机制如此。所以 90 天清单的设计逻辑是：**把所有「一次做对就不用重做」的事情做完**，让第 4 个月起的内容火力不被技术债拖累。
 
 ## 第 1–30 天：技术地基（做错要重做的都在这）
 
 1. **网址结构定案**：语言目录（`/zh-hans/`）、内容目录（`/blog/`）、小写、连字号、不带日期。上线后改网址结构等于搬家。
-2. **HTTPS＋单一标准域名**：www 或非 www 择一，另一个 301 过去。
-3. **GSC＋Sitemap**：提交 Search Console、上传 sitemap.xml，这是你前 90 天唯一可信的数据来源。
-4. **robots.txt 检查**：确认没挡 Googlebot，也确认没挡 GPTBot、PerplexityBot 等 AI 爬虫——2026 年的新站从第一天就该同时做 SEO 和 GEO。
+2. **HTTPS＋单一标准域名**：www 或非 www 择一，另一个 301 过去（[Google 建议](https://developers.google.com/search/docs/crawling-indexing/301-redirects)选定一个偏好网址并用跳转导向它）。
+3. **GSC＋Sitemap**：提交 Search Console、上传 sitemap.xml（Google 说明 [sitemap 并非必要](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)，但有助于让它知道你在意的网址），GSC 是你前 90 天最可信的数据来源。
+4. **robots.txt 检查**：确认没挡 Googlebot，也确认没误挡 OAI-SearchBot、PerplexityBot 这类搜索型 AI 爬虫（挡 OAI-SearchBot 的网站[不会出现在 ChatGPT 搜索答案](https://developers.openai.com/api/docs/bots)；GPTBot 则是训练用，是否开放依你的政策，[Perplexity 的说明见此](https://docs.perplexity.ai/guides/bots)）。另外注意 robots.txt [不是把页面挡出 Google 的机制](https://developers.google.com/search/docs/crawling-indexing/robots/intro)，要用 noindex。2026 年的新站从第一天就该同时做 SEO 和 GEO。
 5. **基本 Schema**：全站 Organization＋文章页 Article，把「这是谁的网站」讲清楚。
 6. **速度底线**：Core Web Vitals 及格即可，不要在流量还是 0 的时候花两周调 LCP。
 
@@ -49,6 +50,14 @@ translations:
 | 每天查排名 | 前 90 天排名剧烈波动，查了只会焦虑 |
 | 同时开多语言 | 单语言先跑通，繁简英同开会把资源摊薄三倍 |
 | 大量 AI 产文不审稿 | 新站没有信任额度，空壳文的伤害是加倍的 |
+
+## 参考资料
+
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)（Google Search Central）
+- [Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)（Google Search Central）
+- [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)（Google Search Central）
+- [Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots)（OpenAI）
+- [Perplexity Crawlers](https://docs.perplexity.ai/guides/bots)（Perplexity）
 
 ## 常见问题（FAQ）
 

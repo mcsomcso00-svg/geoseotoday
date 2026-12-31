@@ -6,7 +6,8 @@ intent: commercial
 cluster: Off-page SEO
 author: GeoSeoToday
 date_published: 2026-07-23
-date_updated: 2026-07-23
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hant: link-building-guide
   zh-hans: link-building-guide
@@ -17,7 +18,7 @@ translations:
 
 ## Background: do backlinks still matter?
 
-Yes, but their role has shifted. Links remain one of the core signals Google uses to judge authority, but several updates since 2024 have visibly lowered the weight of raw link *count* while sharpening the ability to judge link *quality and naturalness* — and SpamBrain keeps getting better at spotting paid-link patterns. At the same time, one off-site signal keeps climbing in importance: **brand search volume**. Someone actively searching for your name is proof of authority that no link can buy.
+Yes, but their role has shifted. Links remain one of the core signals Google uses to judge authority, and Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) explicitly list buying or selling links, excessive link exchanges, and "optimized anchor text" in paid articles, guest posts or press releases as link spam — so the emphasis is link *quality and naturalness*, not count. At the same time, one off-site signal keeps climbing in importance: **brand search volume**. Someone actively searching for your name is proof of authority that no link can buy.
 
 So the off-page strategy for 2026 runs on two tracks: one is sustainable link acquisition, the other is building up your brand as an entity. This guide unfolds in a "defend first, then attack" order.
 
@@ -37,7 +38,7 @@ An excessive share of exact-match anchors is the manipulation pattern the algori
 
 ## Lesson 2: Spam backlinks — most of the time you do nothing
 
-Open Ahrefs, see a few hundred spam domains pointing at you, and your first reaction is usually panic. Start with the conclusion: **Google already ignores the vast majority of spam links automatically, and disavow is only needed when you receive a manual penalty or face a clear negative-SEO attack.** Blindly disavowing can actually harm legitimate links by mistake.
+Open Ahrefs, see a few hundred spam domains pointing at you, and your first reaction is usually panic. Start with the conclusion: **Google can usually tell which links to trust, and [it says](https://support.google.com/webmasters/answer/2648487) most sites will not need the disavow tool — consider it only when a large number of spammy or artificial links has caused, or is likely to cause, a manual action.** Blindly disavowing can actually harm legitimate links by mistake.
 
 The decision process:
 
@@ -115,13 +116,20 @@ If you're learning off-page systematically for the first time, work through this
 
 One reminder: off-page is the area of SEO where "doing nothing" has the highest value. Not rushing to disavow when you see spam links, not being tempted when you get a link-selling quote, not following along when a competitor buys links and spikes their rankings — the cost and risk saved by those three "hold backs" often exceed the return of any active tactic.
 
+## Sources
+
+- [Spam policies for Google web search — Link spam](https://developers.google.com/search/docs/essentials/spam-policies) (Google Search Central)
+- [Disavow links to your site](https://support.google.com/webmasters/answer/2648487) (Google Search Console Help)
+- [Evolving "nofollow" – new ways to identify the nature of links](https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify) (Google Search Central Blog, 2019)
+- [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) (Google Search Central)
+
 ## Frequently Asked Questions (FAQ)
 
 **Q1: With no bought links at all, how long until a new site gets backlinks?**
 If you build a linkable asset in the first quarter (a free tool is fastest), natural citations usually start appearing in 3–6 months. Use guest posting and digital PR to supply the initial momentum early on.
 
 **Q2: Do nofollow links have value?**
-Yes. Since 2019 Google has treated nofollow as a "hint" rather than an absolute directive; and the real traffic and brand exposure a nofollow link brings convert into brand search, a stronger signal.
+Yes. Since [September 2019 Google has treated nofollow as a ranking "hint"](https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify) (and for crawling and indexing since March 1, 2020) rather than an absolute directive; and the real traffic and brand exposure a nofollow link brings convert into brand search, a stronger signal.
 
 **Q3: How should I split budget between links and content?**
 The 2026 recommendation is 7:3 in favor of content. Because the best link strategy (linkable assets) is itself a content investment, while the risk and price of low-quality links are both rising.

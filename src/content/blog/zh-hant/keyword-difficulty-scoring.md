@@ -6,14 +6,15 @@ intent: informational
 cluster: Off-page & 關鍵字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-08-09
-date_updated: 2026-08-09
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hans: keyword-difficulty-scoring
   en: keyword-difficulty-scoring
 ---
 # 關鍵字難度到底怎麼算：三家工具的 KD 分數為何差這麼多
 
-**同一個關鍵字，Ahrefs、Semrush、Moz 給的難度分數常相差 15 到 40 分，因為三家的 KD 演算法幾乎只看「前幾名的外鏈數」，忽略搜尋意圖與內容深度。** 所以工具分數只能當粗篩，真正該打的仗是打開前十名逐一看內容——一個 KD 70 但前十名全是薄弱舊文的詞，遠比 KD 40 但前十名都是權威深文的詞好打。
+**同一個關鍵字，Ahrefs、Semrush、Moz 給的難度分數常相差 15 到 40 分，因為三家的 KD 演算法主要看「前幾名的外鏈與權威度」，忽略搜尋意圖與內容深度。** 所以工具分數只能當粗篩，真正該打的仗是打開前十名逐一看內容——一個 KD 70 但前十名全是薄弱舊文的詞，遠比 KD 40 但前十名都是權威深文的詞好打。
 
 ## 為什麼三家的 KD 數字對不起來？
 
@@ -22,10 +23,10 @@ translations:
 | 工具 | KD 分數（範例） | 分數主要來自 | 明顯忽略的因素 |
 |---|---|---|---|
 | Ahrefs | 42 | 前 10 名的引用網域數（referring domains）中位數 | 內容品質、搜尋意圖、頁面權威 |
-| Semrush | 58 | 外鏈＋網域權重＋部分 SERP 特徵 | 內容深度、實際點擊競爭 |
+| Semrush | 58 | 外鏈＋Authority Score＋搜尋量與 SERP 特徵 | 內容深度、實際點擊競爭 |
 | Moz | 35 | Page Authority / Domain Authority 加權 | 意圖匹配、內容新鮮度 |
 
-同一個詞，三個分數（42 / 58 / 35）落差就有 23 分。這不是誰算錯，而是三家在回答不同的問題：Ahrefs 問「要拿到多少外鏈才排得進去」，Semrush 摻了更多 SERP 訊號，Moz 則以自家 DA/PA 為核心。**把 KD 當成跨工具可比較的絕對值，是關鍵字研究最常見的誤用。**
+同一個詞，三個分數（42 / 58 / 35）落差就有 23 分。這不是誰算錯，而是三家在回答不同的問題：Ahrefs 問「要拿到多少外鏈才排得進去」（其[官方說明](https://ahrefs.com/blog/keyword-difficulty/)指出 KD 依前 10 名頁面的引用網域數估算，並不反映內容品質、意圖是否滿足或新鮮度）；Semrush 除了外鏈與 Authority Score，還納入搜尋量、SERP 特徵與品牌詞等（見其[官方說明](https://www.semrush.com/blog/keyword-difficulty/)，公式未公開）；Moz 則以自家 DA/PA 為核心（上表數字為示意範例，非實測）。**把 KD 當成跨工具可比較的絕對值，是關鍵字研究最常見的誤用。**
 
 ## KD 演算法真正衡量的是什麼
 
@@ -54,6 +55,12 @@ translations:
 
 要，但只當「粗篩漏斗的第一層」。正確用法是三步：**先用工具 KD 批量剔除明顯打不動的巨頭詞（KD 極高＋前十全大站）→ 對通過的候選詞打開 SERP 跑上面的六項手動評分 → 對值得投入的詞才正式產內容。** 工具負責量（一次篩幾百個詞），手動評分負責準（決定真正動手的那幾個）。只信工具分數，你會錯過大量「高 KD 但實際好打」的機會詞。
 
+## 參考資料
+
+- [Keyword Difficulty for SEO: What It Is and How to Use It](https://ahrefs.com/blog/keyword-difficulty/)（Ahrefs）
+- [Keyword Difficulty and Personal Keyword Difficulty](https://www.semrush.com/blog/keyword-difficulty/)（Semrush）
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（Aggarwal 等，arXiv，2023）
+
 ## 常見問題（FAQ）
 
 **Q1：哪一家的 KD 最準？**
@@ -66,7 +73,7 @@ translations:
 新站確實該從低競爭長尾切入累積權威，但判斷「低競爭」要靠手動看 SERP，不是只看工具分數。很多工具標 KD 30 的詞，前十名其實是意圖精準的深文，新站照樣打不動。
 
 **Q4：AI 搜尋時代，KD 還有意義嗎？**
-外鏈導向的 KD 對「被 AI 引用」幾乎沒有預測力——AI 挑來源看的是答案形狀、結構清晰度與實體可信度，不是外鏈數。想被引用，該評估的是內容的可摘取性，而非傳統 KD。
+外鏈導向的 KD 對「被 AI 引用」幾乎沒有預測力——AI 挑來源看的是答案形狀、結構清晰度與實體可信度，不是外鏈數。學術上的 [GEO 論文](https://arxiv.org/abs/2311.09735)也顯示，內容策略對生成式引擎可見度的影響因領域而異（最高約 40%）。想被引用，該評估的是內容的可摘取性，而非傳統 KD。
 
 ---
 

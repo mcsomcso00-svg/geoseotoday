@@ -6,7 +6,8 @@ intent: commercial
 cluster: 多语言 / 国际 SEO（群集 5）
 author: GeoSeoToday
 date_published: 2026-07-27
-date_updated: 2026-07-27
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hant: multilingual-seo-guide
   en: multilingual-seo-guide
@@ -25,7 +26,7 @@ translations:
 
 ## 模块 1：hreflang——多语言站的地基
 
-hreflang 告诉搜索引擎「这一页有哪些语言／地区版本」，让每个用户被导向正确版本。三个实作载体择一：HTML head、HTTP header 或 sitemap。基本形式：
+hreflang 告诉搜索引擎「这一页有哪些语言／地区版本」，让每个用户被导向正确版本。三个实作载体择一：HTML head、HTTP header 或 sitemap（见 [Google 官方文档](https://developers.google.com/search/docs/specialty/international/localized-versions)，文档并列有 `zh-Hant`、`zh-Hans` 等写法）。基本形式：
 
 ```html
 <link rel="alternate" hreflang="zh-Hant" href="https://example.com/zh-hant/page/" />
@@ -60,7 +61,7 @@ hreflang 告诉搜索引擎「这一页有哪些语言／地区版本」，让�
 
 架构定了之后，做两件配套：
 
-- **分语言 sitemap**：每种语言各一份 sitemap（如 `sitemap-zh-hant.xml`），再用 sitemap index 汇总。好处是能在 GSC 分别看每个语言的收录率，问题定位快 10 倍。设定方法另有专门的走查。
+- **分语言 sitemap**：每种语言各一份 sitemap（如 `sitemap-zh-hant.xml`），再用 sitemap index 汇总（Google 规定[单个 sitemap 上限为 50MB 或 5 万个网址](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)，超过就必须拆分）。好处是能在 GSC 分别看每个语言的收录率，问题定位快 10 倍。设定方法另有专门的走查。
 - **GSC 分文件夹追踪**：用「网址前置字元」为每个语言目录各建一个资源，曝光、点击、收录问题全部分语言呈现。操作步骤另有专门指南。
 
 没有这两件配套，你的多语言站就是一个黑箱：总流量在动，但你不知道是哪个语言在动。
@@ -79,7 +80,7 @@ hreflang 告诉搜索引擎「这一页有哪些语言／地区版本」，让�
 
 技术做对只是及格，内容决定上限。两个原则：
 
-1. **本地化 ≠ 翻译**：机器翻译再通顺，也翻不出当地的搜索习惯、范例与文化脉络。Google 对「纯机器翻译的规模化页面」的态度等同低质量规模化内容。该全文本地化还是轻度翻译，取决于页面的商业价值，决策框架另有专文。
+1. **本地化 ≠ 翻译**：机器翻译再通顺，也翻不出当地的搜索习惯、范例与文化脉络。Google 的[垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)针对「大量生成却未为用户增加价值」的页面，机器翻译的规模化页面同样有此风险。该全文本地化还是轻度翻译，取决于页面的商业价值，决策框架另有专文。
 2. **关键词研究每个语言各做一次**：不要把繁中关键词清单翻译成英文清单——两个市场搜索的问题本身就不同。方法另有专门介绍。
 
 最后，把常见的坑一次扫过：自动依 IP 强制跳转、hreflang 与 canonical 打架、语言切换器挡爬虫、只翻正文不翻 meta——8 个高频错误的完整清单另有专文汇整。
@@ -93,7 +94,7 @@ hreflang 告诉搜索引擎「这一页有哪些语言／地区版本」，让�
 3. x-default 已设定且指向合理的默认版本。
 4. 每个语言各有一份 sitemap，并列入 sitemap index。
 5. GSC 已为每个语言目录建立独立资源。
-6. 没有依 IP 自动强制跳转（Googlebot 大多从美国来，强制跳转等于让它永远看不到其他语言）。
+6. 没有依 IP 自动强制跳转（Googlebot 默认的 IP [看起来位于美国](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)，强制跳转可能让它看不到其他语言；Google 也[建议避免按语言自动跳转](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)）。
 7. canonical 指向自己，没有跨语言 canonical。
 8. title、meta description、图片 alt 都已本地化，不是只翻正文。
 9. 语言切换器是真实的 `<a href>` 链接，爬虫可循线发现所有版本。
@@ -119,13 +120,21 @@ hreflang 告诉搜索引擎「这一页有哪些语言／地区版本」，让�
 
 扩张新语言时，建议套用「70 分复制法」：不要企图第一天就把新语言做到与主语言同等规模，而是先挑主语言表现最好的 20% 页面（用 GSC 点击数排序），将这批页面完整本地化并配齐 hreflang 与独立 sitemap，观察 2–3 个月的收录与流量表现，确认技术管线通了、市场有反应，再逐步扩充其余内容。这个做法把新语言的试错成本压到最低——如果连最强的 20% 页面在新市场都没有反应，问题就出在市场选择而不是执行，及早止损比硬撑全站本地化划算得多。
 
+## 参考资料
+
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions)（Google Search Central）
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)（Google Search Central）
+- [Locale-adaptive pages](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)（Google Search Central）
+- [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)（Google Search Central）
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central）
+
 ## 常见问题（FAQ）
 
 **Q1：先做几个语言比较好？**
 先把 1 个语言做到有机流量稳定，再扩第 2 个。同时开 5 个语言的结果通常是 5 个都做一半——多语言的成本不在翻译，在每个语言的持续维护。
 
 **Q2：hreflang 做错会被惩罚吗？**
-不会被惩罚，但会失效——Google 直接忽略错误的标注，然后用自己的判断分配版本，结果往往就是繁简蚕食。是「白做」而不是「扣分」。
+不会被惩罚，但会失效——[Google 会忽略](https://developers.google.com/search/docs/specialty/international/localized-versions)错误的标注，然后用自己的判断分配版本，结果往往就是繁简蚕食。是「白做」而不是「扣分」。
 
 **Q3：小网站需要 ccTLD 吗？**
 几乎不需要。子目录架构让所有语言共享域名权威，对资源有限的网站是压倒性的正确选择。

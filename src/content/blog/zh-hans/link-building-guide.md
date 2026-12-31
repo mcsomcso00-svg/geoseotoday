@@ -6,7 +6,8 @@ intent: commercial
 cluster: Off-page & 关键字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-23
-date_updated: 2026-07-23
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hant: link-building-guide
   en: link-building-guide
@@ -17,7 +18,7 @@ translations:
 
 ## 背景：外链还重要吗？
 
-重要，但角色变了。链接仍是 Google 评估权威的核心信号之一，但 2024 年之后的几次更新明显降低了「链接数量」的权重、提高了「链接质量与自然度」的判别能力；同时 SpamBrain 对付费链接模式的识别越来越准。与此同时，一个站外信号的重要性持续上升：**品牌搜索量**——有人主动搜索你的名字，是任何链接都买不到的权威证明。
+重要，但角色变了。链接仍是 Google 评估权威的核心信号之一，而 Google 的[垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)明确把买卖链接、过度互换链接、以及付费文章／客座文章／新闻稿中的「优化锚文本」列为链接垃圾（link spam），因此重点是链接质量与自然度，而不是数量。与此同时，一个站外信号的重要性持续上升：**品牌搜索量**——有人主动搜索你的名字，是任何链接都买不到的权威证明。
 
 所以 2026 年的 off-page 策略是双轨的：一轨是可持续的链接获取，另一轨是品牌实体的累积。本指南按「先守后攻」的顺序展开。
 
@@ -37,7 +38,7 @@ translations:
 
 ## 第二课：垃圾外链——大部分情况你什么都不用做
 
-打开 Ahrefs 看到几百个 spam domain 指向你，第一反应通常是恐慌。先记住结论：**Google 早已自动忽略绝大多数垃圾链接，disavow 只在收到人工处罚或明确的负面 SEO 攻击时才需要**。盲目 disavow 反而可能误伤正常链接。
+打开 Ahrefs 看到几百个 spam domain 指向你，第一反应通常是恐慌。先记住结论：**Google 通常能自行判断哪些链接可信，[官方表示](https://support.google.com/webmasters/answer/2648487)大多数网站不需要 disavow 工具——只有在大量垃圾或人工链接已造成、或很可能造成人工处置（manual action）时才考虑**。盲目 disavow 反而可能误伤正常链接。
 
 判断流程：
 
@@ -115,13 +116,20 @@ Off-page 的另一半是关键词研究，因为它决定你的权重该灌向�
 
 一个提醒：off-page 是 SEO 里「不动作」价值最高的领域。看到垃圾外链不乱 disavow、收到卖链报价不心动、对手买链暴冲排名时不跟进——这三个「忍住」省下的成本与风险，往往超过任何主动战术的收益。
 
+## 参考资料
+
+- [Spam policies for Google web search — Link spam](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central）
+- [Disavow links to your site](https://support.google.com/webmasters/answer/2648487)（Google Search Console Help）
+- [Evolving "nofollow" – new ways to identify the nature of links](https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify)（Google Search Central Blog, 2019）
+- [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)（Google Search Central）
+
 ## 常见问题（FAQ）
 
 **Q1：完全不买链，新站要多久才有外链？**
 如果第一季就做出可链接资产（免费工具最快），通常 3–6 个月开始出现自然引用。前期用访客文章与数字 PR 补足初速。
 
 **Q2：nofollow 链接有价值吗？**
-有。Google 自 2019 年起把 nofollow 视为「提示」而非绝对指令；且 nofollow 链接带来的真实流量与品牌曝光，会转化成品牌搜索这个更强的信号。
+有。Google 自 [2019 年 9 月起把 nofollow 视为排名「提示」](https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify)（抓取与索引层面自 2020 年 3 月 1 日起同样视为提示）而非绝对指令；且 nofollow 链接带来的真实流量与品牌曝光，会转化成品牌搜索这个更强的信号。
 
 **Q3：外链和内容该怎么分配预算？**
 2026 年的建议是 7:3 偏内容。因为最好的外链策略（可链接资产）本身就是内容投资，而低质量外链的风险与价格都在上升。

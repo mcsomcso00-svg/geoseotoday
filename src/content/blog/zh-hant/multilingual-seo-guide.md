@@ -6,7 +6,8 @@ intent: commercial
 cluster: 多語言 / 國際 SEO（群集 5）
 author: GeoSeoToday
 date_published: 2026-07-27
-date_updated: 2026-07-27
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hans: multilingual-seo-guide
   en: multilingual-seo-guide
@@ -25,7 +26,7 @@ translations:
 
 ## 模組 1：hreflang——多語言站的地基
 
-hreflang 告訴搜尋引擎「這一頁有哪些語言／地區版本」，讓每個使用者被導向正確版本。三個實作載體擇一：HTML head、HTTP header 或 sitemap。基本形式：
+hreflang 告訴搜尋引擎「這一頁有哪些語言／地區版本」，讓每個使用者被導向正確版本。三個實作載體擇一：HTML head、HTTP header 或 sitemap（見 [Google 官方文件](https://developers.google.com/search/docs/specialty/international/localized-versions)，文件並列有 `zh-Hant`、`zh-Hans` 等寫法）。基本形式：
 
 ```html
 <link rel="alternate" hreflang="zh-Hant" href="https://example.com/zh-hant/page/" />
@@ -60,7 +61,7 @@ hreflang 告訴搜尋引擎「這一頁有哪些語言／地區版本」，讓�
 
 架構定了之後，做兩件配套：
 
-- **分語言 sitemap**：每種語言各一份 sitemap（如 `sitemap-zh-hant.xml`），再用 sitemap index 彙總。好處是能在 GSC 分別看每個語言的索引率，問題定位快 10 倍。設定方法見〈[每種語言各一份 sitemap 怎麼設](/zh-hant/blog/multilingual-sitemap/)〉。
+- **分語言 sitemap**：每種語言各一份 sitemap（如 `sitemap-zh-hant.xml`），再用 sitemap index 彙總（Google 規定[單一 sitemap 上限為 50MB 或 5 萬個網址](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)，超過就必須拆分）。好處是能在 GSC 分別看每個語言的索引率，問題定位快 10 倍。設定方法見〈[每種語言各一份 sitemap 怎麼設](/zh-hant/blog/multilingual-sitemap/)〉。
 - **GSC 分資料夾追蹤**：用「網址前置字元」為每個語言目錄各建一個資源，曝光、點擊、索引問題全部分語言呈現。操作步驟見〈[GSC 如何依語言資料夾分開追蹤](/zh-hant/blog/gsc-multilingual-tracking/)〉。
 
 沒有這兩件配套，你的多語言站就是一個黑箱：總流量在動，但你不知道是哪個語言在動。
@@ -79,7 +80,7 @@ hreflang 告訴搜尋引擎「這一頁有哪些語言／地區版本」，讓�
 
 技術做對只是及格，內容決定上限。兩個原則：
 
-1. **在地化 ≠ 翻譯**：機器翻譯再通順，也翻不出當地的搜尋習慣、範例與文化脈絡。Google 對「純機器翻譯的規模化頁面」的態度等同低品質規模化內容。該全文在地化還是輕度翻譯，取決於頁面的商業價值，決策框架見〈[在地化 vs 翻譯：為什麼不能只丟機器翻譯](/zh-hant/blog/localization-vs-translation/)〉。
+1. **在地化 ≠ 翻譯**：機器翻譯再通順，也翻不出當地的搜尋習慣、範例與文化脈絡。Google 的[垃圾內容政策](https://developers.google.com/search/docs/essentials/spam-policies)針對「大量生成卻未為使用者增加價值」的頁面，機器翻譯的規模化頁面同樣有此風險。該全文在地化還是輕度翻譯，取決於頁面的商業價值，決策框架見〈[在地化 vs 翻譯：為什麼不能只丟機器翻譯](/zh-hant/blog/localization-vs-translation/)〉。
 2. **關鍵字研究每個語言各做一次**：不要把繁中關鍵字清單翻譯成英文清單——兩個市場搜尋的問題本身就不同。方法見〈[多語言關鍵字研究：各語言各自做](/zh-hant/blog/multilingual-keyword-research/)〉。
 
 最後，把常見的坑一次掃過：自動依 IP 強制轉址、hreflang 與 canonical 打架、語言切換器擋爬蟲、只翻內文不翻 meta——8 個高頻錯誤的完整清單見〈[國際 SEO 常見錯誤 8 個](/zh-hant/blog/international-seo-mistakes/)〉。
@@ -93,7 +94,7 @@ hreflang 告訴搜尋引擎「這一頁有哪些語言／地區版本」，讓�
 3. x-default 已設定且指向合理的預設版本。
 4. 每個語言各有一份 sitemap，並列入 sitemap index。
 5. GSC 已為每個語言目錄建立獨立資源。
-6. 沒有依 IP 自動強制轉址（Googlebot 大多從美國來，強制轉址等於讓它永遠看不到其他語言）。
+6. 沒有依 IP 自動強制轉址（Googlebot 預設的 IP [看起來位於美國](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)，強制轉址可能讓它看不到其他語言；Google 也[建議避免依語言自動轉址](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)）。
 7. canonical 指向自己，沒有跨語言 canonical。
 8. title、meta description、圖片 alt 都已在地化，不是只翻內文。
 9. 語言切換器是真實的 `<a href>` 連結，爬蟲可循線發現所有版本。
@@ -119,13 +120,21 @@ hreflang 告訴搜尋引擎「這一頁有哪些語言／地區版本」，讓�
 
 擴張新語言時，建議套用「70 分複製法」：不要企圖第一天就把新語言做到與主語言同等規模，而是先挑主語言表現最好的 20% 頁面（用 GSC 點擊數排序），將這批頁面完整在地化並配齊 hreflang 與獨立 sitemap，觀察 2–3 個月的索引與流量表現，確認技術管線通了、市場有反應，再逐步擴充其餘內容。這個做法把新語言的試錯成本壓到最低——如果連最強的 20% 頁面在新市場都沒有反應，問題就出在市場選擇而不是執行，及早止損比硬撐全站在地化划算得多。
 
+## 參考資料
+
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions)（Google Search Central）
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)（Google Search Central）
+- [Locale-adaptive pages](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)（Google Search Central）
+- [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)（Google Search Central）
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central）
+
 ## 常見問題（FAQ）
 
 **Q1：先做幾個語言比較好？**
 先把 1 個語言做到有機流量穩定，再擴第 2 個。同時開 5 個語言的結果通常是 5 個都做一半——多語言的成本不在翻譯，在每個語言的持續維護。
 
 **Q2：hreflang 做錯會被懲罰嗎？**
-不會被懲罰，但會失效——Google 直接忽略錯誤的標註，然後用自己的判斷分配版本，結果往往就是繁簡蠶食。是「白做」而不是「扣分」。
+不會被懲罰，但會失效——[Google 會忽略](https://developers.google.com/search/docs/specialty/international/localized-versions)錯誤的標註，然後用自己的判斷分配版本，結果往往就是繁簡蠶食。是「白做」而不是「扣分」。
 
 **Q3：小網站需要 ccTLD 嗎？**
 幾乎不需要。子目錄架構讓所有語言共享網域權威，對資源有限的網站是壓倒性的正確選擇。

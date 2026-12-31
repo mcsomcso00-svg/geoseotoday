@@ -6,7 +6,8 @@ intent: informational
 cluster: Multilingual SEO
 author: GeoSeoToday
 date_published: 2026-07-26
-date_updated: 2026-07-26
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hant: international-seo-mistakes
   zh-hans: international-seo-mistakes
@@ -18,13 +19,13 @@ translations:
 ## Mistake 1: hreflang with no return link or no self-reference
 
 **Symptom:** language versions cannibalize each other in the rankings; your Simplified Chinese page shows up in Taiwanese results.
-**Cause:** hreflang is a two-way contract. The moment page A points to page B but page B doesn't point back, Google ignores the whole annotation set — and skipping the self-reference breaks it the same way. This is the number-one cause of Traditional-vs-Simplified self-cannibalization.
+**Cause:** hreflang is a two-way contract. If page A points to page B but page B doesn't point back, [Google's documentation](https://developers.google.com/search/docs/specialty/international/localized-versions) says the tags are ignored, and each language version must list itself as well as every other version. This is the number-one cause of Traditional-vs-Simplified self-cannibalization.
 **The fix:** on every page, list all language versions plus a self-reference plus x-default, kept bidirectionally consistent. Crawl the whole site with a tool to verify, and cross-check the country × directory split in GSC.
 
 ## Mistake 2: shipping raw machine translation as your localized version
 
 **Symptom:** the foreign-language version has a low indexing rate and near-zero clicks; 90 days in, it's a pile of zero-click pages.
-**Cause:** raw MT gets the wording subtly wrong, misses the local keyword, and reuses examples that mean nothing to a local reader — with zero appeal, while dragging down your site-wide quality signal. This is exactly how you manufacture content debt.
+**Cause:** raw MT gets the wording subtly wrong, misses the local keyword, and reuses examples that mean nothing to a local reader — with zero appeal, while possibly dragging down your site-wide quality signal. Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) treat mass-produced pages that add no value for users as abuse, and list automated transformations such as translating under scraped content. This is exactly how you manufacture content debt.
 **The fix:** treat MT as a first draft only. Before publishing, run it through a local editor: fix the wording, rewrite the title / meta / slug, and swap in local examples.
 
 ## Mistake 3: translating a keyword list instead of doing native research
@@ -37,12 +38,12 @@ translations:
 
 **Symptom:** multiple domains each struggling alone, with authority scattered; or the same language living on both a subdomain and a subdirectory, cannibalizing itself.
 **Cause:** several structures grew up without a single deliberate decision.
-**The fix:** in most cases, choose subdirectories (`/en/`, `/zh-hant/`, `/zh-hans/`) — they share the domain's authority and cost the least to maintain. Reserve ccTLDs and subdomains for cases with a clear legal or organizational requirement.
+**The fix:** in most cases, choose subdirectories (`/en/`, `/zh-hant/`, `/zh-hans/`) — they share the domain's authority and cost the least to maintain. Reserve ccTLDs and subdomains for cases with a clear legal or organizational requirement. Google's [multi-regional guide](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) compares the three: ccTLDs give the clearest geotargeting but are expensive, subdomains are easy to set up, subdirectories are low-maintenance.
 
 ## Mistake 5: forced redirects based on IP
 
-**Symptom:** users can't freely switch language; Googlebot (which crawls mostly from US IPs) only ever sees the English version, so the other languages index abnormally.
-**Cause:** detecting IP and 302-redirecting locks the crawler into a single version.
+**Symptom:** users can't freely switch language; Googlebot's default IP addresses [appear to be based in the USA](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages) (it also crawls from outside the US), so it may only ever see the English version and the other languages index abnormally.
+**Cause:** detecting IP and force-redirecting locks the crawler into a single version; Google also [advises avoiding automatic redirects by language](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) and notes that IP location analysis is generally not reliable.
 **The fix:** make every language version directly accessible. Suggest a language with a dismissible banner rather than a forced redirect, and leave the routing to hreflang.
 
 ## Mistake 6: ignoring the target market's search engine
@@ -70,6 +71,13 @@ translations:
 5. Does each language have its own sitemap?
 
 If you can't answer or get two of the five wrong, it's worth scheduling a full audit.
+
+## Sources
+
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) (Google Search Central)
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions) (Google Search Central)
+- [Locale-adaptive pages](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages) (Google Search Central)
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies) (Google Search Central)
 
 ## FAQ
 

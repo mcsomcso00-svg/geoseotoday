@@ -6,7 +6,8 @@ intent: informational
 cluster: 多語言 / 國際 SEO（群集 5）
 author: GeoSeoToday
 date_published: 2026-07-26
-date_updated: 2026-07-26
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hans: international-seo-mistakes
   en: international-seo-mistakes
@@ -18,13 +19,13 @@ translations:
 ## 錯誤 1：hreflang 缺回連或漏自我參照
 
 **症狀**：繁簡版本互搶排名、簡中頁出現在台灣搜尋結果。
-**原因**：hreflang 是雙向合約——只要 A 頁指向 B 頁、B 頁沒指回來，整組標註就被 Google 忽略；漏掉自我參照同樣會失效。這是繁簡自我蠶食的頭號原因。
+**原因**：hreflang 是雙向合約——只要 A 頁指向 B 頁、B 頁沒指回來，[Google 官方說明](https://developers.google.com/search/docs/specialty/international/localized-versions)這組標註會被忽略；每個語言版本也必須列出自己與其他所有版本。這是繁簡自我蠶食的頭號原因。
 **修法**：每頁列出全部語言＋自我參照＋x-default，雙向一致；用爬蟲工具全站掃描，並在 GSC 用國家×目錄交叉驗證分流。細節見〈[hreflang 常見錯誤導致繁簡自我蠶食](/zh-hant/blog/hreflang-mistakes/)〉。
 
 ## 錯誤 2：機器翻譯直出當多語版本
 
 **症狀**：外語版本收錄率低、點擊趨近於零，90 天後變成一堆 0 點擊頁面。
-**原因**：機翻直出的頁面用詞不當地、關鍵字錯位、範例照搬，對當地讀者毫無吸引力，還會拖累全站品質訊號——這就是製造內容負債。
+**原因**：機翻直出的頁面用詞不當地、關鍵字錯位、範例照搬，對當地讀者毫無吸引力，還可能拖累全站品質訊號——這就是製造內容負債。Google 的[垃圾內容政策](https://developers.google.com/search/docs/essentials/spam-policies)把大量生成卻沒有為使用者增加價值的頁面列為濫用，並把「翻譯」等自動化轉換列在抓取內容的情形。
 **修法**：機翻只能當草稿，發布前必須經過在地編輯：校對用詞、重寫 title/meta/slug、更換當地範例。
 
 ## 錯誤 3：翻譯關鍵字清單，不做原生研究
@@ -37,12 +38,12 @@ translations:
 
 **症狀**：多個網域各自苦撐、權重分散；或同一語言同時存在於子網域與子目錄，互相蠶食。
 **原因**：沒有明確決策就長出多種架構。
-**修法**：多數情況選子目錄（`/zh-hant/`、`/zh-hans/`、`/en/`）——共享網域權重、維護成本最低；ccTLD 與子網域只留給有明確法規或組織需求的情境。比較表見〈[多語言站架構：子目錄 vs 子網域 vs ccTLD](/zh-hant/blog/multilingual-site-structure/)〉。
+**修法**：多數情況選子目錄（`/zh-hant/`、`/zh-hans/`、`/en/`）——共享網域權重、維護成本最低；ccTLD 與子網域只留給有明確法規或組織需求的情境。Google 的[多地區網站說明](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)比較了三者：ccTLD 地理指向最明確但成本高，子網域易設定，子目錄易維護。比較表見〈[多語言站架構：子目錄 vs 子網域 vs ccTLD](/zh-hant/blog/multilingual-site-structure/)〉。
 
 ## 錯誤 5：依 IP 自動強制轉址
 
-**症狀**：使用者無法自由切換語言；Googlebot（多數從美國 IP 抓取）只看得到英文版，其他語言收錄異常。
-**原因**：用 IP 判斷後 302 強制跳轉，等於把爬蟲鎖在單一版本。
+**症狀**：使用者無法自由切換語言；Googlebot 預設的 IP 位址[看起來位於美國](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)（但也會從美國以外的 IP 抓取），只看得到英文版，其他語言收錄異常。
+**原因**：用 IP 判斷後強制跳轉，等於把爬蟲鎖在單一版本；Google 也[建議避免依語言自動轉址](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)，且指出 IP 定位並不可靠。
 **修法**：讓所有語言版本都能被直接存取，語言建議用「可關閉的提示橫幅」而不是強制轉址；分流交給 hreflang。
 
 ## 錯誤 6：忽略目標市場的搜尋引擎
@@ -70,6 +71,13 @@ translations:
 5. 每個語言有自己的 sitemap 嗎？
 
 五題有任兩題答不出來或答錯，就值得安排一次完整健檢。
+
+## 參考資料
+
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)（Google Search Central）
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions)（Google Search Central）
+- [Locale-adaptive pages](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)（Google Search Central）
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central）
 
 ## 常見問題（FAQ）
 

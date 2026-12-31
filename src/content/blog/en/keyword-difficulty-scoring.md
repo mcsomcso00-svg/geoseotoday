@@ -6,14 +6,15 @@ intent: informational
 cluster: Off-page SEO
 author: GeoSeoToday
 date_published: 2026-08-09
-date_updated: 2026-08-09
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hant: keyword-difficulty-scoring
   zh-hans: keyword-difficulty-scoring
 ---
 # Keyword Difficulty Scoring: Why Three Tools Give the Same Keyword Wildly Different KD
 
-**For the same keyword, Ahrefs, Semrush, and Moz routinely disagree by 15 to 40 points, because each tool's KD algorithm looks almost entirely at "how many backlinks the top-ranking pages have" and ignores search intent and content depth.** So the tool score is only a coarse filter. The fight that actually decides winnability is opening the top 10 and reading it — a KD-70 term whose top 10 is all thin, dated posts is far easier than a KD-40 term whose top 10 is all deep, authoritative pages.
+**For the same keyword, Ahrefs, Semrush, and Moz routinely disagree by 15 to 40 points, because each tool's KD algorithm looks mainly at "the backlinks and authority of the top-ranking pages" and ignores search intent and content depth.** So the tool score is only a coarse filter. The fight that actually decides winnability is opening the top 10 and reading it — a KD-70 term whose top 10 is all thin, dated posts is far easier than a KD-40 term whose top 10 is all deep, authoritative pages.
 
 ## Why the three KD numbers don't line up
 
@@ -22,10 +23,10 @@ Because KD is not an objective fact — it is a 0–100 score each vendor *estim
 | Tool | KD score (example) | Score mainly comes from | Clearly ignored factors |
 |---|---|---|---|
 | Ahrefs | 42 | Median referring-domain count of the top 10 | Content quality, search intent, page authority |
-| Semrush | 58 | Backlinks + domain authority + some SERP features | Content depth, real click competition |
+| Semrush | 58 | Backlinks + Authority Score + search volume and SERP features | Content depth, real click competition |
 | Moz | 35 | Weighted Page Authority / Domain Authority | Intent match, content freshness |
 
-For one term, the three scores (42 / 58 / 35) sit 23 points apart. Nobody miscalculated — the three are answering different questions: Ahrefs asks "how many backlinks to break in," Semrush blends in more SERP signals, and Moz is anchored on its own DA/PA. **Treating KD as an absolute value you can compare across tools is the single most common misuse in keyword research.**
+For one term, the three scores (42 / 58 / 35) sit 23 points apart. Nobody miscalculated — the three are answering different questions: Ahrefs asks "how many backlinks to break in" ([its own explanation](https://ahrefs.com/blog/keyword-difficulty/) says KD is estimated from the referring domains of the top 10 pages and does not show content quality, intent fit or freshness); Semrush adds search volume, SERP features and branded terms on top of backlinks and Authority Score ([its explanation](https://www.semrush.com/blog/keyword-difficulty/); the formula is unpublished); and Moz is anchored on its own DA/PA (the table's numbers are illustrative, not measured). **Treating KD as an absolute value you can compare across tools is the single most common misuse in keyword research.**
 
 ## What KD algorithms actually measure
 
@@ -54,6 +55,12 @@ A total of 0–4 = hard (deep pages from big sites hold the slots); 5–8 = winn
 
 Yes — but only as the first stage of a filtering funnel. The correct workflow is three steps: **use tool KD to bulk-eliminate the obvious giant-killer terms (sky-high KD + all big sites in the top 10) → open the SERP for the survivors and run the six manual checks above → only then commit content to the terms worth investing in.** The tool handles volume (screening hundreds of terms at once); manual scoring handles accuracy (deciding the few you actually build for). Trust the tool score alone and you will miss a pile of "high KD but actually easy" opportunity terms.
 
+## Sources
+
+- [Keyword Difficulty for SEO: What It Is and How to Use It](https://ahrefs.com/blog/keyword-difficulty/) (Ahrefs)
+- [Keyword Difficulty and Personal Keyword Difficulty](https://www.semrush.com/blog/keyword-difficulty/) (Semrush)
+- [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735) (Aggarwal et al., arXiv, 2023)
+
 ## Frequently asked questions (FAQ)
 
 **Q1: Which tool's KD is the most accurate?**
@@ -66,7 +73,7 @@ Don't use a single threshold. Instead of "under what KD," ask "is there a page i
 A new site should indeed start with low-competition long-tail terms to build authority — but judging "low competition" means manually reading the SERP, not just the tool score. Plenty of terms a tool labels KD-30 have an intent-perfect, deep top 10 that a new site still can't crack.
 
 **Q4: In the AI-search era, does KD still mean anything?**
-Backlink-driven KD has almost no predictive power for "getting cited by AI" — AI picks sources on answer shape, structural clarity, and entity credibility, not backlink counts. If you want citations, evaluate how extractable your content is, not traditional KD.
+Backlink-driven KD has almost no predictive power for "getting cited by AI" — AI picks sources on answer shape, structural clarity, and entity credibility, not backlink counts. The academic [GEO paper](https://arxiv.org/abs/2311.09735) likewise reports that the effect of content strategies on generative-engine visibility varies by domain (up to about 40%). If you want citations, evaluate how extractable your content is, not traditional KD.
 
 ---
 

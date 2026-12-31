@@ -6,7 +6,8 @@ intent: commercial
 cluster: Off-page & 關鍵字研究（群集 4）
 author: GeoSeoToday
 date_published: 2026-07-23
-date_updated: 2026-07-23
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hans: link-building-guide
   en: link-building-guide
@@ -17,7 +18,7 @@ translations:
 
 ## 背景：外鏈還重要嗎？
 
-重要，但角色變了。連結仍是 Google 評估權威的核心訊號之一，但 2024 年之後的幾次更新明顯降低了「連結數量」的權重、提高了「連結品質與自然度」的判別能力；同時 SpamBrain 對付費連結模式的識別越來越準。與此同時，一個站外訊號的重要性持續上升：**品牌搜尋量**——有人主動搜尋你的名字，是任何連結都買不到的權威證明。
+重要，但角色變了。連結仍是 Google 評估權威的核心訊號之一，而 Google 的[垃圾內容政策](https://developers.google.com/search/docs/essentials/spam-policies)明確把買賣連結、過度互換連結、以及付費文章／客座文章／新聞稿中的「優化錨文本」列為連結垃圾（link spam），因此重點是連結品質與自然度，而不是數量。與此同時，一個站外訊號的重要性持續上升：**品牌搜尋量**——有人主動搜尋你的名字，是任何連結都買不到的權威證明。
 
 所以 2026 年的 off-page 策略是雙軌的：一軌是可持續的連結取得，另一軌是品牌實體的累積。本指南按「先守後攻」的順序展開。
 
@@ -37,7 +38,7 @@ translations:
 
 ## 第二課：垃圾外鏈——大部分情況你什麼都不用做
 
-打開 Ahrefs 看到幾百個 spam domain 指向你，第一反應通常是恐慌。先記住結論：**Google 早已自動忽略絕大多數垃圾連結，disavow 只在收到人工處罰或明確的負面 SEO 攻擊時才需要**。盲目 disavow 反而可能誤傷正常連結。
+打開 Ahrefs 看到幾百個 spam domain 指向你，第一反應通常是恐慌。先記住結論：**Google 通常能自行判斷哪些連結可信，[官方表示](https://support.google.com/webmasters/answer/2648487)大多數網站不需要 disavow 工具——只有在大量垃圾或人工連結已造成、或很可能造成人工處置（manual action）時才考慮**。盲目 disavow 反而可能誤傷正常連結。
 
 判斷流程：
 
@@ -115,13 +116,20 @@ Off-page 的另一半是關鍵字研究，因為它決定你的權重該灌向�
 
 一個提醒：off-page 是 SEO 裡「不動作」價值最高的領域。看到垃圾外鏈不亂 disavow、收到賣鏈報價不心動、對手買鏈暴衝排名時不跟進——這三個「忍住」省下的成本與風險，往往超過任何主動戰術的收益。
 
+## 參考資料
+
+- [Spam policies for Google web search — Link spam](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central）
+- [Disavow links to your site](https://support.google.com/webmasters/answer/2648487)（Google Search Console Help）
+- [Evolving "nofollow" – new ways to identify the nature of links](https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify)（Google Search Central Blog, 2019）
+- [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)（Google Search Central）
+
 ## 常見問題（FAQ）
 
 **Q1：完全不買鏈，新站要多久才有外鏈？**
 如果第一季就做出可連結資產（免費工具最快），通常 3–6 個月開始出現自然引用。前期用客座文章與數位 PR 補足初速。
 
 **Q2：nofollow 連結有價值嗎？**
-有。Google 自 2019 年起把 nofollow 視為「提示」而非絕對指令；且 nofollow 連結帶來的真實流量與品牌曝光，會轉化成品牌搜尋這個更強的訊號。
+有。Google 自 [2019 年 9 月起把 nofollow 視為排名「提示」](https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify)（抓取與索引層面自 2020 年 3 月 1 日起同樣視為提示）而非絕對指令；且 nofollow 連結帶來的真實流量與品牌曝光，會轉化成品牌搜尋這個更強的訊號。
 
 **Q3：外鏈和內容該怎麼分配預算？**
 2026 年的建議是 7:3 偏內容。因為最好的外鏈策略（可連結資產）本身就是內容投資，而低品質外鏈的風險與價格都在上升。

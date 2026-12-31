@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page SEO
 author: GeoSeoToday
 date_published: 2026-07-17
-date_updated: 2026-07-17
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hant: new-site-90-days-seo
   zh-hans: new-site-90-days-seo
@@ -17,14 +18,14 @@ translations:
 
 ## Accept one fact first: the first 90 days almost never rank
 
-A new site has no history, no backlinks, and no brand searches, so Google needs time to observe you. Most new sites take 3–6 months before steady organic traffic appears. That is not a sign you did something wrong — it is how the mechanism works. So the logic behind the 90-day checklist is this: **finish everything in the "do it right once and never redo it" category**, so that from month four onward your content firepower is not dragged down by technical debt.
+A new site has no history, no backlinks, and no brand searches, so Google needs time to observe you. Google says changes can take anywhere from a few hours to several months to show up and suggests waiting a few weeks before judging ([SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)); in practice new sites often need several months before steady organic traffic appears. That is not a sign you did something wrong — it is how the mechanism works. So the logic behind the 90-day checklist is this: **finish everything in the "do it right once and never redo it" category**, so that from month four onward your content firepower is not dragged down by technical debt.
 
 ## Days 1–30: the technical foundation (everything that's expensive to redo lives here)
 
 1. **Finalize your URL structure**: language directory (`/en/`), content directory (`/blog/`), lowercase, hyphens, no dates. Changing your URL structure after launch is the equivalent of moving house.
-2. **HTTPS plus a single canonical domain**: pick www or non-www, and 301 the other one to it.
-3. **Search Console plus sitemap**: submit to Search Console and upload sitemap.xml. This is the only trustworthy data source you have for the first 90 days.
-4. **robots.txt check**: confirm you are not blocking Googlebot, and confirm you are not blocking GPTBot, PerplexityBot, or other AI crawlers — in 2026 a new site should do SEO and GEO from day one.
+2. **HTTPS plus a single canonical domain**: pick www or non-www, and 301 the other one to it ([Google advises](https://developers.google.com/search/docs/crawling-indexing/301-redirects) picking one preferred URL and redirecting the others to it).
+3. **Search Console plus sitemap**: submit to Search Console and upload sitemap.xml (Google notes a [sitemap isn't required](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) but helps it learn which URLs you care about). Search Console is your most trustworthy data source for the first 90 days.
+4. **robots.txt check**: confirm you are not blocking Googlebot, and confirm you are not accidentally blocking search-oriented AI crawlers such as OAI-SearchBot and PerplexityBot (sites that block OAI-SearchBot [won't appear in ChatGPT search answers](https://developers.openai.com/api/docs/bots); GPTBot is for training, so allowing it is a policy choice — see also [Perplexity's docs](https://docs.perplexity.ai/guides/bots)). Also remember robots.txt is [not a way to keep a page out of Google](https://developers.google.com/search/docs/crawling-indexing/robots/intro); use noindex. In 2026 a new site should do SEO and GEO from day one.
 5. **Basic schema**: site-wide Organization plus Article on article pages, so it is crystal clear whose site this is.
 6. **Speed floor**: passing Core Web Vitals is enough. Do not spend two weeks tuning LCP while your traffic is still zero.
 
@@ -49,6 +50,14 @@ A new site has no history, no backlinks, and no brand searches, so Google needs 
 | Check rankings daily | Rankings swing wildly in the first 90 days; checking only breeds anxiety |
 | Launch multiple languages at once | Get one language working first — running Traditional, Simplified, and English together splits your resources three ways |
 | Mass-produce AI articles without editing | A new site has no trust to spend, so the damage from hollow filler is doubled |
+
+## Sources
+
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) (Google Search Central)
+- [Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro) (Google Search Central)
+- [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) (Google Search Central)
+- [Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots) (OpenAI)
+- [Perplexity Crawlers](https://docs.perplexity.ai/guides/bots) (Perplexity)
 
 ## FAQ
 

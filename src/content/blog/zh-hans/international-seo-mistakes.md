@@ -6,7 +6,8 @@ intent: informational
 cluster: 多语言 / 国际 SEO（群集 5）
 author: GeoSeoToday
 date_published: 2026-07-26
-date_updated: 2026-07-26
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hant: international-seo-mistakes
   en: international-seo-mistakes
@@ -18,13 +19,13 @@ translations:
 ## 错误 1：hreflang 缺回链或漏自我引用
 
 **症状**：繁简版本互抢排名、简中页出现在台湾搜索结果。
-**原因**：hreflang 是双向合约——只要 A 页指向 B 页、B 页没指回来，整组标注就被 Google 忽略；漏掉自我引用同样会失效。这是繁简自我蚕食的头号原因。
+**原因**：hreflang 是双向合约——只要 A 页指向 B 页、B 页没指回来，[Google 官方说明](https://developers.google.com/search/docs/specialty/international/localized-versions)这组标注会被忽略；每个语言版本也必须列出自己与其他所有版本。这是繁简自我蚕食的头号原因。
 **修法**：每页列出全部语言＋自我引用＋x-default，双向一致；用爬虫工具全站扫描，并在 GSC 用国家×目录交叉验证分流。
 
 ## 错误 2：机器翻译直出当多语版本
 
 **症状**：外语版本收录率低、点击趋近于零，90 天后变成一堆 0 点击页面。
-**原因**：机翻直出的页面用词不当地、关键词错位、范例照搬，对当地读者毫无吸引力，还会拖累全站质量信号——这就是制造内容负债。
+**原因**：机翻直出的页面用词不当地、关键词错位、范例照搬，对当地读者毫无吸引力，还可能拖累全站质量信号——这就是制造内容负债。Google 的[垃圾内容政策](https://developers.google.com/search/docs/essentials/spam-policies)把大量生成却没有为用户增加价值的页面列为滥用，并把「翻译」等自动化转换列在抓取内容的情形。
 **修法**：机翻只能当草稿，发布前必须经过在地编辑：校对用词、重写 title/meta/slug、更换当地范例。
 
 ## 错误 3：翻译关键词清单，不做原生研究
@@ -37,12 +38,12 @@ translations:
 
 **症状**：多个域名各自苦撑、权重分散；或同一语言同时存在于子域名与子目录，互相蚕食。
 **原因**：没有明确决策就长出多种架构。
-**修法**：多数情况选子目录（`/zh-hant/`、`/zh-hans/`、`/en/`）——共享域名权重、维护成本最低；ccTLD 与子域名只留给有明确法规或组织需求的情境。
+**修法**：多数情况选子目录（`/zh-hant/`、`/zh-hans/`、`/en/`）——共享域名权重、维护成本最低；ccTLD 与子域名只留给有明确法规或组织需求的情境。Google 的[多地区网站说明](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)比较了三者：ccTLD 地理指向最明确但成本高，子域名易设置，子目录易维护。
 
 ## 错误 5：依 IP 自动强制跳转
 
-**症状**：用户无法自由切换语言；Googlebot（多数从美国 IP 抓取）只看得到英文版，其他语言收录异常。
-**原因**：用 IP 判断后 302 强制跳转，等于把爬虫锁在单一版本。
+**症状**：用户无法自由切换语言；Googlebot 默认的 IP 地址[看起来位于美国](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)（但也会从美国以外的 IP 抓取），只看得到英文版，其他语言收录异常。
+**原因**：用 IP 判断后强制跳转，等于把爬虫锁在单一版本；Google 也[建议避免按语言自动跳转](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)，且指出 IP 定位并不可靠。
 **修法**：让所有语言版本都能被直接访问，语言建议用「可关闭的提示横幅」而不是强制跳转；分流交给 hreflang。
 
 ## 错误 6：忽略目标市场的搜索引擎
@@ -70,6 +71,13 @@ translations:
 5. 每个语言有自己的 sitemap 吗？
 
 五题有任两题答不出来或答错，就值得安排一次完整健检。
+
+## 参考资料
+
+- [Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)（Google Search Central）
+- [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions)（Google Search Central）
+- [Locale-adaptive pages](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)（Google Search Central）
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies)（Google Search Central）
 
 ## 常见问题（FAQ）
 

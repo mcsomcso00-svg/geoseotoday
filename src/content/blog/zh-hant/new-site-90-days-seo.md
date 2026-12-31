@@ -6,7 +6,8 @@ intent: informational
 cluster: On-page & 技術 SEO（群集 3）
 author: GeoSeoToday
 date_published: 2026-07-17
-date_updated: 2026-07-17
+date_updated: 2026-12-31
+enhanced: true
 translations:
   zh-hans: new-site-90-days-seo
   en: new-site-90-days-seo
@@ -17,14 +18,14 @@ translations:
 
 ## 先接受一個事實：前 90 天幾乎不會有排名
 
-新站沒有歷史、沒有外鏈、沒有品牌搜尋，Google 需要時間觀察你。多數新站要 3–6 個月才開始有穩定的自然流量，這不是你做錯了什麼，是機制如此。所以 90 天清單的設計邏輯是：**把所有「一次做對就不用重做」的事情做完**，讓第 4 個月起的內容火力不被技術債拖累。
+新站沒有歷史、沒有外鏈、沒有品牌搜尋，Google 需要時間觀察你。Google 官方表示（[SEO 入門指南](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)）調整的效果可能數小時到數個月才顯現，建議等幾週再評估；實務上新站常需數個月才有穩定的自然流量，這不是你做錯了什麼，是機制如此。所以 90 天清單的設計邏輯是：**把所有「一次做對就不用重做」的事情做完**，讓第 4 個月起的內容火力不被技術債拖累。
 
 ## 第 1–30 天：技術地基（做錯要重做的都在這）
 
 1. **網址結構定案**：語言目錄（`/zh-hant/`）、內容目錄（`/blog/`）、小寫、連字號、不帶日期。上線後改網址結構等於搬家，規劃見 [URL 結構與網站架構怎麼規劃](/zh-hant/blog/url-structure-seo/)。
-2. **HTTPS＋單一標準網域**：www 或非 www 擇一，另一個 301 過去。
-3. **GSC＋Sitemap**：提交 Search Console、上傳 sitemap.xml，這是你前 90 天唯一可信的數據來源。
-4. **robots.txt 檢查**：確認沒擋 Googlebot，也確認沒擋 GPTBot、PerplexityBot 等 AI 爬蟲——2026 年的新站從第一天就該同時做 SEO 和 GEO。
+2. **HTTPS＋單一標準網域**：www 或非 www 擇一，另一個 301 過去（[Google 建議](https://developers.google.com/search/docs/crawling-indexing/301-redirects)選定一個偏好網址並用轉址導向它）。
+3. **GSC＋Sitemap**：提交 Search Console、上傳 sitemap.xml（Google 說明[sitemap 並非必要](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)，但有助於讓它知道你在意的網址），GSC 是你前 90 天最可信的數據來源。
+4. **robots.txt 檢查**：確認沒擋 Googlebot，也確認沒誤擋 OAI-SearchBot、PerplexityBot 這類搜尋型 AI 爬蟲（擋 OAI-SearchBot 的網站[不會出現在 ChatGPT 搜尋答案](https://developers.openai.com/api/docs/bots)；GPTBot 則是訓練用，是否開放依你的政策，[Perplexity 的說明見此](https://docs.perplexity.ai/guides/bots)）。另外注意 robots.txt [不是把頁面擋出 Google 的機制](https://developers.google.com/search/docs/crawling-indexing/robots/intro)，要用 noindex。2026 年的新站從第一天就該同時做 SEO 和 GEO。
 5. **基本 Schema**：全站 Organization＋文章頁 Article，把「這是誰的網站」講清楚。
 6. **速度底線**：Core Web Vitals 及格即可，不要在流量還是 0 的時候花兩週調 LCP。
 
@@ -49,6 +50,14 @@ translations:
 | 每天查排名 | 前 90 天排名劇烈波動，查了只會焦慮 |
 | 同時開多語言 | 單語言先跑通，繁簡英同開會把資源攤薄三倍 |
 | 大量 AI 產文不審稿 | 新站沒有信任額度，空殼文的傷害是加倍的 |
+
+## 參考資料
+
+- [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)（Google Search Central）
+- [Introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)（Google Search Central）
+- [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)（Google Search Central）
+- [Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots)（OpenAI）
+- [Perplexity Crawlers](https://docs.perplexity.ai/guides/bots)（Perplexity）
 
 ## 常見問題（FAQ）
 
