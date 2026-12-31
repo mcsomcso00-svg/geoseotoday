@@ -406,3 +406,25 @@ Every scheduled run appends its section here (newest last), with the live links 
   - 繁中 https://geoseotoday.com/zh-hant/blog/hreflang-mistakes/
   - 简中 https://geoseotoday.com/zh-hans/blog/hreflang-mistakes/
   - EN https://geoseotoday.com/en/blog/hreflang-mistakes/
+
+## 2026-12-31 — Enhancement batch
+- 國際 SEO 常見錯誤 8 個 — 4 sources; IP-redirect claim corrected (Googlebot default IPs appear US-based but it also crawls elsewhere); hreflang-ignored and spam-policy wording tied to Google docs
+  - 繁中 https://geoseotoday.com/zh-hant/blog/international-seo-mistakes/
+  - 简中 https://geoseotoday.com/zh-hans/blog/international-seo-mistakes/
+  - EN https://geoseotoday.com/en/blog/international-seo-mistakes/
+- 關鍵字難度到底怎麼算：三家工具的 KD 分數為何差這麼多 — 3 sources; "KD only looks at backlinks" corrected (Semrush also uses Authority Score, volume, SERP features); table marked illustrative; Moz formula unverified
+  - 繁中 https://geoseotoday.com/zh-hant/blog/keyword-difficulty-scoring/
+  - 简中 https://geoseotoday.com/zh-hans/blog/keyword-difficulty-scoring/
+  - EN https://geoseotoday.com/en/blog/keyword-difficulty-scoring/
+- 連結建立與關鍵字研究完整指南（2026 白帽做法） — 4 sources; removed unverified "2024 updates" and SpamBrain claims; disavow wording aligned to Google Help; nofollow hint dates added
+  - 繁中 https://geoseotoday.com/zh-hant/blog/link-building-guide/
+  - 简中 https://geoseotoday.com/zh-hans/blog/link-building-guide/
+  - EN https://geoseotoday.com/en/blog/link-building-guide/
+- 多語言／國際 SEO 完整指南：hreflang、架構與在地化 — 5 sources; Googlebot-US-IP and MT-at-scale claims softened to Google wording; sitemap limits added
+  - 繁中 https://geoseotoday.com/zh-hant/blog/multilingual-seo-guide/
+  - 简中 https://geoseotoday.com/zh-hans/blog/multilingual-seo-guide/
+  - EN https://geoseotoday.com/en/blog/multilingual-seo-guide/
+- 新站前 90 天 SEO 該做什麼（清單） — 5 sources; 3–6 month claim softened to Google wording; GPTBot (training) vs OAI-SearchBot/PerplexityBot (search) corrected; sitemap not required
+  - 繁中 https://geoseotoday.com/zh-hant/blog/new-site-90-days-seo/
+  - 简中 https://geoseotoday.com/zh-hans/blog/new-site-90-days-seo/
+  - EN https://geoseotoday.com/en/blog/new-site-90-days-seo/
